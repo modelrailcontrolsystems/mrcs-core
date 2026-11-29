@@ -13,6 +13,9 @@ https://stackoverflow.com/questions/8047736/how-to-load-data-from-a-file-for-a-u
 import time
 import unittest
 
+from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
+from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
+from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
 from mrcs_core.operations.speed.speed_log import SpeedLog
 
 
@@ -20,35 +23,42 @@ from mrcs_core.operations.speed.speed_log import SpeedLog
 
 class TestSpeedLog(unittest.TestCase):
 
+    @staticmethod
+    def __mpu_status(reported_speed: int, actual_speed: float):
+        return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, actual_speed,
+                         MPUDirection.FORWARD)
+
+
     def test_construct(self):
-        obj1 = SpeedLog.start(0)
+        obj1 = SpeedLog.start(self.__mpu_status(0, 0.0))
         self.assertEqual(1, len(obj1))
 
 
     def test_run_1(self):
-        obj1 = SpeedLog.start(30)
+        obj1 = SpeedLog.start(self.__mpu_status(30, 16.5))
         time.sleep(1)
-        obj1.mark(30)
+        obj1.mark(self.__mpu_status(30, 16.5))
         self.assertEqual(30, obj1.average_reported_speed)
+        self.assertEqual(16.5, obj1.average_actual_speed)
 
 
     def test_run_2(self):
-        obj1 = SpeedLog.start(30)
+        obj1 = SpeedLog.start(self.__mpu_status(30, 16.5))
         time.sleep(1)
-        obj1.mark(30)
+        obj1.mark(self.__mpu_status(30, 16.5))
         time.sleep(1)
-        obj1.mark(40)
+        obj1.mark(self.__mpu_status(40, 22.7))
         self.assertEqual(35, round(obj1.average_reported_speed, 0))
 
 
     def test_run_3(self):
-        obj1 = SpeedLog.start(0)
+        obj1 = SpeedLog.start(self.__mpu_status(0, 0.0))
         time.sleep(1)
-        obj1.mark(30)
+        obj1.mark(self.__mpu_status(30, 16.5))
         time.sleep(1)
-        obj1.mark(40)
+        obj1.mark(self.__mpu_status(40, 22.7))
         time.sleep(1)
-        obj1.mark(50)
+        obj1.mark(self.__mpu_status(50, 28.6))
         self.assertEqual(40, round(obj1.average_reported_speed, 0))
 
 

@@ -18,6 +18,9 @@ from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Scale
 from mrcs_core.equipment.block.block_enums import BlockHeading
+from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
+from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
+from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
 from mrcs_core.operations.speed.speed_log import SpeedLog
 from mrcs_core.operations.speed.speed_run import SpeedRun
 
@@ -26,22 +29,28 @@ from mrcs_core.operations.speed.speed_run import SpeedRun
 
 class TestSpeedRun(unittest.TestCase):
 
+    @staticmethod
+    def __mpu_status(reported_speed: int, actual_speed: float):
+        return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, actual_speed,
+                         MPUDirection.FORWARD)
+
+
     @classmethod
     def __sample_run_1(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 17.123, now)
+        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 7.1, 17.123, now)
 
 
     @classmethod
     def __sample_run_2(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 4, 12.125, 17.123, now)
+        return SpeedRun(Scale.N, 500, BlockHeading.UP, 4, 12.125, 7.1, 17.123, now)
 
 
     @classmethod
     def __sample_run_3(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.235Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 17.123, now)
+        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 7.1, 17.123, now)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -50,8 +59,8 @@ class TestSpeedRun(unittest.TestCase):
         self.maxDiff = None
         obj1 = self.__sample_run_1()
         self.assertEqual('SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:5, '
-                         'average_reported_speed:12.125, elapsed_time:17.123, model_ms_speed:0.029, '
-                         'real_kph_speed:15.5, real_mph_speed:9.6, '
+                         'average_reported_speed:12.125, average_actual_speed:7.1, elapsed_time:17.123, '
+                         'model_ms_speed:0.029, real_kph_speed:15.5, real_mph_speed:9.6, '
                          'test_time:ISODatetime:{2026-10-25T08:55:38.234+00:00}}', str(obj1))
 
 
@@ -77,9 +86,8 @@ class TestSpeedRun(unittest.TestCase):
         self.maxDiff = None
         obj1 = self.__sample_run_1()
         self.assertEqual('{"scale": "N", "distance": 500, "direction": "UP", "throttle": 5, "ars": 12.125, '
-                         '"elapsed": 17.123, "model_ms_speed": 0.029, "real_kph_speed": 15.5, '
-                         '"real_mph_speed": 9.6, "test_time": "2026-10-25T08:55:38.234+00:00"}',
-                         JSONify.dumps(obj1))
+                         '"aas": 7.1, "elapsed": 17.123, "model_ms_speed": 0.029, "real_kph_speed": 15.5, '
+                         '"real_mph_speed": 9.6, "test_time": "2026-10-25T08:55:38.234+00:00"}', JSONify.dumps(obj1))
 
 
     def test_json_eq(self):
@@ -95,9 +103,9 @@ class TestSpeedRun(unittest.TestCase):
 
 
     def test_construct_from_log(self):
-        obj1 = SpeedLog.start(30)
+        obj1 = SpeedLog.start(self.__mpu_status(30, 16.5))
         time.sleep(1)
-        obj1.mark(30)
+        obj1.mark(self.__mpu_status(30, 16.5))
         obj2 = SpeedRun.construct(Scale.N, 500, BlockHeading.UP, 11, obj1)
         self.assertEqual(500, obj2.distance)
         self.assertEqual(11, obj2.throttle)

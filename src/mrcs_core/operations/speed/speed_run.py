@@ -36,7 +36,8 @@ class SpeedRun(JSONable):
     def construct(cls, scale: Scale, distance: int, direction: BlockHeading, throttle: int, log: SpeedLog) -> Self:
         time = ISODatetime.now()
 
-        return cls(scale, distance, direction, throttle, log.average_reported_speed, log.total_elapsed_time, time)
+        return cls(scale, distance, direction, throttle, log.average_reported_speed, log.average_actual_speed,
+                   log.total_elapsed_time, time)
 
 
     @classmethod
@@ -47,22 +48,26 @@ class SpeedRun(JSONable):
         direction = BlockHeading[jdict.get('direction')]
         throttle = int(jdict.get('throttle'))
         average_reported_speed = float(jdict.get('ars'))
+        average_actual_speed = None if jdict.get('aas') is None else float(jdict.get('aas'))
         elapsed_time = jdict.get('elapsed')
 
         test_time = ISODatetime.construct_from_jdict(jdict.get('test_time'))
 
-        return cls(scale, distance, direction, throttle, average_reported_speed, elapsed_time, test_time)
+        return cls(scale, distance, direction, throttle, average_reported_speed, average_actual_speed,
+                   elapsed_time, test_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, scale: Scale, distance: int, direction: BlockHeading, throttle: int,
-                 average_reported_speed: float, elapsed_time: float, test_time: ISODatetime):
+                 average_reported_speed: float, average_actual_speed: float | None,
+                 elapsed_time: float, test_time: ISODatetime):
         self.__scale = scale
         self.__distance = distance  # mm
         self.__direction = direction
         self.__throttle = throttle  # MPU configuration speed units
         self.__average_reported_speed = average_reported_speed  # MPU decoder speed units
+        self.__average_actual_speed = average_actual_speed  # Kph
         self.__elapsed_time = elapsed_time  # seconds
         self.__test_time = test_time  # ISO datetime
 
@@ -73,6 +78,7 @@ class SpeedRun(JSONable):
                     self.scale == other.scale and self.distance == other.distance and
                     self.direction == other.direction and self.throttle == other.throttle and
                     self.average_reported_speed == other.average_reported_speed and
+                    self.average_actual_speed == other.average_actual_speed and
                     self.elapsed_time == other.elapsed_time and self.test_time == other.test_time)
         except (AttributeError, TypeError):
             return False
@@ -99,6 +105,7 @@ class SpeedRun(JSONable):
         jdict['direction'] = self.direction
         jdict['throttle'] = self.throttle
         jdict['ars'] = self.average_reported_speed
+        jdict['aas'] = self.average_actual_speed
         jdict['elapsed'] = self.elapsed_time
 
         jdict['model_ms_speed'] = self.model_ms_speed
@@ -155,6 +162,11 @@ class SpeedRun(JSONable):
 
 
     @property
+    def average_actual_speed(self):
+        return None if self.__average_actual_speed is None else round(self.__average_actual_speed, 3)
+
+
+    @property
     def elapsed_time(self):
         return round(self.__elapsed_time, 3)
 
@@ -169,6 +181,6 @@ class SpeedRun(JSONable):
     def __str__(self, *args, **kwargs):
         return (f'SpeedRun:{{scale:{self.scale}, distance:{self.distance}, direction:{self.direction}, '
                 f'throttle:{self.throttle}, average_reported_speed:{self.average_reported_speed}, '
-                f'elapsed_time:{self.elapsed_time}, model_ms_speed:{self.model_ms_speed}, '
-                f'real_kph_speed:{self.real_kph_speed}, real_mph_speed:{self.real_mph_speed}, '
-                f'test_time:{self.test_time}}}')
+                f'average_actual_speed:{self.average_actual_speed}, elapsed_time:{self.elapsed_time}, '
+                f'model_ms_speed:{self.model_ms_speed}, real_kph_speed:{self.real_kph_speed}, '
+                f'real_mph_speed:{self.real_mph_speed}, test_time:{self.test_time}}}')
