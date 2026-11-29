@@ -90,7 +90,7 @@ class TestMPU(unittest.TestCase):
     def test_mpu_status(self):
         obj1 = self.__sample_mpu(5)
         obj2 = obj1.mpu_status()
-        self.assertEqual('MPUStatus:{label:DB59, mpu_address:5, functions:, speed_setting:None, '
+        self.assertEqual('MPUStatus:{label:DB59, mpu_address:5, functions:, throttle:None, '
                          'reported_speed:None, actual_speed:None, direction:UNKNOWN{2}}', str(obj2))
 
 

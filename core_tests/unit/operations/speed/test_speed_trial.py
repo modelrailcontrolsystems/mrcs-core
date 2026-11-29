@@ -90,11 +90,11 @@ class TestSpeedTrial(unittest.TestCase):
         self.maxDiff = None
         obj1 = self.__sample_trial_1()
         self.assertEqual('SpeedTrial:{name:TEST00_BS05, mpu_label:TEST00, block_label:BS05, runs:['
-                         'SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, set_speed:5, '
+                         'SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:5, '
                          'average_reported_speed:12.125, elapsed_time:17.123, model_ms_speed:0.029, '
                          'real_kph_speed:15.5, real_mph_speed:9.6, '
                          'test_time:ISODatetime:{2026-10-25T08:55:38.234+00:00}}, '
-                         'SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, set_speed:15, '
+                         'SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:15, '
                          'average_reported_speed:17.125, elapsed_time:10.123, model_ms_speed:0.049, '
                          'real_kph_speed:26.1, real_mph_speed:16.2, '
                          'test_time:ISODatetime:{2026-10-25T08:56:38.234+00:00}}]}', str(obj1))
@@ -105,7 +105,7 @@ class TestSpeedTrial(unittest.TestCase):
         obj1 = SpeedTrial('TEST00', 'BS05')
         obj1.add_run(self.__sample_run_3())
         self.assertEqual('SpeedTrial:{name:TEST00_BS05, mpu_label:TEST00, block_label:BS05, '
-                         'runs:[SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, set_speed:25, '
+                         'runs:[SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:25, '
                          'average_reported_speed:27.125, elapsed_time:5.123, model_ms_speed:0.098, '
                          'real_kph_speed:52.2, real_mph_speed:32.4, '
                          'test_time:ISODatetime:{2026-10-25T08:56:38.234+00:00}}]}', str(obj1))
@@ -116,10 +116,10 @@ class TestSpeedTrial(unittest.TestCase):
         obj1 = self.__sample_trial_1()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"mpu_label": "TEST00", "block_label": "BS05", "runs": [{"scale": "N", '
-                         '"distance": 500, "direction": "UP", "set": 5, "ars": 12.125, "elapsed": 17.123, '
+                         '"distance": 500, "direction": "UP", "throttle": 5, "ars": 12.125, "elapsed": 17.123, '
                          '"model_ms_speed": 0.029, "real_kph_speed": 15.5, "real_mph_speed": 9.6, '
                          '"test_time": "2026-10-25T08:55:38.234+00:00"}, {"scale": "N", '
-                         '"distance": 500, "direction": "UP", "set": 15, "ars": 17.125, "elapsed": 10.123, '
+                         '"distance": 500, "direction": "UP", "throttle": 15, "ars": 17.125, "elapsed": 10.123, '
                          '"model_ms_speed": 0.049, "real_kph_speed": 26.1, "real_mph_speed": 16.2, '
                          '"test_time": "2026-10-25T08:56:38.234+00:00"}]}', jstr)
 

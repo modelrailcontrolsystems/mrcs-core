@@ -33,10 +33,10 @@ class SpeedRun(JSONable):
 
 
     @classmethod
-    def construct(cls, scale: Scale, distance: int, direction: BlockHeading, set_speed: int, log: SpeedLog) -> Self:
+    def construct(cls, scale: Scale, distance: int, direction: BlockHeading, throttle: int, log: SpeedLog) -> Self:
         time = ISODatetime.now()
 
-        return cls(scale, distance, direction, set_speed, log.average_reported_speed, log.total_elapsed_time, time)
+        return cls(scale, distance, direction, throttle, log.average_reported_speed, log.total_elapsed_time, time)
 
 
     @classmethod
@@ -45,23 +45,23 @@ class SpeedRun(JSONable):
 
         distance = int(jdict.get('distance'))
         direction = BlockHeading[jdict.get('direction')]
-        set_speed = int(jdict.get('set'))
+        throttle = int(jdict.get('throttle'))
         average_reported_speed = float(jdict.get('ars'))
         elapsed_time = jdict.get('elapsed')
 
         test_time = ISODatetime.construct_from_jdict(jdict.get('test_time'))
 
-        return cls(scale, distance, direction, set_speed, average_reported_speed, elapsed_time, test_time)
+        return cls(scale, distance, direction, throttle, average_reported_speed, elapsed_time, test_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, scale: Scale, distance: int, direction: BlockHeading, set_speed: int,
+    def __init__(self, scale: Scale, distance: int, direction: BlockHeading, throttle: int,
                  average_reported_speed: float, elapsed_time: float, test_time: ISODatetime):
         self.__scale = scale
         self.__distance = distance  # mm
         self.__direction = direction
-        self.__set_speed = set_speed  # MPU configuration speed units
+        self.__throttle = throttle  # MPU configuration speed units
         self.__average_reported_speed = average_reported_speed  # MPU decoder speed units
         self.__elapsed_time = elapsed_time  # seconds
         self.__test_time = test_time  # ISO datetime
@@ -71,7 +71,7 @@ class SpeedRun(JSONable):
         try:
             return (
                     self.scale == other.scale and self.distance == other.distance and
-                    self.direction == other.direction and self.set_speed == other.set_speed and
+                    self.direction == other.direction and self.throttle == other.throttle and
                     self.average_reported_speed == other.average_reported_speed and
                     self.elapsed_time == other.elapsed_time and self.test_time == other.test_time)
         except (AttributeError, TypeError):
@@ -79,10 +79,10 @@ class SpeedRun(JSONable):
 
 
     def __lt__(self, other: Any):
-        if self.set_speed < other.set_speed:
+        if self.throttle < other.throttle:
             return True
 
-        if self.set_speed > other.set_speed:
+        if self.throttle > other.throttle:
             return False
 
         return self.test_time < other.test_time
@@ -97,7 +97,7 @@ class SpeedRun(JSONable):
 
         jdict['distance'] = self.distance
         jdict['direction'] = self.direction
-        jdict['set'] = self.set_speed
+        jdict['throttle'] = self.throttle
         jdict['ars'] = self.average_reported_speed
         jdict['elapsed'] = self.elapsed_time
 
@@ -145,8 +145,8 @@ class SpeedRun(JSONable):
 
 
     @property
-    def set_speed(self):
-        return self.__set_speed
+    def throttle(self):
+        return self.__throttle
 
 
     @property
@@ -168,7 +168,7 @@ class SpeedRun(JSONable):
 
     def __str__(self, *args, **kwargs):
         return (f'SpeedRun:{{scale:{self.scale}, distance:{self.distance}, direction:{self.direction}, '
-                f'set_speed:{self.set_speed}, average_reported_speed:{self.average_reported_speed}, '
+                f'throttle:{self.throttle}, average_reported_speed:{self.average_reported_speed}, '
                 f'elapsed_time:{self.elapsed_time}, model_ms_speed:{self.model_ms_speed}, '
                 f'real_kph_speed:{self.real_kph_speed}, real_mph_speed:{self.real_mph_speed}, '
                 f'test_time:{self.test_time}}}')

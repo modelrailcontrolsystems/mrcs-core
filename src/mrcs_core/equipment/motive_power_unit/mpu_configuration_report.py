@@ -45,23 +45,23 @@ class MPUConfigurationReport(JSONable):
         functions = MPUFunctions.construct_from_jdict(jdict.get('functions'))
         is_busy = jdict.get('busy')
         stepping = ThrottleSteps[jdict.get('stepping')]
-        speed_setting = jdict.get('speed')
+        throttle = jdict.get('throttle')
         reverse = jdict.get('reverse')
         double_traction = jdict.get('consist')
         smart_search = jdict.get('smart_search')
 
-        return cls(mpu_address, functions, is_busy, stepping, speed_setting, reverse, double_traction, smart_search)
+        return cls(mpu_address, functions, is_busy, stepping, throttle, reverse, double_traction, smart_search)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, mpu_address: int, functions: MPUFunctions, is_busy: bool, stepping: ThrottleSteps,
-                 speed_setting: int, reverse: bool, double_traction: bool, smart_search: bool):
+                 throttle: int, reverse: bool, double_traction: bool, smart_search: bool):
         self._mpu_address = mpu_address
         self._functions = functions
         self._is_busy = is_busy
         self._stepping = stepping
-        self._speed_setting = speed_setting
+        self._throttle = throttle
         self._reverse = reverse
         self._double_traction = double_traction
         self._smart_search = smart_search
@@ -71,7 +71,7 @@ class MPUConfigurationReport(JSONable):
         try:
             return (self.mpu_address == other.mpu_address and self.functions == other.functions and
                     self.is_busy == other.is_busy and self.stepping == other.stepping and
-                    self.speed_setting == other.speed_setting and self.reverse == other.reverse and
+                    self.throttle == other.throttle and self.reverse == other.reverse and
                     self.double_traction == other.double_traction and self.smart_search == other.smart_search)
         except (AttributeError, TypeError):
             return False
@@ -93,7 +93,7 @@ class MPUConfigurationReport(JSONable):
         jdict['functions'] = self.functions
         jdict['busy'] = self.is_busy
         jdict['stepping'] = self.stepping
-        jdict['speed'] = self.speed_setting
+        jdict['throttle'] = self.throttle
         jdict['reverse'] = self.reverse
         jdict['consist'] = self.double_traction
         jdict['smart_search'] = self.smart_search
@@ -105,13 +105,12 @@ class MPUConfigurationReport(JSONable):
 
     @property
     def is_emergency_stop(self) -> bool:
-        return self.speed_setting == 1
+        return self.throttle == 1
 
 
-    # noinspection PyUnresolvedReferences
     @property
-    def speed_setting_percent(self):
-        return round((self.speed_setting / self.stepping.max_speed) * 100.0)
+    def throttle_percent(self):
+        return round((self.throttle / self.stepping.max_speed) * 100.0)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -137,8 +136,8 @@ class MPUConfigurationReport(JSONable):
 
 
     @property
-    def speed_setting(self):
-        return self._speed_setting
+    def throttle(self):
+        return self._throttle
 
 
     @property
@@ -158,8 +157,7 @@ class MPUConfigurationReport(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyUnresolvedReferences
     def __str__(self, *args, **kwargs):
         return (f'{self.__class__.__name__}:{{mpu_address:{self.mpu_address}, functions:{self.functions.as_json()}, '
-                f'is_busy:{self.is_busy}, stepping:{self.stepping}, speed_setting:{self.speed_setting}, '
+                f'is_busy:{self.is_busy}, stepping:{self.stepping}, throttle:{self.throttle}, '
                 f'reverse:{self.reverse}, double_traction:{self.double_traction}, smart_search:{self.smart_search}}}')
