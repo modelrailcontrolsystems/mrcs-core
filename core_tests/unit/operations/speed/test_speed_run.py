@@ -49,7 +49,7 @@ class TestSpeedRun(unittest.TestCase):
     def test_construct(self):
         self.maxDiff = None
         obj1 = self.__sample_run_1()
-        self.assertEqual('SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, set_speed:5, '
+        self.assertEqual('SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:5, '
                          'average_reported_speed:12.125, elapsed_time:17.123, model_ms_speed:0.029, '
                          'real_kph_speed:15.5, real_mph_speed:9.6, '
                          'test_time:ISODatetime:{2026-10-25T08:55:38.234+00:00}}', str(obj1))
@@ -76,7 +76,7 @@ class TestSpeedRun(unittest.TestCase):
     def test_json(self):
         self.maxDiff = None
         obj1 = self.__sample_run_1()
-        self.assertEqual('{"scale": "N", "distance": 500, "direction": "UP", "set": 5, "ars": 12.125, '
+        self.assertEqual('{"scale": "N", "distance": 500, "direction": "UP", "throttle": 5, "ars": 12.125, '
                          '"elapsed": 17.123, "model_ms_speed": 0.029, "real_kph_speed": 15.5, '
                          '"real_mph_speed": 9.6, "test_time": "2026-10-25T08:55:38.234+00:00"}',
                          JSONify.dumps(obj1))
@@ -100,7 +100,7 @@ class TestSpeedRun(unittest.TestCase):
         obj1.mark(30)
         obj2 = SpeedRun.construct(Scale.N, 500, BlockHeading.UP, 11, obj1)
         self.assertEqual(500, obj2.distance)
-        self.assertEqual(11, obj2.set_speed)
+        self.assertEqual(11, obj2.throttle)
         self.assertEqual(30.0, obj2.average_reported_speed)
         self.assertGreaterEqual(obj2.elapsed_time, 1.00)
         self.assertLess(obj2.elapsed_time, 1.10)
