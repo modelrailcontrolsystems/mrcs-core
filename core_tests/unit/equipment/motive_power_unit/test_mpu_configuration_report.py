@@ -45,22 +45,6 @@ class TestMPUConfigurationReport(unittest.TestCase):
         self.assertEqual(smart_search, obj1.smart_search)
 
 
-    def test_mpu_configuration_report_percentage(self):
-        mpu_address = 3
-        functions = MPUFunctions([True, False, True])
-        is_busy = False
-        stepping = ThrottleSteps.STEPS_28
-        throttle = 12
-        reverse = True
-        double_traction = False
-        smart_search = True
-
-        obj1 = MPUConfigurationReport(mpu_address, functions, is_busy=is_busy, stepping=stepping,
-                                      throttle=throttle,
-                                      reverse=reverse, double_traction=double_traction, smart_search=smart_search)
-        self.assertEqual(43, obj1.throttle_percent)
-
-
     def test_mpu_configuration_report_str(self):
         mpu_address = 3
         functions = MPUFunctions([True, False, True])

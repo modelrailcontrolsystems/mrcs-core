@@ -104,8 +104,6 @@ class PrologLinkConstraint(object):
         if fmt == ConstraintFormat.RIGHT:
             return f'add_conf({conf}, ConfsMid, ConfsOut).'
 
-        raise ValueError(fmt)
-
 
     # ----------------------------------------------------------------------------------------------------------------
 

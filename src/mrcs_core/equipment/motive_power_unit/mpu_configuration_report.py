@@ -22,7 +22,7 @@ from collections import OrderedDict
 from typing import Any
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.motive_power_unit.mpu_enums import ThrottleSteps
+from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection, ThrottleSteps
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 
 
@@ -83,7 +83,6 @@ class MPUConfigurationReport(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyUnresolvedReferences
     def as_json(self, **kwargs):
         jdict = OrderedDict()
 
@@ -109,8 +108,8 @@ class MPUConfigurationReport(JSONable):
 
 
     @property
-    def throttle_percent(self):
-        return round((self.throttle / self.stepping.max_speed) * 100.0)
+    def direction(self) -> MPUDirection:
+        return MPUDirection.for_mpu_config(self.reverse)
 
 
     # ----------------------------------------------------------------------------------------------------------------

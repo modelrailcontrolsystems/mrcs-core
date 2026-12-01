@@ -4,7 +4,7 @@ Created on 2 Jul 2026
 @author: Bruno Beloff (bbeloff@me.com)
 
 The current status of a block
-The label of the BlockStatus is found from the Block Inventory, which maps BlockReport IDs to BlockStatus labels
+The label of the BlockStatus is found from the Block Inventory, which maps BlockReport IDs to BlockStatus labels.
 
 {
     "type": "BlockStatus",
@@ -43,12 +43,12 @@ class BlockStatus(JSONable):
 
 
     @classmethod
-    def containing_block(cls, blocks: list[BlockStatus], mpu_address: int) -> BlockStatus | None:
+    def containing_block(cls, blocks: list[BlockStatus], mpu_address: int) -> BlockStatus:
         for block in blocks:
-            if block.contains_mpu(mpu_address):  # note that the MPU may be in two blocks
+            if block.contains_occupant(mpu_address):  # note that the MPU may be in two blocks
                 return block
 
-        return None
+        raise KeyError(mpu_address)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -72,6 +72,7 @@ class BlockStatus(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
+    # TODO: occupants should be a dict keyed by mpu_address
     def __init__(self, label: str, address: BlockAddress, heading: BlockHeading, voltage: BlockVoltage,
                  *occupants: BlockOccupant):
         self._label = label
@@ -97,12 +98,20 @@ class BlockStatus(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def contains_mpu(self, mpu_address: int) -> bool:
+    def contains_occupant(self, mpu_address: int) -> bool:
         for occupant in self.occupants:
             if occupant.mpu_address == mpu_address:
                 return True
 
         return False
+
+
+    def occupant(self, mpu_address: int) -> BlockOccupant:
+        for occupant in self._occupants:
+            if occupant.mpu_address == mpu_address:
+                return occupant
+
+        raise KeyError(mpu_address)
 
 
     # ----------------------------------------------------------------------------------------------------------------
