@@ -25,29 +25,29 @@ class Route(JSONable):
 
     @classmethod
     def construct_from_prolog(cls, pdict) -> Self:
-        direction = BlockHeading.construct_from_prolog(pdict.get('Dir'))
+        heading = BlockHeading.construct_from_prolog(pdict.get('Dir'))
         length = int(pdict.get('Length'))
         configuration = TurnoutConfiguration.construct_from_prolog(pdict.get('ConfOut'))
         segments = [SegmentLocation.construct_from_prolog(pname) for pname in pdict.get('Route')]
 
-        return cls(direction, length, configuration, segments)
+        return cls(heading, length, configuration, segments)
 
 
     @classmethod
     def construct_from_jdict(cls, jdict) -> Self:
-        direction = BlockHeading[jdict.get('direction')]
+        heading = BlockHeading[jdict.get('heading')]
         length = int(jdict.get('length'))
         configuration = TurnoutConfiguration.construct_from_jdict(jdict.get('conf'))
         segments = [SegmentLocation.construct_from_jdict(segment) for segment in jdict.get('segments')]
 
-        return cls(direction, length, configuration, segments)
+        return cls(heading, length, configuration, segments)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, direction: BlockHeading, length: int, configuration: TurnoutConfiguration,
+    def __init__(self, heading: BlockHeading, length: int, configuration: TurnoutConfiguration,
                  segments: list[SegmentLocation]):
-        self.__direction = direction
+        self.__heading = heading
         self.__length = length
         self.__configuration = configuration
         self.__segments = segments
@@ -55,7 +55,7 @@ class Route(JSONable):
 
     def __eq__(self, other: Any):
         try:
-            return (self.direction == other.direction and self.length == other.length and
+            return (self.heading == other.heading and self.length == other.length and
                     self.configuration == other.configuration and self.segments == other.segments)
         except (AttributeError, TypeError):
             return False
@@ -76,7 +76,7 @@ class Route(JSONable):
     def as_json(self, **kwargs):
         jdict = OrderedDict()
 
-        jdict['direction'] = self.direction
+        jdict['heading'] = self.heading
         jdict['length'] = self.length
         jdict['conf'] = self.configuration
         jdict['segments'] = self.segments
@@ -87,8 +87,8 @@ class Route(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     @property
-    def direction(self):
-        return self.__direction
+    def heading(self):
+        return self.__heading
 
 
     @property
@@ -111,5 +111,5 @@ class Route(JSONable):
     def __str__(self, *args, **kwargs):
         segments = '[' + ', '.join(map(str, self.segments)) + ']'
 
-        return (f'Route:{{direction:{self.direction}, length:{self.length}, '
+        return (f'Route:{{heading:{self.heading}, length:{self.length}, '
                 f'configuration:{self.configuration}, segments:{segments}}}')

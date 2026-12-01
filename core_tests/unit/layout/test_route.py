@@ -32,9 +32,10 @@ class TestRoute(unittest.TestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_route_construct_from_prolog(self):
+        self.maxDiff = None
         pdict = self.__sample_prolog_route()
         obj1 = Route.construct_from_prolog(pdict)
-        self.assertEqual('Route:{direction:DOWN{2}, length:2314, configuration:TurnoutConfiguration:{positions:'
+        self.assertEqual('Route:{heading:DOWN{2}, length:2314, configuration:TurnoutConfiguration:{positions:'
                          '{TE01:P0, TE02:P0, TW01:P0, TW02:P0}}, segments:['
                          'SegmentLocation:{block_label:BS07, segment_label:SG01}, '
                          'SegmentLocation:{block_label:BS06, segment_label:SG02}, '
@@ -53,7 +54,7 @@ class TestRoute(unittest.TestCase):
         pdict = self.__sample_prolog_route()
         obj1 = Route.construct_from_prolog(pdict)
         jstr = JSONify.dumps(obj1)
-        self.assertEqual('{"direction": "DOWN", "length": 2314, "conf": {"TE01": "P0", "TE02": "P0", "TW01": "P0", '
+        self.assertEqual('{"heading": "DOWN", "length": 2314, "conf": {"TE01": "P0", "TE02": "P0", "TW01": "P0", '
                          '"TW02": "P0"}, "segments": ["BS07.SG01", "BS06.SG02", "BS06.TW01", "BN06.TW02", "BN06.SG01", '
                          '"BN05.SG01", "BN04.SG02", "BN04.TE02", "BS02.TE01", "BS02.SG01", "BS01.SG01"]}', jstr)
 

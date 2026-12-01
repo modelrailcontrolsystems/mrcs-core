@@ -14,7 +14,7 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockOccupantFace
+from mrcs_core.equipment.block.block_enums import BlockOccupantFacing
 from mrcs_core.equipment.block.block_id import BlockID
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_report import BlockOccupancyReport
@@ -31,17 +31,17 @@ class TestBlockOccupancyReport(unittest.TestCase):
         block_id = BlockID(address, reporter_id)
 
         occupant_group = 1
-        occupants = [BlockOccupant(0x5678, BlockOccupantFace.FACE_BACKWARD)]
+        occupants = [BlockOccupant(0x5678, BlockOccupantFacing.FACING_BACKWARDS)]
 
         return BlockOccupancyReport(block_id, occupant_group, occupants)
 
 
     def test_block_occupation_report_str(self):
+        self.maxDiff = None
         obj1 = self.__sample_block_occupancy_report()
         self.assertEqual('BlockOccupancyReport:{block_id:BlockID:{address:BlockAddress:{detector:5, channel:6}, '
-                         'reporter_id:0x1234}, occupant_group:1, '
-                         'occupants:[BlockOccupant:{mpu_address:22136, face:FACE_BACKWARD}]}',
-                         str(obj1))
+                         'reporter_id:0x1234}, occupant_group:1, occupants:[BlockOccupant:{mpu_address:22136, '
+                         'facing:FACING_BACKWARDS}]}', str(obj1))
 
 
     def test_block_occupation_report_address(self):
@@ -49,16 +49,28 @@ class TestBlockOccupancyReport(unittest.TestCase):
         self.assertEqual(BlockAddress(5, 6), obj1.address)
 
 
-    def test_block_status_report_occupancy(self):
+    def test_block_occupation_report_is_not_empty_tail(self):
         obj1 = self.__sample_block_occupancy_report()
-        self.assertTrue(obj1.has_occupants)
+        self.assertFalse(obj1.is_empty_tail)
+
+
+    def test_block_occupation_report_first_group_empty_is_not_empty_tail(self):
+        block_id = BlockID(BlockAddress(5, 6), 0x1234)
+        obj1 = BlockOccupancyReport(block_id, 1, [])
+        self.assertFalse(obj1.is_empty_tail)
+
+
+    def test_block_occupation_report_is_empty_tail(self):
+        block_id = BlockID(BlockAddress(5, 6), 0x1234)
+        obj1 = BlockOccupancyReport(block_id, 2, [])
+        self.assertTrue(obj1.is_empty_tail)
 
 
     def test_block_occupation_report_jstr(self):
         obj1 = self.__sample_block_occupancy_report()
         jstr = JSONify.dumps(obj1)
-        self.assertEqual('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, '
-                         '"group": 1, "occupants": [{"addr": 22136, "face": "FACE_BACKWARD"}]}', jstr)
+        self.assertEqual('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, "group": 1, '
+                         '"occupants": [{"addr": 22136, "facing": "FACING_BACKWARDS"}]}', jstr)
 
 
     def test_block_occupation_report_jstr_eq(self):
