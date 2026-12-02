@@ -5,6 +5,17 @@ Created on 6 Jun 2026
 
 Block occupany detector reports
 
+Notes:
+
+* If an MPU enters a block that is also occupied by another MPU which straddles the further block, then the detectors
+will incorrectly locate the MPU in the further block too. Thus, navigation must be based only on entry into the
+anticipated block and not on the - potentially incorrectly - reported blocks.
+
+* A Z21 rule is that the last occupant in a BlockOccupancyReport must be empty. For example, if there
+are two MPUs in a BlockOccupancyReport, then a further BlockOccupancyReport is sent, containing no occupants. We call
+this report the "empty tail", such a report should be ignored by an occupancy monitor.
+
+
 Based on the Roco 10808 detector:
 https://www.roco.cc/ren/products/control/accessories/10808-z21-detector.html
 
@@ -130,7 +141,6 @@ class BlockVoltageReport(BlockReport):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyUnresolvedReferences
     def __str__(self, *args, **kwargs):
         return f'{self.__class__.__name__}:{{block_id:{self.block_id}, voltage:{self.voltage.name}}}'
 
@@ -163,7 +173,7 @@ class BlockOccupancyReport(BlockReport):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, block_id: BlockID, occupant_group: int | None, occupants: list[BlockOccupant]):
+    def __init__(self, block_id: BlockID, occupant_group: int, occupants: list[BlockOccupant]):
         super().__init__(block_id)
 
         self._occupant_group = occupant_group
@@ -196,7 +206,12 @@ class BlockOccupancyReport(BlockReport):
 
     @property
     def has_occupants(self):
-        return len(self.occupants) > 0
+        return bool(len(self.occupants))
+
+
+    @property
+    def is_empty_tail(self) -> bool:
+        return self.occupant_group > 1 and not self.has_occupants
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -213,7 +228,6 @@ class BlockOccupancyReport(BlockReport):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyUnresolvedReferences
     def __str__(self, *args, **kwargs):
         occupants = '[' + ', '.join(map(str, self.occupants)) + ']'
 

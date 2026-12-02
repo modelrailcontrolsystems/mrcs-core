@@ -54,14 +54,14 @@ class BlockHeading(JSONable, IntEnum, metaclass=ABCMetaEnum):
 # --------------------------------------------------------------------------------------------------------------------
 
 @unique
-class BlockOccupantFacing(JSONable, IntEnum, metaclass=ABCMetaEnum):
+class BlockOccupantOrientation(JSONable, IntEnum, metaclass=ABCMetaEnum):
     """
     An enumeration of all the block occupant directions
     """
 
     UNKNOWN = 0x00
-    FACING_FORWARDS = 0x02
-    FACING_BACKWARDS = 0x03
+    FORWARDS = 0x02
+    BACKWARDS = 0x03
 
 
     # ----------------------------------------------------------------------------------------------------------------

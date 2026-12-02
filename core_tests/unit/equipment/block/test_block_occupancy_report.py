@@ -14,7 +14,7 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockOccupantFacing
+from mrcs_core.equipment.block.block_enums import BlockOccupantOrientation
 from mrcs_core.equipment.block.block_id import BlockID
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_report import BlockOccupancyReport
@@ -31,7 +31,7 @@ class TestBlockOccupancyReport(unittest.TestCase):
         block_id = BlockID(address, reporter_id)
 
         occupant_group = 1
-        occupants = [BlockOccupant(0x5678, BlockOccupantFacing.FACING_BACKWARDS)]
+        occupants = [BlockOccupant(0x5678, BlockOccupantOrientation.BACKWARDS)]
 
         return BlockOccupancyReport(block_id, occupant_group, occupants)
 
@@ -41,7 +41,7 @@ class TestBlockOccupancyReport(unittest.TestCase):
         obj1 = self.__sample_block_occupancy_report()
         self.assertEqual('BlockOccupancyReport:{block_id:BlockID:{address:BlockAddress:{detector:5, channel:6}, '
                          'reporter_id:0x1234}, occupant_group:1, occupants:[BlockOccupant:{mpu_address:22136, '
-                         'facing:FACING_BACKWARDS}]}', str(obj1))
+                         'orientation:BACKWARDS}]}', str(obj1))
 
 
     def test_block_occupation_report_address(self):
@@ -70,7 +70,7 @@ class TestBlockOccupancyReport(unittest.TestCase):
         obj1 = self.__sample_block_occupancy_report()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, "group": 1, '
-                         '"occupants": [{"addr": 22136, "facing": "FACING_BACKWARDS"}]}', jstr)
+                         '"occupants": [{"addr": 22136, "orientation": "BACKWARDS"}]}', jstr)
 
 
     def test_block_occupation_report_jstr_eq(self):

@@ -14,7 +14,6 @@ from mrcs_core.data.json import JSONable
 from mrcs_core.equipment.block.block_enums import BlockHeading
 
 
-# TODO: replace heading field with Occupancy facing and MPU direction, and calculate heading?
 # --------------------------------------------------------------------------------------------------------------------
 
 class MPUAspect(JSONable):

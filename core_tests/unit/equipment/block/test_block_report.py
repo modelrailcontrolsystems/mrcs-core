@@ -40,12 +40,12 @@ class TestBlockReport(unittest.TestCase):
     def test_block_report_occupancy(self):
         self.maxDiff = None
         jstr = ('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, '
-                '"group": 1, "occupants": [{"addr": 22136, "facing": "FACING_BACKWARDS"}]}')
+                '"group": 1, "occupants": [{"addr": 22136, "orientation": "BACKWARDS"}]}')
 
         obj1 = BlockReport.construct_from_jdict(json.loads(jstr))
         self.assertEqual('BlockOccupancyReport:{block_id:BlockID:{address:BlockAddress:{detector:5, channel:6}, '
                          'reporter_id:0x1234}, occupant_group:1, occupants:[BlockOccupant:{mpu_address:22136, '
-                         'facing:FACING_BACKWARDS}]}', str(obj1))
+                         'orientation:BACKWARDS}]}', str(obj1))
 
 
     def test_bad_type(self):
