@@ -13,7 +13,7 @@ from collections import OrderedDict
 from typing import Any
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantFacing
+from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantOrientation
 from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 
 
@@ -30,22 +30,21 @@ class BlockOccupant(JSONable):
         mpu_address = int(jdict.get('addr'))
 
         # may raise KeyError
-        facing = BlockOccupantFacing[jdict.get('facing')]
+        orientation = BlockOccupantOrientation[jdict.get('orientation')]
 
-        return cls(mpu_address, facing)
+        return cls(mpu_address, orientation)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, mpu_address: int, facing: BlockOccupantFacing):  # , is_valid: bool
+    def __init__(self, mpu_address: int, orientation: BlockOccupantOrientation):  # , is_valid: bool
         self._mpu_address = mpu_address
-        self._facing = facing
-        # self._is_valid = is_valid
+        self._orientation = orientation
 
 
     def __eq__(self, other: Any):
         try:
-            return self.mpu_address == other.mpu_address and self.facing == other.facing
+            return self.mpu_address == other.mpu_address and self.orientation == other.orientation
         except (AttributeError, TypeError):
             return False
 
@@ -61,7 +60,7 @@ class BlockOccupant(JSONable):
 
 
     def direction(self, heading: BlockHeading) -> MPUDirection:
-        return MPUDirection.for_occupant_heading(self.facing, heading)
+        return MPUDirection.for_occupant_heading(self.orientation, heading)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -70,7 +69,7 @@ class BlockOccupant(JSONable):
         jdict = OrderedDict()
 
         jdict['addr'] = self.mpu_address
-        jdict['facing'] = self.facing
+        jdict['orientation'] = self.orientation
 
         return jdict
 
@@ -83,11 +82,11 @@ class BlockOccupant(JSONable):
 
 
     @property
-    def facing(self):
-        return self._facing
+    def orientation(self):
+        return self._orientation
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
-        return f'BlockOccupant:{{mpu_address:{self.mpu_address}, facing:{self.facing.name}}}'
+        return f'BlockOccupant:{{mpu_address:{self.mpu_address}, orientation:{self.orientation.name}}}'

@@ -18,7 +18,7 @@ from typing import Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.data.meta_enum import ABCMetaEnum
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantFacing
+from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantOrientation
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -35,17 +35,17 @@ class MPUDirection(JSONable, IntEnum, metaclass=ABCMetaEnum):
 
 
     @classmethod
-    def for_occupant_heading(cls, facing: BlockOccupantFacing, heading: BlockHeading) -> Self:
+    def for_occupant_heading(cls, orientation: BlockOccupantOrientation, heading: BlockHeading) -> Self:
         if heading not in [BlockHeading.UP, BlockHeading.DOWN]:
             raise ValueError(f'Cannot determine MPUDirection when heading is {heading.name}.')
 
-        if facing == BlockOccupantFacing.FACING_FORWARDS:
+        if orientation == BlockOccupantOrientation.FORWARDS:
             return cls.FORWARD if heading == BlockHeading.UP else cls.REVERSE
 
-        if facing == BlockOccupantFacing.FACING_BACKWARDS:
+        if orientation == BlockOccupantOrientation.BACKWARDS:
             return cls.REVERSE if heading == BlockHeading.UP else cls.FORWARD
 
-        raise ValueError(f'Cannot determine MPUDirection when facing is {facing.name}.')
+        raise ValueError(f'Cannot determine MPUDirection when orientation is {orientation.name}.')
 
 
     @classmethod
