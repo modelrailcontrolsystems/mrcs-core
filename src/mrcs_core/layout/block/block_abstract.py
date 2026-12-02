@@ -9,7 +9,7 @@ The intended use of the BlockAbstract is to populate an empty block database tab
 BlockStatus objects which have identity, but no information about the configuration of each block.
 """
 
-from typing import Any, List, Self
+from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.equipment.block.block_status import BlockStatus
@@ -31,7 +31,7 @@ class BlockAbstract(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, items: List[BlockStatus]):
+    def __init__(self, items: list[BlockStatus]):
         super().__init__()
         self.__items = items
 

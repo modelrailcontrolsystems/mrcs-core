@@ -54,6 +54,5 @@ class MPUFunctions(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyUnresolvedReferences
     def __str__(self, *args, **kwargs):
         return f'MPUFunctions:{{{self.as_json()}}}'
