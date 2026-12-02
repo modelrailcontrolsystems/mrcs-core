@@ -57,7 +57,6 @@ class Cronjob(JSONable):
             return False
 
 
-    # noinspection PyUnresolvedReferences
     def __lt__(self, other: Any):
         if self.on_datetime < other.on_datetime:
             return True

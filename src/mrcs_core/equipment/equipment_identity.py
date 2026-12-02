@@ -39,7 +39,6 @@ class EquipmentSpecification(JSONable, ABC):
             return False
 
 
-    # noinspection PyUnresolvedReferences
     def __lt__(self, other: Any):
         if self.equipment_type != other.equipment_type:
             if self.equipment_type is None and other.equipment_type is not None:

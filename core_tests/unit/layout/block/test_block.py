@@ -18,6 +18,7 @@ from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_enums import BlockHeading, BlockVoltage
 from mrcs_core.layout.block.block import Block
 from mrcs_core.layout.block.block_operation import BlockOperation
+from mrcs_core.layout.segment.segment import Segment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.track_segment import TrackSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
@@ -61,7 +62,7 @@ class TestBlock(unittest.TestCase):
         address = BlockAddress(1, 1)
         operation = BlockOperation.REVERSIBLE
         segment1 = cls.__sample_track_segment_1()
-        segments = OrderedDict({segment1.label: segment1})
+        segments: OrderedDict[str, Segment] = OrderedDict({segment1.label: segment1})
         return Block(label, address, operation, segments)
 
 
@@ -72,7 +73,7 @@ class TestBlock(unittest.TestCase):
         operation = BlockOperation.UP_ONLY
         segment1 = cls.__sample_track_segment_1()
         segment2 = cls.__sample_track_segment_2()
-        segments = OrderedDict({segment1.label: segment1, segment2.label: segment2})
+        segments: OrderedDict[str, Segment] = OrderedDict({segment1.label: segment1, segment2.label: segment2})
         return Block(label, address, operation, segments)
 
 
@@ -161,7 +162,7 @@ class TestBlock(unittest.TestCase):
 
         # Different label
         segment1 = self.__sample_track_segment_1()
-        segments = OrderedDict({segment1.label: segment1})
+        segments: OrderedDict[str, Segment] = OrderedDict({segment1.label: segment1})
         self.assertNotEqual(obj1, Block('BN99', BlockAddress(1, 1), BlockOperation.REVERSIBLE, segments))
 
         # Different address

@@ -85,6 +85,5 @@ class BlockID(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyUnresolvedReferences
     def __str__(self, *args, **kwargs):
         return f'BlockID:{{address:{self.address}, reporter_id:0x{self.reporter_id:04x}}}'
