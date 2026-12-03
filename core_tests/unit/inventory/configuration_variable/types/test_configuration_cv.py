@@ -16,11 +16,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.conviguration_variable.cv_report import CVReport
 from mrcs_core.inventory.configuration_variable.cv_address import CVAddress
 from mrcs_core.inventory.configuration_variable.types.configuration_cv import ConfigurationCV
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestConfigurationCV(unittest.TestCase):
+class TestConfigurationCV(MRCSTestCase):
 
     def test_configuration_cv_construct(self):
         obj1 = ConfigurationCV(CVAddress.CONFIGURATION, False, True, False, True,
@@ -31,7 +32,6 @@ class TestConfigurationCV(unittest.TestCase):
 
 
     def test_configuration_cv_construct_from_report(self):
-        self.maxDiff = None
         obj1 = CVReport(29, 0x06)
         obj2 = ConfigurationCV.construct_from_report(obj1)
         self.assertEqual('ConfigurationCV{address:CONFIGURATION{29}, reverse:False, speed_128:True, '

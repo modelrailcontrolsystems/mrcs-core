@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.inventory.motive_power_unit.speed_normalisation import SpeedNormalisation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestSpeedNormalisation(unittest.TestCase):
+class TestSpeedNormalisation(MRCSTestCase):
 
     def test_normalisation_construct(self):
         obj1 = SpeedNormalisation(0.492, 1.418)

@@ -19,11 +19,12 @@ from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONify
 from mrcs_core.operations.time.clock import Clock
 from mrcs_core.sys.host import Host
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestClockConf(unittest.TestCase):
+class TestClockConf(MRCSTestCase):
 
     def test_construct(self):
         now = ISODatetime.now()

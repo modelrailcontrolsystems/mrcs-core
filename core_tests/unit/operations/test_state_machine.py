@@ -14,6 +14,7 @@ from enum import StrEnum
 from typing import Any, cast
 
 from mrcs_core.operations.state_machine import StateMachine, StateMachineException
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -52,7 +53,7 @@ class SampleStateMachine(StateMachine[SampleNode]):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestStateMachine(unittest.TestCase):
+class TestStateMachine(MRCSTestCase):
 
     # some tests deliberately misuse the API - cast(Any, ...) stops the type checker rejecting them
 

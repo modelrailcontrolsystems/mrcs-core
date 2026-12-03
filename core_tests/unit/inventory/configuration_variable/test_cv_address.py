@@ -12,11 +12,12 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import unittest
 
 from mrcs_core.inventory.configuration_variable.cv_address import CVAddress
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCVAddress(unittest.TestCase):
+class TestCVAddress(MRCSTestCase):
 
     def test_address_list(self):
         obj1 = CVAddress.keys()

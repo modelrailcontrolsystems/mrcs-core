@@ -18,11 +18,12 @@ import jwt
 from mrcs_api.security.scope import Scope
 from mrcs_core.data.json import JSONify
 from mrcs_core.security.token import AccessToken, JWT, TokenData
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestToken(unittest.TestCase):
+class TestToken(MRCSTestCase):
 
     # TokenData tests ------------------------------------------------------------------------------------------------
 

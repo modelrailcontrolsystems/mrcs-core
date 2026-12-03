@@ -16,11 +16,12 @@ from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.layout.segment.prolog_link import PrologLink, PrologLinkConstraint
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestPrologLink(unittest.TestCase):
+class TestPrologLink(MRCSTestCase):
 
     @classmethod
     def __sample_link_0(cls):
@@ -62,7 +63,6 @@ class TestPrologLink(unittest.TestCase):
 
 
     def test_link_eq(self):
-        self.maxDiff = None
         obj1 = self.__sample_link_1()
         link_set_1 = LinkSet.new()
         link_set_1.add(obj1)
@@ -73,7 +73,6 @@ class TestPrologLink(unittest.TestCase):
 
 
     def test_link_neq(self):
-        self.maxDiff = None
         obj1 = self.__sample_link_1()
         link_set_1 = LinkSet.new()
         link_set_1.add(obj1)

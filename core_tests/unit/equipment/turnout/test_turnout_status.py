@@ -15,11 +15,12 @@ import unittest
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.equipment.turnout.turnout_status import TurnoutStatus
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTurnoutStatus(unittest.TestCase):
+class TestTurnoutStatus(MRCSTestCase):
 
     def test_turnout_status_str(self):
         label = 'TE01'

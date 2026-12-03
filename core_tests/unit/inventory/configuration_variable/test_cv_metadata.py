@@ -14,11 +14,12 @@ import unittest
 from mrcs_core.inventory.configuration_variable.cv_address import CVAddress
 from mrcs_core.inventory.configuration_variable.cv_metadata import CVMetadata
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCVMetaData(unittest.TestCase):
+class TestCVMetaData(MRCSTestCase):
 
     def test_cv_metadata_find_numeric(self):
         obj1 = CVMetadata.find(CVAddress.SHORT_ADDRESS)

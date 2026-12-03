@@ -13,11 +13,12 @@ https://stackoverflow.com/questions/8047736/how-to-load-data-from-a-file-for-a-u
 import unittest
 
 from mrcs_core.operations.speed.speed_trial_exception import SpeedTrialException
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestSpeedTrialException(unittest.TestCase):
+class TestSpeedTrialException(MRCSTestCase):
 
     def test_construct(self):
         obj1 = SpeedTrialException('something went wrong')

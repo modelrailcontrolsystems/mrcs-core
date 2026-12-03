@@ -18,11 +18,12 @@ from mrcs_core.equipment.control_router.control_router_conf import ControlRouter
 from mrcs_core.equipment.control_router.control_router_subscription import ControlRouterSubscription
 from mrcs_core.sys.host import Host
 from mrcs_core.sys.ipv4_address import IPv4Address
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestControlRouterConf(unittest.TestCase):
+class TestControlRouterConf(MRCSTestCase):
 
     @staticmethod
     def __sample_control_router_conf():

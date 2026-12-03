@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.layout.route import Route
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestRoute(unittest.TestCase):
+class TestRoute(MRCSTestCase):
 
     @classmethod
     def __sample_prolog_route(cls):
@@ -32,7 +33,6 @@ class TestRoute(unittest.TestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_route_construct_from_prolog(self):
-        self.maxDiff = None
         pdict = self.__sample_prolog_route()
         obj1 = Route.construct_from_prolog(pdict)
         self.assertEqual('Route:{heading:DOWN{2}, length:2314, configuration:TurnoutConfiguration:{positions:'

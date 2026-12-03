@@ -18,11 +18,12 @@ from mrcs_core.equipment.block.block_enums import BlockOccupantOrientation
 from mrcs_core.equipment.block.block_id import BlockID
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_report import BlockOccupancyReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestBlockOccupancyReport(unittest.TestCase):
+class TestBlockOccupancyReport(MRCSTestCase):
 
     @staticmethod
     def __sample_block_occupancy_report():
@@ -37,7 +38,6 @@ class TestBlockOccupancyReport(unittest.TestCase):
 
 
     def test_block_occupation_report_str(self):
-        self.maxDiff = None
         obj1 = self.__sample_block_occupancy_report()
         self.assertEqual('BlockOccupancyReport:{block_id:BlockID:{address:BlockAddress:{detector:5, channel:6}, '
                          'reporter_id:0x1234}, occupant_group:1, occupants:[BlockOccupant:{mpu_address:22136, '

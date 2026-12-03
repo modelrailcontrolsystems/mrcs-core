@@ -22,11 +22,12 @@ from mrcs_core.inventory.configuration_variable.types.numeric_cv import NumericC
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
 from mrcs_core.inventory.motive_power_unit.mpu import MPU
 from mrcs_core.inventory.motive_power_unit.speed_normalisation import SpeedNormalisation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestMPU(unittest.TestCase):
+class TestMPU(MRCSTestCase):
 
     @staticmethod
     def __sample_mpu(address: int):
@@ -41,7 +42,6 @@ class TestMPU(unittest.TestCase):
 
 
     def test_mpu_construct(self):
-        self.maxDiff = None
         obj1 = self.__sample_mpu(5)
         self.assertEqual('MPU:{label:DB59, address:5, operator:DB Schenker, mpu_class:59, number:59201, '
                          'manufacturer:Revolution Trains, scale:N{148}, length:145, normalisation:SpeedNormalisation:'
@@ -69,7 +69,6 @@ class TestMPU(unittest.TestCase):
 
 
     def test_mpu_json(self):
-        self.maxDiff = None
         obj1 = self.__sample_mpu(5)
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"label": "DB59", "addr": 5, "operator": "DB Schenker", "class": "59", '

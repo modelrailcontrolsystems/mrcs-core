@@ -12,7 +12,6 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import json
 import unittest
 from collections import OrderedDict
-from pathlib import Path
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Scale
@@ -22,19 +21,18 @@ from mrcs_core.inventory.configuration_variable.types.numeric_cv import NumericC
 from mrcs_core.inventory.inventory import Inventory
 from mrcs_core.inventory.motive_power_unit.mpu import MPU
 from mrcs_core.inventory.motive_power_unit.speed_normalisation import SpeedNormalisation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestInventory(unittest.TestCase):
-    __inventory_filename = Path(__file__).parent / 'data' / 'test_001_inventory.json'
+class TestInventory(MRCSTestCase):
     __inventory_jdict = None
 
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__inventory_filename) as fp:
-            cls.__inventory_jdict = json.load(fp)
+        cls.__inventory_jdict = cls.load_json('test_001_inventory.json')
 
 
     @classmethod
@@ -150,7 +148,6 @@ class TestInventory(unittest.TestCase):
     # String representation & serialization --------------------------------------------------------------------------
 
     def test_inventory_str(self):
-        self.maxDiff = None
         inventory = Inventory.construct_from_jdict(self.__inventory_jdict, name='test_001')
 
         expected = ('Inventory:{name:test_001, label:INV001, description:Test inventory 001, mpus:[MPU:{label:DB59, '

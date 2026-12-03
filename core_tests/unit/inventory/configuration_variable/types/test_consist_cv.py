@@ -16,11 +16,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.conviguration_variable.cv_report import CVReport
 from mrcs_core.inventory.configuration_variable.cv_address import CVAddress
 from mrcs_core.inventory.configuration_variable.types.consist_cv import ConsistCV
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestConsistCV(unittest.TestCase):
+class TestConsistCV(MRCSTestCase):
 
     def test_consist_cv_construct(self):
         obj1 = ConsistCV(CVAddress.CONSIST_ADDRESS, True, 27)

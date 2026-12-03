@@ -20,11 +20,12 @@ from mrcs_core.equipment.equipment_enums import EquipmentType
 from mrcs_core.equipment.equipment_identity import EquipmentFilter, EquipmentIdentifier
 from mrcs_core.messaging.routing_key import PublicationRoutingKey
 from mrcs_core.operations.recorder.message_record import MessageRecord
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestMessageRecord(unittest.TestCase):
+class TestMessageRecord(MRCSTestCase):
 
 
     def test_construct(self):

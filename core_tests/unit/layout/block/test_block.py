@@ -22,11 +22,12 @@ from mrcs_core.layout.segment.segment import Segment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.track_segment import TrackSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestBlock(unittest.TestCase):
+class TestBlock(MRCSTestCase):
 
     @classmethod
     def __sample_simple_segment_link_1(cls):
@@ -92,7 +93,6 @@ class TestBlock(unittest.TestCase):
 
 
     def test_block_str(self):
-        self.maxDiff = None
         obj1 = self.__sample_block_1()
         self.assertEqual('Block:{label:BN01, address:BlockAddress:{detector:1, channel:1}, operation:REVERSIBLE, '
                          'segments:[TrackSegment:{label:S01, up_link:FixedSegmentLink:{next_location:'
@@ -126,7 +126,6 @@ class TestBlock(unittest.TestCase):
 
 
     def test_block_jstr(self):
-        self.maxDiff = None
         obj1 = self.__sample_block_1()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"label": "BN01", "addr": "1/1", "operation": "REVERSIBLE", '

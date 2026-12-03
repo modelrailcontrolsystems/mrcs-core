@@ -13,14 +13,14 @@ import json
 import unittest
 
 from mrcs_core.equipment.equipment_report import EquipmentReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestEquipment(unittest.TestCase):
+class TestEquipment(MRCSTestCase):
 
     def test_block_occupancy_report(self):
-        self.maxDiff = None
         jstr = ('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, '
                 '"group": 1, "occupants": [{"addr": 22136, "orientation": "BACKWARDS"}]}')
         obj1 = EquipmentReport.construct_from_jdict(json.loads(jstr))

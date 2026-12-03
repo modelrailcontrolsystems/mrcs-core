@@ -9,10 +9,8 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import json
 import unittest
 from collections import OrderedDict
-from pathlib import Path as FilePath
 
 from mrcs_core.data.scale import Scale
 from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
@@ -21,6 +19,7 @@ from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
 from mrcs_core.inventory.inventory import Inventory
 from mrcs_core.inventory.inventory_navigator import InventoryNavigator
 from mrcs_core.inventory.motive_power_unit.mpu import MPU
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -35,16 +34,13 @@ class _DummyInventoryNavigator(InventoryNavigator):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestInventoryNavigator(unittest.TestCase):
-    __data_dir = FilePath(__file__).parent / 'data'
-
+class TestInventoryNavigator(MRCSTestCase):
     __inventory = None
 
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__data_dir / 'test_001_inventory.json') as fp:
-            cls.__inventory = Inventory.construct_from_jdict(json.load(fp), name='test_001')
+        cls.__inventory = cls.load_jsonable(Inventory, 'test_001_inventory.json', name='test_001')
 
 
     # fixtures -------------------------------------------------------------------------------------------------------

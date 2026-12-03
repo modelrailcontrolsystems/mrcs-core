@@ -9,25 +9,22 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import json
 import unittest
-from pathlib import Path
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.sys.server import Server
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestServer(unittest.TestCase):
-    __filename1 = Path(__file__).parent / 'data' / 'server.json'
+class TestServer(MRCSTestCase):
     __jdict1 = None
 
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__filename1) as fp:
-            cls.__jdict1 = json.load(fp)
+        cls.__jdict1 = cls.load_json('server.json')
 
 
     def test_server_construct(self):

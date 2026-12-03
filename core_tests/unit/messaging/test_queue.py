@@ -10,24 +10,24 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 https://stackoverflow.com/questions/8047736/how-to-load-data-from-a-file-for-a-unit-test-in-python
 """
 
-import json
 import unittest
-from pathlib import Path
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.messaging.queue import Queue
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestQueue(unittest.TestCase):
-    __filename1 = Path(__file__).parent / 'data' / 'rabbitmq_queue1.json'
-    with open(__filename1) as fp:
-        __jdict1 = json.load(fp)
+class TestQueue(MRCSTestCase):
+    __jdict1 = None
+    __jdict2 = None
 
-    __filename2 = Path(__file__).parent / 'data' / 'rabbitmq_queue2.json'
-    with open(__filename2) as fp:
-        __jdict2 = json.load(fp)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.__jdict1 = cls.load_json('rabbitmq_queue1.json')
+        cls.__jdict2 = cls.load_json('rabbitmq_queue2.json')
 
 
     def test_construct_from_jdict(self):

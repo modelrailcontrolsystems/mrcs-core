@@ -9,46 +9,25 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import os.path
 import unittest
 
 from mrcs_core.data.csv import CSV
-from mrcs_core.sys.host import Host
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCSV(unittest.TestCase):
-
-    @classmethod
-    def __test_dir(cls):
-        return os.path.join(Host.mrcs_abs_dir(), Host.test_dir())
-
-
-    @classmethod
-    def __test_abs_filename(cls):
-        return os.path.join(cls.__test_dir(), 'test_csv_1.csv')
-
-
-    @classmethod
-    def setUpClass(cls):
-        os.makedirs(cls.__test_dir(), exist_ok=True)
+class TestCSV(MRCSTestCase):
+    __SCRATCH_FILENAME = 'test_csv_1.csv'
 
 
     @classmethod
     def tearDownClass(cls):
-        try:
-            os.remove(cls.__test_abs_filename())
-        except FileNotFoundError:
-            pass
+        cls.remove_scratch_file(cls.__SCRATCH_FILENAME)
 
 
     def setUp(self):
-        try:
-            abs_filename = os.path.join(Host.mrcs_abs_dir(), Host.test_dir(), 'test_csv_1.csv')
-            os.remove(abs_filename)
-        except FileNotFoundError:
-            pass
+        self.remove_scratch_file(self.__SCRATCH_FILENAME)
 
 
     @classmethod
@@ -89,7 +68,7 @@ class TestCSV(unittest.TestCase):
 
     def test_csv_write(self):
         data1 = self.__sample_dict_initial_array_1()
-        abs_filename = os.path.join(Host.mrcs_abs_dir(), Host.test_dir(), 'test_csv_1.csv')
+        abs_filename = self.scratch_path(self.__SCRATCH_FILENAME)
         CSV.write(data1, filename=abs_filename)
         data2 = CSV.read(filename=abs_filename)
         self.assertEqual(self.__sample_dict_final_array_1(), data2)
@@ -97,14 +76,14 @@ class TestCSV(unittest.TestCase):
 
     def test_csv_write_empty(self):
         data1 = []
-        abs_filename = self.__test_abs_filename()
+        abs_filename = self.scratch_path(self.__SCRATCH_FILENAME)
         CSV.write(data1, filename=abs_filename)
         data2 = CSV.read(filename=abs_filename)
         self.assertEqual([], data2)
 
 
     def test_csv_append(self):
-        abs_filename = self.__test_abs_filename()
+        abs_filename = self.scratch_path(self.__SCRATCH_FILENAME)
         CSV.write(self.__sample_dict_initial_array_1(), filename=abs_filename)
         CSV.write(self.__sample_dict_initial_array_2(), filename=abs_filename, append=True)
         data2 = CSV.read(filename=abs_filename)

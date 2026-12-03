@@ -12,11 +12,12 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import unittest
 
 from mrcs_core.sys.env_paths import EnvPaths
+from mrcs_core.test_support.mrcs_test_case import MRCSAsyncTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestEnvPaths(unittest.IsolatedAsyncioTestCase):
+class TestEnvPaths(MRCSAsyncTestCase):
 
     def test_construct(self):
         mrcs = EnvPaths.mrcs()

@@ -20,11 +20,12 @@ from mrcs_core.layout.segment.segment_builder import SegmentBuilder
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.track_segment import TrackSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTrackSegment(unittest.TestCase):
+class TestTrackSegment(MRCSTestCase):
 
     @classmethod
     def __sample_simple_segment_link_1(cls):
@@ -84,7 +85,6 @@ class TestTrackSegment(unittest.TestCase):
 
 
     def test_track_segment_str(self):
-        self.maxDiff = None
         obj1 = self.__sample_track_segment_1()
         self.assertEqual('TrackSegment:{label:S01, up_link:FixedSegmentLink:{next_location:SegmentLocation:'
                          '{block_label:BN01, segment_label:S02}}, down_link:None, length:60}', str(obj1))
@@ -101,7 +101,6 @@ class TestTrackSegment(unittest.TestCase):
 
 
     def test_track_segment_jstr(self):
-        self.maxDiff = None
         obj1 = self.__sample_track_segment_1()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "TrackSegment", "label": "S01", "length": 60, '

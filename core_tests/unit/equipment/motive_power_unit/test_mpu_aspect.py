@@ -15,11 +15,12 @@ import unittest
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.motive_power_unit.mpu_aspect import MPUAspect
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestMPUAspect(unittest.TestCase):
+class TestMPUAspect(MRCSTestCase):
 
     @staticmethod
     def __sample_mpu_aspect():

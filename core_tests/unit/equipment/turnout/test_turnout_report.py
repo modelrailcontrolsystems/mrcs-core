@@ -15,11 +15,12 @@ import unittest
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.equipment.turnout.turnout_report import TurnoutReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTurnoutReport(unittest.TestCase):
+class TestTurnoutReport(MRCSTestCase):
 
     def test_turnout_report_str(self):
         address = 3

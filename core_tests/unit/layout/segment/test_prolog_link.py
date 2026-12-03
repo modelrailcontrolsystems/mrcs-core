@@ -15,11 +15,12 @@ from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.layout.segment.prolog_link import PrologLink, PrologLinkConstraint
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestPrologLink(unittest.TestCase):
+class TestPrologLink(MRCSTestCase):
 
     @classmethod
     def __sample_link_0(cls):
@@ -49,7 +50,6 @@ class TestPrologLink(unittest.TestCase):
 
 
     def test_link_str_1(self):
-        self.maxDiff = None
         obj1 = self.__sample_link_1()
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BS06, segment_label:TW02}, heading:UP{1}, '
@@ -58,7 +58,6 @@ class TestPrologLink(unittest.TestCase):
 
 
     def test_link_str_2(self):
-        self.maxDiff = None
         obj1 = self.__sample_link_2()
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BS06, segment_label:TW02}, heading:UP{1}, '

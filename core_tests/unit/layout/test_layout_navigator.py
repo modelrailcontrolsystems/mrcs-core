@@ -9,10 +9,8 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import json
 import unittest
 from collections import OrderedDict
-from pathlib import Path as FilePath
 
 from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
@@ -30,6 +28,7 @@ from mrcs_core.layout.segment.track_segment import TrackSegment
 from mrcs_core.layout.segment.turnout_segment import TurnoutSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.station.station import Station
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -44,9 +43,7 @@ class _DummyLayoutNavigator(LayoutNavigator):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestLayoutNavigator(unittest.TestCase):
-    __data_dir = FilePath(__file__).parent / 'data'
-
+class TestLayoutNavigator(MRCSTestCase):
     __layout = None
     __turnouts_p0 = None
     __turnouts_p1 = None
@@ -54,8 +51,7 @@ class TestLayoutNavigator(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__data_dir / 'test_001_layout.json') as fp:
-            cls.__layout = Layout.construct_from_jdict(json.load(fp), name='test_001')
+        cls.__layout = cls.load_jsonable(Layout, 'test_001_layout.json', name='test_001')
 
         cls.__turnouts_p0 = cls.__load_turnout_configuration('turnouts_p0.json')
         cls.__turnouts_p1 = cls.__load_turnout_configuration('turnouts_p1.json')
@@ -63,8 +59,7 @@ class TestLayoutNavigator(unittest.TestCase):
 
     @classmethod
     def __load_turnout_configuration(cls, filename):
-        with open(cls.__data_dir / filename) as fp:
-            turnouts = [TurnoutStatus.construct_from_jdict(jdict) for jdict in json.load(fp)]
+        turnouts = [TurnoutStatus.construct_from_jdict(jdict) for jdict in cls.load_json(filename)]
 
         return TurnoutConfiguration.construct_from_turnouts(*turnouts)
 

@@ -12,11 +12,12 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import unittest
 
 from mrcs_core.data.linear_regression import LinearRegression
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestLinearRegression(unittest.TestCase):
+class TestLinearRegression(MRCSTestCase):
 
     @classmethod
     def __sample_exact_data(cls):

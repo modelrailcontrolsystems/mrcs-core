@@ -18,11 +18,12 @@ from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.segment_link.segment_link_builder import SegmentLinkBuilder
 from mrcs_core.layout.segment_link.switched_segment_link import SwitchedSegmentLink
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestSegmentLink(unittest.TestCase):
+class TestSegmentLink(MRCSTestCase):
 
     @classmethod
     def __sample_simple_segment_link_1(cls):

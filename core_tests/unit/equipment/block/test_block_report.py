@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_report import BlockReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestBlockReport(unittest.TestCase):
+class TestBlockReport(MRCSTestCase):
 
     def test_block_report_status(self):
         jstr = ('{"type": "BlockVoltageReport", "id": {"addr": "5/6", "rid": 4660}, '
@@ -38,7 +39,6 @@ class TestBlockReport(unittest.TestCase):
 
 
     def test_block_report_occupancy(self):
-        self.maxDiff = None
         jstr = ('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, '
                 '"group": 1, "occupants": [{"addr": 22136, "orientation": "BACKWARDS"}]}')
 

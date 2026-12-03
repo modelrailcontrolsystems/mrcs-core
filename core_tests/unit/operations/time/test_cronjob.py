@@ -18,11 +18,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.equipment_enums import EquipmentType
 from mrcs_core.equipment.equipment_identity import EquipmentIdentifier
 from mrcs_core.operations.time.cronjob import Cronjob
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCronjob(unittest.TestCase):
+class TestCronjob(MRCSTestCase):
 
     def test_construct(self):
         target = EquipmentIdentifier(EquipmentType.SCH, None, 1)

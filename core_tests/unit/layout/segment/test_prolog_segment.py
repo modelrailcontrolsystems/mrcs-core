@@ -13,11 +13,12 @@ import unittest
 
 from mrcs_core.layout.segment.prolog_segment import PrologSegment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestPrologSegment(unittest.TestCase):
+class TestPrologSegment(MRCSTestCase):
 
     def test_properties(self):
         location = SegmentLocation('BN06', 'TW02')

@@ -12,7 +12,6 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import json
 import unittest
 from collections import OrderedDict
-from pathlib import Path
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Gauge
@@ -25,19 +24,18 @@ from mrcs_core.layout.platform.platform_alignment import PlatformAlignment
 from mrcs_core.layout.platform.platform_location import PlatformLocation
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.station.station import Station
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestLayout(unittest.TestCase):
-    __layout_filename = Path(__file__).parent / 'data' / 'test_001_layout.json'
+class TestLayout(MRCSTestCase):
     __layout_jdict = None
 
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__layout_filename) as fp:
-            cls.__layout_jdict = json.load(fp)
+        cls.__layout_jdict = cls.load_json('test_001_layout.json')
 
 
     @classmethod
@@ -140,7 +138,6 @@ class TestLayout(unittest.TestCase):
     # String representation & serialization --------------------------------------------------------------------------
 
     def test_layout_str(self):
-        self.maxDiff = None
         layout = Layout.construct_from_jdict(self.__layout_jdict, name='test_001')
 
         expected = ('Layout:{name:test_001, label:TST001, description:Test layout 001, gauge:N{148}, blocks:'

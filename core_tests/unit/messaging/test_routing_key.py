@@ -9,21 +9,23 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import json
 import unittest
-from pathlib import Path
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.messaging.message import Message
 from mrcs_core.messaging.routing_key import PublicationRoutingKey
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestRoutingKey(unittest.TestCase):
-    __filename1 = Path(__file__).parent / 'data' / 'message.json'
-    with open(__filename1) as fp:
-        __jdict1 = json.load(fp)
+class TestRoutingKey(MRCSTestCase):
+    __jdict1 = None
+
+
+    @classmethod
+    def setUpClass(cls):
+        cls.__jdict1 = cls.load_json('message.json')
 
 
     def test_routing_construct(self):

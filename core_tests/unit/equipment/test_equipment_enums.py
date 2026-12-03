@@ -12,11 +12,12 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import unittest
 
 from mrcs_core.equipment.equipment_enums import CLK, CLU, CRT, EquipmentType
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestEquipmentType(unittest.TestCase):
+class TestEquipmentType(MRCSTestCase):
 
     def test_keys(self):
         self.assertEqual(['ALR', 'API', 'CLK', 'CRT', 'REC', 'CLU', 'TST',
@@ -70,7 +71,7 @@ class TestEquipmentType(unittest.TestCase):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCLU(unittest.TestCase):
+class TestCLU(MRCSTestCase):
 
     def test_keys(self):
         self.assertEqual(['ALERT', 'COMMANDER', 'INVENTORY_MANAGER', 'LAYOUT_MANAGER', 'SUBSCRIBER'], list(CLU.keys()))
@@ -116,7 +117,7 @@ class TestCLU(unittest.TestCase):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCLK(unittest.TestCase):
+class TestCLK(MRCSTestCase):
 
     def test_keys(self):
         self.assertEqual(['CRON', 'CRONTAB', 'CLOCK_CONF', 'CLOCK_MANAGER'], list(CLK.keys()))
@@ -160,7 +161,7 @@ class TestCLK(unittest.TestCase):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCRT(unittest.TestCase):
+class TestCRT(MRCSTestCase):
 
     def test_keys(self):
         self.assertEqual(['ROUTER', 'UNCLASSIFIED', 'COMMON',
