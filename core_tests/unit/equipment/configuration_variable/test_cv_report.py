@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.conviguration_variable.cv_report import CVReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCVReport(unittest.TestCase):
+class TestCVReport(MRCSTestCase):
 
     def test_cv_report_str(self):
         obj1 = CVReport(1, 2)

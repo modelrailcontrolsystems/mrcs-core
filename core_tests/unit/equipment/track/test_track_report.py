@@ -15,11 +15,12 @@ import unittest
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.track.track_enums import TrackMode
 from mrcs_core.equipment.track.track_report import TrackReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTrackReport(unittest.TestCase):
+class TestTrackReport(MRCSTestCase):
 
     def test_track(self):
         mode = TrackMode.POWER_ON

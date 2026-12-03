@@ -22,11 +22,12 @@ from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.turnout_segment import TurnoutSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.segment_link.switched_segment_link import SwitchedSegmentLink
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTurnoutSegment(unittest.TestCase):
+class TestTurnoutSegment(MRCSTestCase):
 
     @classmethod
     def __sample_simple_segment_link(cls):
@@ -104,7 +105,6 @@ class TestTurnoutSegment(unittest.TestCase):
 
 
     def test_turnout_segment_str(self):
-        self.maxDiff = None
         obj1 = self.__sample_turnout_segment_1()
         self.assertEqual('TurnoutSegment:{label:TN01, address:1, up_link:FixedSegmentLink:'
                          '{next_location:SegmentLocation:{block_label:BN01, segment_label:S02}}, '
@@ -114,7 +114,6 @@ class TestTurnoutSegment(unittest.TestCase):
 
 
     def test_turnout_segment_as_json(self):
-        self.maxDiff = None
         obj1 = self.__sample_turnout_segment_1()
         jdict = obj1.as_json()
         self.assertEqual('TurnoutSegment', jdict['type'])
@@ -127,7 +126,6 @@ class TestTurnoutSegment(unittest.TestCase):
 
 
     def test_turnout_segment_jstr(self):
-        self.maxDiff = None
         obj1 = self.__sample_turnout_segment_1()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "TurnoutSegment", "label": "TN01", "addr": 1, '

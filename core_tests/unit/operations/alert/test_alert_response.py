@@ -16,11 +16,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.operations.alert.alert_action import AlertAction
 from mrcs_core.operations.alert.alert_command import AlertCommand
 from mrcs_core.operations.alert.alert_response import AlertResponse
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestAlertResponse(unittest.TestCase):
+class TestAlertResponse(MRCSTestCase):
 
     # --------------------------------------------------------------------------------------------------------------------
 

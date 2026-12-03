@@ -17,11 +17,12 @@ from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantOrientation, BlockVoltage
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_status import BlockStatus
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestBlockStatus(unittest.TestCase):
+class TestBlockStatus(MRCSTestCase):
 
     @staticmethod
     def __sample_block_status():
@@ -36,7 +37,6 @@ class TestBlockStatus(unittest.TestCase):
 
 
     def test_block_status_str(self):
-        self.maxDiff = None
         obj1 = self.__sample_block_status()
         self.assertEqual('BlockStatus:{label:N01, address:BlockAddress:{detector:5, channel:6}, heading:UP, '
                          'voltage:OCCUPIED_WITH_VOLTAGE, occupants:[BlockOccupant:{mpu_address:4660, '
@@ -56,7 +56,6 @@ class TestBlockStatus(unittest.TestCase):
 
 
     def test_block_occupation_report_jstr(self):
-        self.maxDiff = None
         obj1 = self.__sample_block_status()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "BlockStatus", "label": "N01", "addr": "5/6", "heading": "UP", '

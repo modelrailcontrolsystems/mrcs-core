@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.control_router.control_router_report import ControlRouterReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestControlRouterReport(unittest.TestCase):
+class TestControlRouterReport(MRCSTestCase):
 
     def test_control_router(self):
         main_current = 1

@@ -16,11 +16,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.equipment.turnout.turnout_status import TurnoutStatus
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTurnoutConfiguration(unittest.TestCase):
+class TestTurnoutConfiguration(MRCSTestCase):
 
     @staticmethod
     def __sample_turnout_status_group_valid():

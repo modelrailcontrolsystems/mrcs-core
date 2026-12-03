@@ -18,11 +18,12 @@ from mrcs_core.layout.platform.platform import Platform
 from mrcs_core.layout.platform.platform_alignment import PlatformAlignment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.station.station import Station
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestStation(unittest.TestCase):
+class TestStation(MRCSTestCase):
 
     @classmethod
     def __sample_station_1(cls):

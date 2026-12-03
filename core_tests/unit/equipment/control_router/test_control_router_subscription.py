@@ -15,11 +15,12 @@ import unittest
 from mrcs_control.dcc.z21.command.broadcast import Broadcast
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.control_router.control_router_subscription import ControlRouterSubscription
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestControlRouterSubscription(unittest.TestCase):
+class TestControlRouterSubscription(MRCSTestCase):
 
     def test_control_router_subscription(self):
         flags = [Broadcast.TRACK, Broadcast.CAN_DETECTOR, Broadcast.X_LOCO_INFO_ALL]

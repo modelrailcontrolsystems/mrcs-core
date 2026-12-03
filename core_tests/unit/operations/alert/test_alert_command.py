@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.operations.alert.alert_command import AlertCommand
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestAlertCommand(unittest.TestCase):
+class TestAlertCommand(MRCSTestCase):
 
     # --------------------------------------------------------------------------------------------------------------------
     # construct_RESOLVE

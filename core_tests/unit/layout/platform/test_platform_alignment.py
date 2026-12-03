@@ -13,11 +13,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.layout.platform.platform_alignment import PlatformAlignment
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestPlatformAlignment(unittest.TestCase):
+class TestPlatformAlignment(MRCSTestCase):
 
     def test_platform_alignment_members(self):
         self.assertEqual(['UP_LEFT', 'UP_RIGHT'], list(PlatformAlignment.keys()))

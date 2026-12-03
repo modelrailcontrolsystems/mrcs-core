@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestSegmentLocation(unittest.TestCase):
+class TestSegmentLocation(MRCSTestCase):
 
     @classmethod
     def __sample_location_1(cls):

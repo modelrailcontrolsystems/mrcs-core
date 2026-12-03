@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.equipment.conviguration_variable.cv_report import CVReport
 from mrcs_core.inventory.configuration_variable.cv_builder import CVBuilder
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestCVBuilder(unittest.TestCase):
+class TestCVBuilder(MRCSTestCase):
 
     def test_cv_builder_report_configuration(self):
         obj1 = CVReport(29, 0x06)

@@ -9,24 +9,21 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import json
 import unittest
-from pathlib import Path
 
 from mrcs_core.data.dot import Dot
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestDot(unittest.TestCase):
-    __dict_filename = Path(__file__).parent / 'data' / 'dot_dict.json'
+class TestDot(MRCSTestCase):
     __dict = None
 
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__dict_filename) as fp:
-            cls.__dict = json.load(fp)
+        cls.__dict = cls.load_json('dot_dict.json')
 
 
     # path -----------------------------------------------------------------------------------------------------------

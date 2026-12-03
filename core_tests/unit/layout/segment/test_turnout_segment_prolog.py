@@ -9,25 +9,22 @@ https://realpython.com/python-testing/
 https://www.jetbrains.com/help/pycharm/creating-tests.html
 """
 
-import json
 import unittest
-from pathlib import Path
 
 from mrcs_core.layout.block.block import Block
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestTurnoutSegmentProlog(unittest.TestCase):
-    __block_filename = Path(__file__).parent / 'data' / 'turnout_block.json'
+class TestTurnoutSegmentProlog(MRCSTestCase):
     __block_jdict = None
 
 
     @classmethod
     def setUpClass(cls):
-        with open(cls.__block_filename) as fp:
-            cls.__block_jdict = json.load(fp)
+        cls.__block_jdict = cls.load_json('turnout_block.json')
 
 
     def test_as_prolog_segment(self):

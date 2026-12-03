@@ -16,11 +16,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.layout.platform.platform import Platform
 from mrcs_core.layout.platform.platform_alignment import PlatformAlignment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestPlatform(unittest.TestCase):
+class TestPlatform(MRCSTestCase):
 
     @classmethod
     def __sample_platform_1(cls):
@@ -58,7 +59,6 @@ class TestPlatform(unittest.TestCase):
 
 
     def test_platform_str(self):
-        self.maxDiff = None
         obj1 = self.__sample_platform_1()
         # the alignment is reported by member name, whereas as_json emits its value
         self.assertEqual('Platform:{label:1, alignment:UP_LEFT, '
@@ -77,7 +77,6 @@ class TestPlatform(unittest.TestCase):
 
 
     def test_platform_jstr(self):
-        self.maxDiff = None
         obj1 = self.__sample_platform_1()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"label": 1, "alignment": "LEFT", "origin": "BN01.S01", '

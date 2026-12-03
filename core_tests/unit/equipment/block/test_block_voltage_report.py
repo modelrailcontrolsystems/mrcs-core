@@ -17,11 +17,12 @@ from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.equipment.block.block_id import BlockID
 from mrcs_core.equipment.block.block_report import BlockVoltageReport
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestBlockVoltageReport(unittest.TestCase):
+class TestBlockVoltageReport(MRCSTestCase):
 
     @staticmethod
     def __sample_block_voltage_report():

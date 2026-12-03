@@ -14,11 +14,12 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_address import BlockAddress
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestBlockAddress(unittest.TestCase):
+class TestBlockAddress(MRCSTestCase):
 
     @staticmethod
     def __sample_block_address():

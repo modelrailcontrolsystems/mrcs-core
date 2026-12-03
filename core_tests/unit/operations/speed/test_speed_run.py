@@ -23,11 +23,12 @@ from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
 from mrcs_core.operations.speed.speed_log import SpeedLog
 from mrcs_core.operations.speed.speed_run import SpeedRun
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestSpeedRun(unittest.TestCase):
+class TestSpeedRun(MRCSTestCase):
 
     @staticmethod
     def __mpu_status(reported_speed: int, actual_speed: float):
@@ -56,7 +57,6 @@ class TestSpeedRun(unittest.TestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_construct(self):
-        self.maxDiff = None
         obj1 = self.__sample_run_1()
         self.assertEqual('SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:5, '
                          'average_reported_speed:12.125, average_actual_speed:7.1, elapsed_time:17.123, '
@@ -83,7 +83,6 @@ class TestSpeedRun(unittest.TestCase):
 
 
     def test_json(self):
-        self.maxDiff = None
         obj1 = self.__sample_run_1()
         self.assertEqual('{"scale": "N", "distance": 500, "direction": "UP", "throttle": 5, "ars": 12.125, '
                          '"aas": 7.1, "elapsed": 17.123, "model_ms_speed": 0.029, "real_kph_speed": 15.5, '

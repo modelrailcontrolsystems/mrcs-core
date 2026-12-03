@@ -13,11 +13,12 @@ import json
 import unittest
 
 from mrcs_core.equipment.equipment_identity import EquipmentIdentifier
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestEquipmentIdentifier(unittest.TestCase):
+class TestEquipmentIdentifier(MRCSTestCase):
 
     def test_construct_from_none_jdict(self):
         obj1 = EquipmentIdentifier.construct_from_jdict({})

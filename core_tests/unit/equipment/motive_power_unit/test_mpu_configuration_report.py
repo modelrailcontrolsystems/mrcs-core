@@ -16,11 +16,12 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.motive_power_unit.mpu_configuration_report import MPUConfigurationReport
 from mrcs_core.equipment.motive_power_unit.mpu_enums import ThrottleSteps
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestMPUConfigurationReport(unittest.TestCase):
+class TestMPUConfigurationReport(MRCSTestCase):
 
     def test_construct_mpu_configuration_report(self):
         mpu_address = 3

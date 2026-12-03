@@ -14,11 +14,12 @@ import unittest
 from zoneinfo import ZoneInfo
 
 from mrcs_core.data.iso_datetime import ISODatetime
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestISODatetime(unittest.TestCase):
+class TestISODatetime(MRCSTestCase):
 
     def test_construct_from_none_jdict(self):
         obj1 = ISODatetime.construct_from_jdict({})

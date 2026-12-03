@@ -11,9 +11,7 @@ https://stackoverflow.com/questions/8047736/how-to-load-data-from-a-file-for-a-u
 """
 
 import json
-import os
 import unittest
-from pathlib import Path
 
 from mrcs_core.data.csv import CSV
 from mrcs_core.data.iso_datetime import ISODatetime
@@ -23,41 +21,18 @@ from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.operations.speed.speed_run import SpeedRun
 from mrcs_core.operations.speed.speed_trial import SpeedTrial
 from mrcs_core.sys.host import Host
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestSpeedTrial(unittest.TestCase):
-
-    @classmethod
-    def __test_dir(cls):
-        return os.path.join(Host.mrcs_abs_dir(), Host.test_dir())
-
-
-    @classmethod
-    def __test_abs_filename(cls):
-        return os.path.join(cls.__test_dir(), 'test_TEST00_BS05.csv')
-
-
-    @classmethod
-    def __test_ref_filename(cls):
-        return Path(__file__).parent / 'data' / 'test_TEST00_BS05.csv'
-
-
-    @classmethod
-    def setUpClass(cls):
-        try:
-            os.mkdir(cls.__test_dir())
-        except FileExistsError:
-            pass
+class TestSpeedTrial(MRCSTestCase):
+    __CSV_FILENAME = 'test_TEST00_BS05.csv'
 
 
     @classmethod
     def tearDownClass(cls):
-        try:
-            os.remove(cls.__test_abs_filename())
-        except FileNotFoundError:
-            pass
+        cls.remove_scratch_file(cls.__CSV_FILENAME)
 
 
     @classmethod
@@ -87,7 +62,6 @@ class TestSpeedTrial(unittest.TestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_construct(self):
-        self.maxDiff = None
         obj1 = self.__sample_trial_1()
         self.assertEqual('SpeedTrial:{name:TEST00_BS05, mpu_label:TEST00, block_label:BS05, runs:[SpeedRun:'
                          '{scale:N{148}, distance:500, direction:UP{1}, throttle:5, average_reported_speed:12.125, '
@@ -99,7 +73,6 @@ class TestSpeedTrial(unittest.TestCase):
 
 
     def test_add_run(self):
-        self.maxDiff = None
         obj1 = SpeedTrial('TEST00', 'BS05')
         obj1.add_run(self.__sample_run_3())
         self.assertEqual('SpeedTrial:{name:TEST00_BS05, mpu_label:TEST00, block_label:BS05, runs:[SpeedRun:'
@@ -109,7 +82,6 @@ class TestSpeedTrial(unittest.TestCase):
 
 
     def test_json(self):
-        self.maxDiff = None
         obj1 = self.__sample_trial_1()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"mpu_label": "TEST00", "block_label": "BS05", "runs": [{"scale": "N", "distance": 500, '
@@ -136,9 +108,8 @@ class TestSpeedTrial(unittest.TestCase):
 
 
     def test_csv(self):
-        self.maxDiff = None
-        abs_ref_filename = self.__test_ref_filename()
-        abs_new_filename = self.__test_abs_filename()
+        abs_ref_filename = self.data_path(self.__CSV_FILENAME)
+        abs_new_filename = self.scratch_path(self.__CSV_FILENAME)
         obj1 = self.__sample_trial_1()
         jdict = JSONify.as_jdict(obj1.runs)
         CSV.write(jdict, filename=abs_new_filename)  # , filename=abs_new_filename

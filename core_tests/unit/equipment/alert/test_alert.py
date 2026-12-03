@@ -16,11 +16,12 @@ from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.alert.alert import Alert
 from mrcs_core.equipment.alert.alert_enums import Impact, Severity, Subject
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestAlert(unittest.TestCase):
+class TestAlert(MRCSTestCase):
 
     @classmethod
     def __sample_alert(cls):

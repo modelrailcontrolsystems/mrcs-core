@@ -17,11 +17,12 @@ from mrcs_core.equipment.conviguration_variable.cv_report import CVReport
 from mrcs_core.inventory.configuration_variable.cv_address import CVAddress
 from mrcs_core.inventory.configuration_variable.types.manufacturer_cv import ManufacturerCV
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestManufacturerCV(unittest.TestCase):
+class TestManufacturerCV(MRCSTestCase):
 
     def test_manufacturer_cv_construct(self):
         obj1 = ManufacturerCV(CVAddress.MANUFACTURER_ID, Manufacturer.ZIMO_ELEKTRONIK)

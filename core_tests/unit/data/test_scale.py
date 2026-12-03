@@ -12,11 +12,12 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 import unittest
 
 from mrcs_core.data.scale import Conv, Gauge, Scale
+from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestConv(unittest.TestCase):
+class TestConv(MRCSTestCase):
 
     def test_metres_to_kilometres(self):
         self.assertAlmostEqual(1.0, 1000 * Conv.METRES_TO_KILOMETRES)
@@ -49,7 +50,7 @@ class TestConv(unittest.TestCase):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestGauge(unittest.TestCase):
+class TestGauge(MRCSTestCase):
 
     def test_gauge_values(self):
         self.assertEqual([45, 76, 120, 148], [gauge.value for gauge in Gauge.items()])
@@ -89,7 +90,7 @@ class TestGauge(unittest.TestCase):
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class TestScale(unittest.TestCase):
+class TestScale(MRCSTestCase):
 
     def test_scale_values(self):
         self.assertEqual([45, 76, 87, 120, 148], [scale.value for scale in Scale.items()])
