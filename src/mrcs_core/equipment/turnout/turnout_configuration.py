@@ -63,6 +63,10 @@ class TurnoutConfiguration(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
+    def as_prolog(self):
+        return [(label.lower(), position.as_prolog()) for label, position in self.positions.items()]
+
+
     def as_json(self, **kwargs):
         return {label: position.name for label, position in self.positions.items()}
 
