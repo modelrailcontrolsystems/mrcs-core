@@ -92,6 +92,19 @@ class TestTurnoutConfiguration(MRCSTestCase):
         self.assertEqual(config, config2)
 
 
+    def test_turnout_configuration_prolog(self):
+        config = self.__sample_turnout_status_group_valid()
+        pdict = config.as_prolog()
+        self.assertEqual([('te01', 'p1'), ('te02', 'p0')], pdict)
+
+
+    def test_turnout_configuration_prolog_eq(self):
+        obj1 = self.__sample_turnout_status_group_valid()
+        pdict = obj1.as_prolog()
+        obj2 = TurnoutConfiguration.construct_from_prolog(pdict)
+        self.assertTrue(obj1 == obj2)
+
+
 # --------------------------------------------------------------------------------------------------------------------
 
 if __name__ == "__main__":

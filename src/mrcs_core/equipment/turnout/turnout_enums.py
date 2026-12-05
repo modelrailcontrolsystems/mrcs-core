@@ -46,6 +46,10 @@ class TurnoutPosition(JSONable, IntEnum, metaclass=ABCMetaEnum):
 
     # ----------------------------------------------------------------------------------------------------------------
 
+    def as_prolog(self):
+        return self.name.lower()
+
+
     def as_json(self, **kwargs):
         return self.name
 
