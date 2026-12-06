@@ -71,13 +71,11 @@ class ISODatetime(JSONable, datetime):
     def now(cls, tz=None):
         zone = cls.__LOCAL_ZONE if tz is None else tz
 
-        # noinspection PyTypeChecker
         return super().now().replace(tzinfo=zone)  # cls.now(..) would recurse - super() is required here
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # noinspection PyTypeChecker
     def __new__(cls, *args, **kwargs):
         try:
             localised_kwargs = kwargs if 'tzinfo' in kwargs else dict(kwargs, tzinfo=cls.__LOCAL_ZONE)
