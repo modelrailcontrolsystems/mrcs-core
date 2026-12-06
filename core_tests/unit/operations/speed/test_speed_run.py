@@ -58,7 +58,7 @@ class TestSpeedRun(MRCSTestCase):
 
     def test_construct(self):
         obj1 = self.__sample_run_1()
-        self.assertEqual('SpeedRun:{scale:N{148}, distance:500, direction:UP{1}, throttle:5, '
+        self.assertEqual('SpeedRun:{scale:N{148}, distance:500, heading:UP{1}, throttle:5, '
                          'average_reported_speed:12.125, average_actual_speed:7.1, elapsed_time:17.123, '
                          'model_ms_speed:0.029, real_kph_speed:15.5, real_mph_speed:9.6, '
                          'test_time:ISODatetime:{2026-10-25T08:55:38.234+00:00}}', str(obj1))
@@ -84,7 +84,7 @@ class TestSpeedRun(MRCSTestCase):
 
     def test_json(self):
         obj1 = self.__sample_run_1()
-        self.assertEqual('{"scale": "N", "distance": 500, "direction": "UP", "throttle": 5, "ars": 12.125, '
+        self.assertEqual('{"scale": "N", "distance": 500, "heading": "UP", "throttle": 5, "ars": 12.125, '
                          '"aas": 7.1, "elapsed": 17.123, "model_ms_speed": 0.029, "real_kph_speed": 15.5, '
                          '"real_mph_speed": 9.6, "test_time": "2026-10-25T08:55:38.234+00:00"}', JSONify.dumps(obj1))
 
