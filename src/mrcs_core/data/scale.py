@@ -31,6 +31,11 @@ class Conv(object):
         return round(kph / 3.6, 3)
 
 
+    @classmethod
+    def kph(cls, ms: float) -> float:
+        return round(ms * 3.6, 3)
+
+
 # --------------------------------------------------------------------------------------------------------------------
 
 
