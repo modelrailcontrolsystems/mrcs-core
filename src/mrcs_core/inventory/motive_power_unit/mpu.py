@@ -14,7 +14,7 @@ A DCC motive power unit (MPU), as listed in an inventory
     "manufacturer": "Revolution Trains",
     "scale": "N",
     "length": 145,
-    "normalisation": {
+    "speed_curve": {
         "slope": 0.492,
         "offset": 1.418
     },
@@ -46,7 +46,7 @@ from mrcs_core.inventory.configuration_variable.cv_builder import CVBuilder
 from mrcs_core.inventory.configuration_variable.types.cv import CV
 from mrcs_core.inventory.configuration_variable.types.manufacturer_cv import ManufacturerCV
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
-from mrcs_core.inventory.motive_power_unit.speed_normalisation import SpeedNormalisation
+from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ class MPU(JSONable):
 
             scale = Scale[jdict.get('scale')]  # may raise KeyError
             length = int(jdict.get('length'))
-            normalisation = SpeedNormalisation.construct_from_jdict(jdict.get('normalisation'))
+            speed_curve = SpeedCurve.construct_from_jdict(jdict.get('speed_curve'))
 
             cvs = OrderedDict()
             for cv_jdict in jdict.get('cvs', []):
@@ -83,13 +83,13 @@ class MPU(JSONable):
         except (TypeError, ValueError):
             raise ValueError(jdict)
 
-        return cls(label, address, operator, mpu_class, number, manufacturer, scale, length, normalisation, cvs)
+        return cls(label, address, operator, mpu_class, number, manufacturer, scale, length, speed_curve, cvs)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, label: str, address: int, operator: str, mpu_class: str, number: str, manufacturer: str,
-                 scale: Scale, length: int, normalisation: SpeedNormalisation | None, cvs: OrderedDict[CVAddress, CV]):
+                 scale: Scale, length: int, speed_curve: SpeedCurve | None, cvs: OrderedDict[CVAddress, CV]):
         self.__label = label
         self.__address = address
 
@@ -100,7 +100,7 @@ class MPU(JSONable):
 
         self.__scale = scale
         self.__length = length
-        self.__normalisation = normalisation
+        self.__speed_curve = speed_curve
 
         self.__cvs = cvs
 
@@ -110,7 +110,7 @@ class MPU(JSONable):
             return (self.label == other.label and self.address == other.address and self.operator == other.operator and
                     self.mpu_class == other.mpu_class and self.number == other.number and
                     self.manufacturer == other.manufacturer and self.scale == other.scale and
-                    self.length == other.length and self.normalisation == other.normalisation and
+                    self.length == other.length and self.speed_curve == other.speed_curve and
                     self.cvs == other.cvs)
         except (AttributeError, TypeError):
             return False
@@ -146,11 +146,11 @@ class MPU(JSONable):
 
 
     def actual_speed(self, reported_speed: int) -> float | None:
-        if self.normalisation is None:
+        if self.speed_curve is None:
             return None
 
         # noinspection unresolved-references
-        return self.normalisation.actual_speed(reported_speed)
+        return self.speed_curve.actual_speed(reported_speed)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ class MPU(JSONable):
 
         jdict['scale'] = self.scale
         jdict['length'] = self.length
-        jdict['normalisation'] = self.normalisation
+        jdict['speed_curve'] = self.speed_curve
 
         jdict['cvs'] = self.cvs
 
@@ -218,8 +218,8 @@ class MPU(JSONable):
 
 
     @property
-    def normalisation(self):
-        return self.__normalisation
+    def speed_curve(self):
+        return self.__speed_curve
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -248,5 +248,5 @@ class MPU(JSONable):
 
         return (f'MPU:{{label:{self.label}, address:{self.address}, operator:{self.operator}, '
                 f'mpu_class:{self.mpu_class}, number:{self.number}, manufacturer:{self.manufacturer}, '
-                f'scale:{self.scale}, length:{self.length}, normalisation:{self.normalisation}, '
+                f'scale:{self.scale}, length:{self.length}, speed_curve:{self.speed_curve}, '
                 f'cvs:{cvs}}}')

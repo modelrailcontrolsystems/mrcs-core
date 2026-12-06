@@ -20,7 +20,7 @@ from mrcs_core.data.json import JSONable
 
 # --------------------------------------------------------------------------------------------------------------------
 
-class SpeedNormalisation(JSONable):
+class SpeedCurve(JSONable):
     """
     conversion from MPU reported speed to actual Kph
     """
@@ -86,4 +86,4 @@ class SpeedNormalisation(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
-        return f'SpeedNormalisation:{{slope:{self.slope}, offset:{self.offset}}}'
+        return f'SpeedCurve:{{slope:{self.slope}, offset:{self.offset}}}'
