@@ -42,10 +42,12 @@ class BlockStatus(JSONable):
     """
 
 
+    # TODO: replace the containing_block function with one in Telemetry, which gives a unique Block
+
     @classmethod
     def containing_block(cls, blocks: list[BlockStatus], mpu_address: int) -> BlockStatus:
         for block in blocks:
-            if block.contains_occupant(mpu_address):  # note that the MPU may be in two blocks
+            if block.contains_occupant(mpu_address):  # note that the MPU may be in more than one block
                 return block
 
         raise KeyError(mpu_address)

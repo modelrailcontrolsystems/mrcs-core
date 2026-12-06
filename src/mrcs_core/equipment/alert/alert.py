@@ -87,9 +87,6 @@ class Alert(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    # TODO: the type may be reported as PersistentAlert, which could be problematic - override tyoe_name()
-    # TODO: check all the Persistent classes
-
     def as_json(self, **kwargs):
         jdict = OrderedDict()
 
