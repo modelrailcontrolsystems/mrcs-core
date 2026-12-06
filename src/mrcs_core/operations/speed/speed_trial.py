@@ -11,7 +11,7 @@ from typing import Any, Self
 
 from mrcs_core.data.json import MultiPersistentJSONable
 from mrcs_core.data.linear_regression import LinearRegression
-from mrcs_core.inventory.motive_power_unit.speed_normalisation import SpeedNormalisation
+from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
 from mrcs_core.operations.speed.speed_run import SpeedRun
 
 
@@ -85,7 +85,7 @@ class SpeedTrial(MultiPersistentJSONable):
         lr = LinearRegression(points)
         slope, intercept = lr.fit()
 
-        return SpeedNormalisation(round(slope, 3), round(intercept, 3))
+        return SpeedCurve(round(slope, 3), round(intercept, 3))
 
 
     # ----------------------------------------------------------------------------------------------------------------

@@ -11,7 +11,7 @@
       "manufacturer": "Revolution Trains",
       "scale": "N",
       "length": 145,
-      "normalisation": {
+      "speed_curve": {
         "slope": 0.492,
         "offset": 1.418
       },
@@ -37,7 +37,7 @@
       "manufacturer": "Hornby",
       "scale": "OO",
       "length": 135,
-      "normalisation": {
+      "speed_curve": {
         "slope": 0.492,
         "offset": 1.418
       },
