@@ -55,7 +55,6 @@ class Platform(JSONable):
         self.__length = length
 
 
-    # noinspection PyProtectedMember
     def __eq__(self, other: Any):
         try:
             return (self.label == other.label and self.alignment == other.alignment and self.origin == other.origin
