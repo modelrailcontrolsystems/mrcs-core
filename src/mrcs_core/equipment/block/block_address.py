@@ -41,7 +41,6 @@ class BlockAddress(JSONable):
         self.__channel = channel
 
 
-    # noinspection PyProtectedMember
     def __eq__(self, other: Any):
         try:
             return self.detector == other.detector and self.channel == other.channel
