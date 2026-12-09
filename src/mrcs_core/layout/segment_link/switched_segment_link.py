@@ -68,12 +68,11 @@ class SwitchedSegmentLink(SegmentLink):
         raise ValueError(f'selected_next_location cannot be determined for turnout position {turnout_position}')
 
 
-    # noinspection unresolved-references
     def next_locations(self) -> list[SegmentLocation]:
-        p0_next_location = [] if self.p0_next_location is None else [self.p0_next_location]
-        p1_next_location = [] if self.p1_next_location is None else [self.p1_next_location]
+        p0 = self.p0_next_location
+        p1 = self.p1_next_location
 
-        return p0_next_location + p1_next_location
+        return ([] if p0 is None else [p0]) + ([] if p1 is None else [p1])
 
 
     def next_location_items(self):
