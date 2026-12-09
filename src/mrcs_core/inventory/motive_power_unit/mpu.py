@@ -38,7 +38,6 @@ from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.data.scale import Scale
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
 from mrcs_core.inventory.configuration_variable.cv_address import CVAddress
@@ -47,6 +46,7 @@ from mrcs_core.inventory.configuration_variable.types.cv import CV
 from mrcs_core.inventory.configuration_variable.types.manufacturer_cv import ManufacturerCV
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
 from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
+from mrcs_core.navigation.direction import Direction
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -130,7 +130,7 @@ class MPU(JSONable):
 
     def mpu_status(self) -> MPUStatus:
         return MPUStatus(self.label, self.address, MPUFunctions([]), None, None, None,
-                         MPUDirection.UNKNOWN)
+                         Direction.UNKNOWN)
 
 
     def decoder(self) -> Manufacturer | None:

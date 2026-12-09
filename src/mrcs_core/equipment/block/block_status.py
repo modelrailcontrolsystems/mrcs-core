@@ -30,8 +30,9 @@ from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockVoltage
+from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -61,7 +62,7 @@ class BlockStatus(JSONable):
         address = BlockAddress.construct_from_jdict(jdict.get('addr'))
 
         # may raise KeyError
-        heading = BlockHeading[jdict.get('heading')]
+        heading = Heading[jdict.get('heading')]
 
         # may raise KeyError
         voltage = BlockVoltage[jdict.get('voltage')]
@@ -75,7 +76,7 @@ class BlockStatus(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     # TODO: occupants should be a dict keyed by mpu_address
-    def __init__(self, label: str, address: BlockAddress, heading: BlockHeading, voltage: BlockVoltage,
+    def __init__(self, label: str, address: BlockAddress, heading: Heading, voltage: BlockVoltage,
                  *occupants: BlockOccupant):
         self._label = label
         self._address = address

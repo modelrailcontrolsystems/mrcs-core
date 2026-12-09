@@ -13,7 +13,6 @@ import json
 import unittest
 
 from mrcs_core.data.json import JSONify
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.equipment.turnout.turnout_status import TurnoutStatus
@@ -22,6 +21,7 @@ from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.turnout_segment import TurnoutSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.segment_link.switched_segment_link import SwitchedSegmentLink
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -202,12 +202,12 @@ class TestTurnoutSegment(MRCSTestCase):
         conf_p0 = self.__sample_turnout_configuration(TurnoutPosition.P0)
         conf_p1 = self.__sample_turnout_configuration(TurnoutPosition.P1)
 
-        self.assertEqual(SegmentLocation('BN01', 'S02'), obj1.next_location(conf_p0, BlockHeading.UP))
-        self.assertEqual(SegmentLocation('BN01', 'S03'), obj1.next_location(conf_p0, BlockHeading.DOWN))
-        self.assertEqual(SegmentLocation('BN02', 'S01'), obj1.next_location(conf_p1, BlockHeading.DOWN))
+        self.assertEqual(SegmentLocation('BN01', 'S02'), obj1.next_location(conf_p0, Heading.UP))
+        self.assertEqual(SegmentLocation('BN01', 'S03'), obj1.next_location(conf_p0, Heading.DOWN))
+        self.assertEqual(SegmentLocation('BN02', 'S01'), obj1.next_location(conf_p1, Heading.DOWN))
 
         with self.assertRaises(ValueError):
-            obj1.next_location(conf_p0, BlockHeading.UNASSIGNED)
+            obj1.next_location(conf_p0, Heading.UNASSIGNED)
 
 
     def test_turnout_segment_next_up_location(self):

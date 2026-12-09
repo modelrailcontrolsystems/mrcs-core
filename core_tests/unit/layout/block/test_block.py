@@ -15,13 +15,14 @@ from collections import OrderedDict
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockVoltage
+from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.layout.block.block import Block
 from mrcs_core.layout.block.block_operation import BlockOperation
 from mrcs_core.layout.segment.segment import Segment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.track_segment import TrackSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -196,7 +197,7 @@ class TestBlock(MRCSTestCase):
         status = obj1.status()
         self.assertEqual('BN01', status.label)
         self.assertEqual(BlockAddress(1, 1), status.address)
-        self.assertEqual(BlockHeading.UNASSIGNED, status.heading)
+        self.assertEqual(Heading.UNASSIGNED, status.heading)
         self.assertEqual(BlockVoltage.UNKNOWN, status.voltage)
 
 

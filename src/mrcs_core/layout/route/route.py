@@ -12,9 +12,9 @@ from collections import OrderedDict
 from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.layout.route.waypoint import Waypoint
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ class Route(JSONable):
 
     @classmethod
     def construct_from_prolog(cls, pdict) -> Self:
-        heading = BlockHeading.construct_from_prolog(pdict.get('Dir'))
+        heading = Heading.construct_from_prolog(pdict.get('Heading'))
         length = int(pdict.get('Length'))
         configuration = TurnoutConfiguration.construct_from_prolog(pdict.get('ConfOut'))
         waypoints = [Waypoint.construct_from_prolog(pname) for pname in pdict.get('Route')]
@@ -37,7 +37,7 @@ class Route(JSONable):
 
     @classmethod
     def construct_from_jdict(cls, jdict) -> Self:
-        heading = BlockHeading[jdict.get('heading')]
+        heading = Heading[jdict.get('heading')]
         length = int(jdict.get('length'))
         configuration = TurnoutConfiguration.construct_from_jdict(jdict.get('conf'))
         waypoints = [Waypoint.construct_from_jdict(waypoint) for waypoint in jdict.get('waypoints')]
@@ -47,7 +47,7 @@ class Route(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, heading: BlockHeading, length: int, configuration: TurnoutConfiguration,
+    def __init__(self, heading: Heading, length: int, configuration: TurnoutConfiguration,
                  waypoints: list[Waypoint]):
         self.__heading = heading
         self.__length = length

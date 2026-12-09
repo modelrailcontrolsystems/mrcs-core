@@ -10,12 +10,12 @@ from abc import ABC, abstractmethod
 from typing import Any
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
 from mrcs_core.layout.segment.prolog_segment import PrologSegment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment_link.segment_link import SegmentLink
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -40,11 +40,11 @@ class Segment(JSONable, ABC):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def next_location(self, config: TurnoutConfiguration, heading: BlockHeading) -> SegmentLocation | None:
-        if heading == BlockHeading.UNASSIGNED:
-            raise ValueError('cannot get next segment for UNASSIGNED heading')
+    def next_location(self, config: TurnoutConfiguration, heading: Heading) -> SegmentLocation | None:
+        if not heading.is_valid():
+            raise ValueError(f'cannot get next segment for {heading.name} heading')
 
-        return self.next_up_location(config) if heading == BlockHeading.UP else self.next_down_location(config)
+        return self.next_up_location(config) if heading == Heading.UP else self.next_down_location(config)
 
 
     @abstractmethod

@@ -22,8 +22,8 @@ from collections import OrderedDict
 from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
+from mrcs_core.navigation.direction import Direction
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -43,7 +43,7 @@ class MPUStatus(JSONable):
             throttle = jdict.get('throttle')
             reported_speed = jdict.get('reported_speed')
             actual_speed = jdict.get('actual_speed')
-            direction = MPUDirection[jdict.get('direction')]
+            direction = Direction[jdict.get('direction')]
 
         except (TypeError, ValueError):
             raise ValueError(jdict)
@@ -54,7 +54,7 @@ class MPUStatus(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, label: str, mpu_address: int, functions: MPUFunctions, throttle: int | None,
-                 reported_speed: int | None, actual_speed: float | None, direction: MPUDirection):
+                 reported_speed: int | None, actual_speed: float | None, direction: Direction):
         self._label = label
         self._mpu_address = mpu_address
         self._functions = functions

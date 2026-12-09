@@ -14,10 +14,10 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockOccupantOrientation
 from mrcs_core.equipment.block.block_id import BlockID
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_report import BlockOccupancyReport
+from mrcs_core.navigation.orientation import Orientation
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -32,7 +32,7 @@ class TestBlockOccupancyReport(MRCSTestCase):
         block_id = BlockID(address, reporter_id)
 
         occupant_group = 1
-        occupants = [BlockOccupant(0x5678, BlockOccupantOrientation.BACKWARDS)]
+        occupants = [BlockOccupant(0x5678, Orientation.BACKWARDS)]
 
         return BlockOccupancyReport(block_id, occupant_group, occupants)
 

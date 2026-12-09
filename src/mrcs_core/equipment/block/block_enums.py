@@ -18,67 +18,6 @@ from mrcs_core.data.meta_enum import ABCMetaEnum
 # --------------------------------------------------------------------------------------------------------------------
 
 @unique
-class BlockHeading(JSONable, IntEnum, metaclass=ABCMetaEnum):
-    """
-    An enumeration of all the block occupant directions
-    """
-
-    UNASSIGNED = 0
-    UP = 1
-    DOWN = 2
-
-
-    @classmethod
-    def construct_from_prolog(cls, pname: str):
-        return BlockHeading[pname.upper()]
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def is_valid(self) -> bool:
-        return self == BlockHeading.UP or self == BlockHeading.DOWN
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def as_json(self, **kwargs):
-        return self.name
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def __str__(self, *args, **kwargs):
-        return f'{self.name}{{{self.value}}}'
-
-
-# --------------------------------------------------------------------------------------------------------------------
-
-@unique
-class BlockOccupantOrientation(JSONable, IntEnum, metaclass=ABCMetaEnum):
-    """
-    An enumeration of all the block occupant directions
-    """
-
-    UNKNOWN = 0x00
-    FORWARDS = 0x02
-    BACKWARDS = 0x03
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def as_json(self, **kwargs):
-        return self.name
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def __str__(self, *args, **kwargs):
-        return f'{self.name}{{0x{self.value:02x}}}'
-
-
-# --------------------------------------------------------------------------------------------------------------------
-
-@unique
 class BlockVoltage(JSONable, IntEnum, metaclass=ABCMetaEnum):
     """
     An enumeration of all the LAN_CAN_DETECTOR occupancy status values

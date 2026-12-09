@@ -13,9 +13,9 @@ import json
 import unittest
 
 from mrcs_core.data.json import JSONify
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
+from mrcs_core.navigation.direction import Direction
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -31,7 +31,7 @@ class TestMPUStatus(MRCSTestCase):
         throttle = 12
         reported_speed = 7
         actual_speed = 3.5
-        direction = MPUDirection.REVERSE
+        direction = Direction.REVERSE
 
         return MPUStatus(label, mpu_address, functions, throttle, reported_speed, actual_speed, direction)
 

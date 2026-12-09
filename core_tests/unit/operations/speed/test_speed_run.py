@@ -17,10 +17,10 @@ import unittest
 from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Scale
-from mrcs_core.equipment.block.block_enums import BlockHeading
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
+from mrcs_core.navigation.direction import Direction
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.operations.speed.speed_log import SpeedLog
 from mrcs_core.operations.speed.speed_run import SpeedRun
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
@@ -33,25 +33,25 @@ class TestSpeedRun(MRCSTestCase):
     @staticmethod
     def __mpu_status(reported_speed: int, actual_speed: float):
         return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, actual_speed,
-                         MPUDirection.FORWARD)
+                         Direction.FORWARD)
 
 
     @classmethod
     def __sample_run_1(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 7.1, 17.123, now)
+        return SpeedRun(Scale.N, 500, Heading.UP, 5, 12.125, 7.1, 17.123, now)
 
 
     @classmethod
     def __sample_run_2(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 4, 12.125, 7.1, 17.123, now)
+        return SpeedRun(Scale.N, 500, Heading.UP, 4, 12.125, 7.1, 17.123, now)
 
 
     @classmethod
     def __sample_run_3(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.235Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 7.1, 17.123, now)
+        return SpeedRun(Scale.N, 500, Heading.UP, 5, 12.125, 7.1, 17.123, now)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -105,7 +105,7 @@ class TestSpeedRun(MRCSTestCase):
         obj1 = SpeedLog.start(self.__mpu_status(30, 16.5))
         time.sleep(1)
         obj1.mark(self.__mpu_status(30, 16.5))
-        obj2 = SpeedRun.construct(Scale.N, 500, BlockHeading.UP, 11, obj1)
+        obj2 = SpeedRun.construct(Scale.N, 500, Heading.UP, 11, obj1)
         self.assertEqual(500, obj2.distance)
         self.assertEqual(11, obj2.throttle)
         self.assertEqual(30.0, obj2.average_reported_speed)

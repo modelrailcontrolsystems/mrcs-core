@@ -13,8 +13,9 @@ from collections import OrderedDict
 from typing import Any
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantOrientation
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
+from mrcs_core.navigation.direction import Direction
+from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.orientation import Orientation
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -30,14 +31,14 @@ class BlockOccupant(JSONable):
         mpu_address = int(jdict.get('addr'))
 
         # may raise KeyError
-        orientation = BlockOccupantOrientation[jdict.get('orientation')]
+        orientation = Orientation[jdict.get('orientation')]
 
         return cls(mpu_address, orientation)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, mpu_address: int, orientation: BlockOccupantOrientation):  # , is_valid: bool
+    def __init__(self, mpu_address: int, orientation: Orientation):  # , is_valid: bool
         self._mpu_address = mpu_address
         self._orientation = orientation
 
@@ -59,8 +60,8 @@ class BlockOccupant(JSONable):
         return self.mpu_address > 0
 
 
-    def direction(self, heading: BlockHeading) -> MPUDirection:
-        return MPUDirection.for_occupant_heading(self.orientation, heading)
+    def direction(self, heading: Heading) -> Direction:
+        return Direction.for_occupant_heading(self.orientation, heading)
 
 
     # ----------------------------------------------------------------------------------------------------------------

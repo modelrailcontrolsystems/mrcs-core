@@ -11,11 +11,11 @@ https://www.jetbrains.com/help/pycharm/creating-tests.html
 
 import unittest
 
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.layout.segment.prolog_link import PrologLink, PrologLinkConstraint
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -28,7 +28,7 @@ class TestPrologLink(MRCSTestCase):
         location = SegmentLocation('BN06', 'TW01')
         next_location = SegmentLocation('BS06', 'TW02')
 
-        return PrologLink(location, next_location, BlockHeading.UP)
+        return PrologLink(location, next_location, Heading.UP)
 
 
     @classmethod
@@ -37,7 +37,7 @@ class TestPrologLink(MRCSTestCase):
         next_location = SegmentLocation('BS06', 'TW02')
         constraint = PrologLinkConstraint(location, TurnoutPosition.P0, 9)
 
-        return PrologLink(location, next_location, BlockHeading.UP, constraint)
+        return PrologLink(location, next_location, Heading.UP, constraint)
 
 
     @classmethod
@@ -47,7 +47,7 @@ class TestPrologLink(MRCSTestCase):
         constraint_1 = PrologLinkConstraint(location, TurnoutPosition.P0, 9)
         constraint_2 = PrologLinkConstraint(next_location, TurnoutPosition.P0, 9)
 
-        return PrologLink(location, next_location, BlockHeading.UP, constraint_1, constraint_2)
+        return PrologLink(location, next_location, Heading.UP, constraint_1, constraint_2)
 
 
     def test_link_str_1(self):

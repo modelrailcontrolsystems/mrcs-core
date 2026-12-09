@@ -14,55 +14,9 @@ https://gitlab.com/z21-fpm/z21_python
 """
 
 from enum import IntEnum, unique
-from typing import Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.data.meta_enum import ABCMetaEnum
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantOrientation
-
-
-# --------------------------------------------------------------------------------------------------------------------
-
-@unique
-class MPUDirection(JSONable, IntEnum, metaclass=ABCMetaEnum):
-    """
-    An enumeration of all the possible MPU directions
-    """
-
-    FORWARD = 0
-    REVERSE = 1
-    UNKNOWN = 2
-
-
-    @classmethod
-    def for_occupant_heading(cls, orientation: BlockOccupantOrientation, heading: BlockHeading) -> Self:
-        if heading not in [BlockHeading.UP, BlockHeading.DOWN]:
-            raise ValueError(f'Cannot determine MPUDirection when heading is {heading.name}.')
-
-        if orientation == BlockOccupantOrientation.FORWARDS:
-            return cls.FORWARD if heading == BlockHeading.UP else cls.REVERSE
-
-        if orientation == BlockOccupantOrientation.BACKWARDS:
-            return cls.REVERSE if heading == BlockHeading.UP else cls.FORWARD
-
-        raise ValueError(f'Cannot determine MPUDirection when orientation is {orientation.name}.')
-
-
-    @classmethod
-    def for_mpu_config(cls, reverse: bool) -> Self:
-        return cls.REVERSE if reverse else cls.FORWARD
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def as_json(self, **kwargs):
-        return self.name
-
-
-    # ----------------------------------------------------------------------------------------------------------------
-
-    def __str__(self, *args, **kwargs):
-        return f'{self.name}{{{self.value}}}'
 
 
 # --------------------------------------------------------------------------------------------------------------------

@@ -10,7 +10,6 @@ The segment has an up link and a down link, either of which can be a SwitchedSeg
 from collections import OrderedDict
 from typing import Any
 
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.equipment.turnout.turnout_status import TurnoutStatus
@@ -23,6 +22,7 @@ from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.segment_link.segment_link import SegmentLink
 from mrcs_core.layout.segment_link.segment_link_builder import SegmentLinkBuilder
 from mrcs_core.layout.segment_link.switched_segment_link import SwitchedSegmentLink
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -128,24 +128,24 @@ class TurnoutSegment(Segment):
             for position, next_location in link.next_location_items():
                 p0_length = delta if position == TurnoutPosition.P0 else 0
                 constraint = PrologLinkConstraint(location, position, p0_length)
-                link_set.add(PrologLink(location, next_location, BlockHeading.UP, constraint))
-                link_set.add(PrologLink(next_location, location, BlockHeading.DOWN, constraint))
+                link_set.add(PrologLink(location, next_location, Heading.UP, constraint))
+                link_set.add(PrologLink(next_location, location, Heading.DOWN, constraint))
 
         elif isinstance(self.up_link, FixedSegmentLink):
             link: FixedSegmentLink = self.up_link
-            link_set.add(PrologLink(location, link.next_location, BlockHeading.UP))
+            link_set.add(PrologLink(location, link.next_location, Heading.UP))
 
         if isinstance(self.down_link, SwitchedSegmentLink):
             link: SwitchedSegmentLink = self.down_link
             for position, next_location in link.next_location_items():
                 p0_length = delta if position == TurnoutPosition.P0 else 0
                 constraint = PrologLinkConstraint(location, position, p0_length)
-                link_set.add(PrologLink(location, next_location, BlockHeading.DOWN, constraint))
-                link_set.add(PrologLink(next_location, location, BlockHeading.UP, constraint))
+                link_set.add(PrologLink(location, next_location, Heading.DOWN, constraint))
+                link_set.add(PrologLink(next_location, location, Heading.UP, constraint))
 
         elif isinstance(self.down_link, FixedSegmentLink):
             link: FixedSegmentLink = self.down_link
-            link_set.add(PrologLink(location, link.next_location, BlockHeading.DOWN))
+            link_set.add(PrologLink(location, link.next_location, Heading.DOWN))
 
 
     # ----------------------------------------------------------------------------------------------------------------

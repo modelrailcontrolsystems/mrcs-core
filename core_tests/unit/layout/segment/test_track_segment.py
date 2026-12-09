@@ -13,13 +13,13 @@ import json
 import unittest
 
 from mrcs_core.data.json import JSONify
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.layout.segment.segment_builder import SegmentBuilder
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment.track_segment import TrackSegment
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -164,11 +164,11 @@ class TestTrackSegment(MRCSTestCase):
         obj1 = self.__sample_track_segment_1()
         conf = self.__sample_turnout_configuration()
 
-        self.assertEqual(SegmentLocation('BN01', 'S02'), obj1.next_location(conf, BlockHeading.UP))
-        self.assertIsNone(obj1.next_location(conf, BlockHeading.DOWN))
+        self.assertEqual(SegmentLocation('BN01', 'S02'), obj1.next_location(conf, Heading.UP))
+        self.assertIsNone(obj1.next_location(conf, Heading.DOWN))
 
         with self.assertRaises(ValueError):
-            obj1.next_location(conf, BlockHeading.UNASSIGNED)
+            obj1.next_location(conf, Heading.UNASSIGNED)
 
 
     def test_track_segment_next_up_location(self):

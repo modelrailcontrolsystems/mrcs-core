@@ -10,9 +10,9 @@ from enum import StrEnum, unique
 from typing import Any
 
 from mrcs_core.data.meta_enum import MetaEnum
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.layout.segment.segment_location import SegmentLocation
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -122,7 +122,7 @@ class PrologLink(object):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, location: SegmentLocation, next_location: SegmentLocation,
-                 heading: BlockHeading, *constraints: PrologLinkConstraint):
+                 heading: Heading, *constraints: PrologLinkConstraint):
         if not heading.is_valid():
             raise ValueError(f'invalid heading: {heading}')
 
