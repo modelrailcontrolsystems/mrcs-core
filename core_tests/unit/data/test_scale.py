@@ -20,12 +20,12 @@ from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 class TestConv(MRCSTestCase):
 
     def test_metres_to_kilometres(self):
-        self.assertAlmostEqual(1.0, 1000 * Conv.METRES_TO_KILOMETRES)
+        self.assertEqual(1.0, round(1000 * Conv.METRES_TO_KILOMETRES, 7))
 
 
     def test_metres_to_miles(self):
         # 1 mile = 1609.344 metres
-        self.assertAlmostEqual(1.0, 1609.344 * Conv.METRES_TO_MILES, places=6)
+        self.assertEqual(1.0, round(1609.344 * Conv.METRES_TO_MILES, 6))
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -45,7 +45,7 @@ class TestConv(MRCSTestCase):
     def test_ms_roundtrip(self):
         for kph in [0.0, 5.0, 36.0, 100.0, 125.5, 200.0]:
             ms = Conv.ms(kph)
-            self.assertAlmostEqual(kph, ms * 3.6, places=2)
+            self.assertEqual(kph, round(ms * 3.6, 2))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -68,11 +68,11 @@ class TestGauge(MRCSTestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_gauge_kilometres(self):
-        self.assertAlmostEqual(0.1, Gauge.OO.kilometres(1.0))
+        self.assertEqual(0.1, round(Gauge.OO.kilometres(1.0), 7))
 
 
     def test_gauge_kilometres_n(self):
-        self.assertAlmostEqual(1.5, Gauge.N.kilometres(10.0))
+        self.assertEqual(1.5, round(Gauge.N.kilometres(10.0), 7))
 
 
     def test_gauge_kilometres_zero(self):
@@ -80,12 +80,12 @@ class TestGauge(MRCSTestCase):
 
 
     def test_gauge_miles(self):
-        self.assertAlmostEqual(0.0, Gauge.OO.miles(1.0))
+        self.assertEqual(0.0, round(Gauge.OO.miles(1.0), 7))
 
 
     def test_gauge_miles_one_real_mile(self):
         # one real-world mile in OO is 1609.344 / 76 model metres
-        self.assertAlmostEqual(1.0, Gauge.OO.miles(1609.344 / 76), places=6)
+        self.assertEqual(1.0, round(Gauge.OO.miles(1609.344 / 76), 6))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -108,11 +108,11 @@ class TestScale(MRCSTestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_scale_kph(self):
-        self.assertAlmostEqual(273.6, Scale.OO.kph(1.0))
+        self.assertEqual(273.6, round(Scale.OO.kph(1.0), 7))
 
 
     def test_scale_kph_ho(self):
-        self.assertAlmostEqual(313.2, Scale.HO.kph(1.0))
+        self.assertEqual(313.2, round(Scale.HO.kph(1.0), 7))
 
 
     def test_scale_kph_zero(self):
@@ -120,11 +120,11 @@ class TestScale(MRCSTestCase):
 
 
     def test_scale_mph(self):
-        self.assertAlmostEqual(170.0, Scale.OO.mph(1.0))
+        self.assertEqual(170.0, round(Scale.OO.mph(1.0), 7))
 
 
     def test_scale_mph_n(self):
-        self.assertAlmostEqual(33.1, Scale.N.mph(0.1))
+        self.assertEqual(33.1, round(Scale.N.mph(0.1), 7))
 
 
 # --------------------------------------------------------------------------------------------------------------------

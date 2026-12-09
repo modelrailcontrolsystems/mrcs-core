@@ -58,46 +58,46 @@ class TestLinearRegression(MRCSTestCase):
 
     def test_fit_exact(self):
         slope, intercept = LinearRegression(self.__sample_exact_data()).fit()
-        self.assertAlmostEqual(2.0, slope)
-        self.assertAlmostEqual(1.0, intercept)
+        self.assertEqual(2.0, round(slope, 7))
+        self.assertEqual(1.0, round(intercept, 7))
 
 
     def test_fit_scattered(self):
         slope, intercept = LinearRegression(self.__sample_scattered_data()).fit()
-        self.assertAlmostEqual(0.6, slope)
-        self.assertAlmostEqual(2.2, intercept)
+        self.assertEqual(0.6, round(slope, 7))
+        self.assertEqual(2.2, round(intercept, 7))
 
 
     def test_fit_two_points(self):
         slope, intercept = LinearRegression([(1.0, 1.0), (3.0, 5.0)]).fit()
-        self.assertAlmostEqual(2.0, slope)
-        self.assertAlmostEqual(-1.0, intercept)
+        self.assertEqual(2.0, round(slope, 7))
+        self.assertEqual(-1.0, round(intercept, 7))
 
 
     def test_fit_negative_slope(self):
         slope, intercept = LinearRegression([(0.0, 10.0), (1.0, 7.0), (2.0, 4.0)]).fit()
-        self.assertAlmostEqual(-3.0, slope)
-        self.assertAlmostEqual(10.0, intercept)
+        self.assertEqual(-3.0, round(slope, 7))
+        self.assertEqual(10.0, round(intercept, 7))
 
 
     def test_fit_horizontal(self):
         slope, intercept = LinearRegression([(0.0, 4.0), (1.0, 4.0), (2.0, 4.0)]).fit()
-        self.assertAlmostEqual(0.0, slope)
-        self.assertAlmostEqual(4.0, intercept)
+        self.assertEqual(0.0, round(slope, 7))
+        self.assertEqual(4.0, round(intercept, 7))
 
 
     def test_fit_unordered(self):
         data = self.__sample_scattered_data()
         slope1, intercept1 = LinearRegression(data).fit()
         slope2, intercept2 = LinearRegression(list(reversed(data))).fit()
-        self.assertAlmostEqual(slope1, slope2)
-        self.assertAlmostEqual(intercept1, intercept2)
+        self.assertEqual(round(slope1, 7), round(slope2, 7))
+        self.assertEqual(round(intercept1, 7), round(intercept2, 7))
 
 
     def test_fit_int_data(self):
         slope, intercept = LinearRegression([(0, 1), (1, 3), (2, 5)]).fit()
-        self.assertAlmostEqual(2.0, slope)
-        self.assertAlmostEqual(1.0, intercept)
+        self.assertEqual(2.0, round(slope, 7))
+        self.assertEqual(1.0, round(intercept, 7))
 
 
     # ----------------------------------------------------------------------------------------------------------------
