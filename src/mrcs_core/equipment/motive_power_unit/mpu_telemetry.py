@@ -21,7 +21,7 @@ from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.data.scale import Conv
-from mrcs_core.equipment.block.block_enums import BlockHeading
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -43,14 +43,14 @@ class MPUTelemetry(JSONable):
         block_label = jdict.get('block_label')
         position = int(jdict.get('position'))
         speed = float(jdict.get('speed'))
-        heading = BlockHeading[jdict.get('heading')]
+        heading = Heading[jdict.get('heading')]
 
         return cls(mpu_label, block_label, position, speed, heading)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, mpu_label: str, block_label: str, position: int, speed: float, heading: BlockHeading):
+    def __init__(self, mpu_label: str, block_label: str, position: int, speed: float, heading: Heading):
         self.__mpu_label = mpu_label
         self.__block_label = block_label
         self.__position = position  # millimetres UP from centre of the block
@@ -72,7 +72,7 @@ class MPUTelemetry(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def update(self, block_label: str, position: int, ms_speed: float, heading: BlockHeading) -> None:
+    def update(self, block_label: str, position: int, ms_speed: float, heading: Heading) -> None:
         self.__block_label = block_label
         self.__position = position
         self.__speed = Conv.kph(ms_speed)

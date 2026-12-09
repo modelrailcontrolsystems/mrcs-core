@@ -13,9 +13,9 @@ https://stackoverflow.com/questions/8047736/how-to-load-data-from-a-file-for-a-u
 import time
 import unittest
 
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
+from mrcs_core.navigation.direction import Direction
 from mrcs_core.operations.speed.speed_log import SpeedLog
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
@@ -27,7 +27,7 @@ class TestSpeedLog(MRCSTestCase):
     @staticmethod
     def __mpu_status(reported_speed: int, actual_speed: float):
         return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, actual_speed,
-                         MPUDirection.FORWARD)
+                         Direction.FORWARD)
 
 
     def test_construct(self):

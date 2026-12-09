@@ -17,7 +17,7 @@ from mrcs_core.data.csv import CSV
 from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Scale
-from mrcs_core.equipment.block.block_enums import BlockHeading
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.operations.speed.speed_run import SpeedRun
 from mrcs_core.operations.speed.speed_trial import SpeedTrial
 from mrcs_core.sys.host import Host
@@ -38,19 +38,19 @@ class TestSpeedTrial(MRCSTestCase):
     @classmethod
     def __sample_run_1(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:55:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 5, 12.125, 7.1, 17.123, now)
+        return SpeedRun(Scale.N, 500, Heading.UP, 5, 12.125, 7.1, 17.123, now)
 
 
     @classmethod
     def __sample_run_2(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:56:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 15, 12.125, 7.1, 10.123, now)
+        return SpeedRun(Scale.N, 500, Heading.UP, 15, 12.125, 7.1, 10.123, now)
 
 
     @classmethod
     def __sample_run_3(cls):
         now = ISODatetime.construct_from_jdict('2026-10-25T08:56:38.234Z')
-        return SpeedRun(Scale.N, 500, BlockHeading.UP, 25, 27.125, 18.8, 5.123, now)
+        return SpeedRun(Scale.N, 500, Heading.UP, 25, 27.125, 18.8, 5.123, now)
 
 
     @classmethod

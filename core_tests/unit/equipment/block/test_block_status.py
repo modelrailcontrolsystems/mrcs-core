@@ -14,9 +14,11 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockOccupantOrientation, BlockVoltage
+from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_status import BlockStatus
+from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.orientation import Orientation
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -28,10 +30,10 @@ class TestBlockStatus(MRCSTestCase):
     def __sample_block_status():
         label = 'N01'
         address = BlockAddress(5, 6)
-        heading = BlockHeading.UP
+        heading = Heading.UP
         voltage = BlockVoltage.OCCUPIED_WITH_VOLTAGE
-        occupants = [BlockOccupant(0x1234, BlockOccupantOrientation.FORWARDS),
-                     BlockOccupant(0x4567, BlockOccupantOrientation.FORWARDS)]
+        occupants = [BlockOccupant(0x1234, Orientation.FORWARDS),
+                     BlockOccupant(0x4567, Orientation.FORWARDS)]
 
         return BlockStatus(label, address, heading, voltage, *occupants)
 
@@ -78,27 +80,27 @@ class TestBlockStatus(MRCSTestCase):
         occupants = obj1.occupants
 
         # Different label
-        self.assertNotEqual(obj1, BlockStatus('N99', BlockAddress(5, 6), BlockHeading.UP,
+        self.assertNotEqual(obj1, BlockStatus('N99', BlockAddress(5, 6), Heading.UP,
                                               BlockVoltage.OCCUPIED_WITH_VOLTAGE, *occupants))
 
         # Different address
-        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 7), BlockHeading.UP,
+        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 7), Heading.UP,
                                               BlockVoltage.OCCUPIED_WITH_VOLTAGE, *occupants))
 
         # Different heading
-        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), BlockHeading.UNASSIGNED,
+        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), Heading.UNASSIGNED,
                                               BlockVoltage.OCCUPIED_WITH_VOLTAGE, *occupants))
 
         # Different voltage
-        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), BlockHeading.UP,
+        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), Heading.UP,
                                               BlockVoltage.UNKNOWN, *occupants))
 
         # Different occupants
-        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), BlockHeading.UP,
+        self.assertNotEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), Heading.UP,
                                               BlockVoltage.OCCUPIED_WITH_VOLTAGE, occupants[0]))
 
         # Occupant order is not significant
-        self.assertEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), BlockHeading.UP,
+        self.assertEqual(obj1, BlockStatus('N01', BlockAddress(5, 6), Heading.UP,
                                            BlockVoltage.OCCUPIED_WITH_VOLTAGE, *reversed(occupants)))
 
         # Different type / None

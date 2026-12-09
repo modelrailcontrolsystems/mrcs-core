@@ -20,7 +20,7 @@ from typing import Any, Self
 from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONable
 from mrcs_core.data.scale import Scale
-from mrcs_core.equipment.block.block_enums import BlockHeading
+from mrcs_core.navigation.heading import Heading
 from mrcs_core.operations.speed.speed_log import SpeedLog
 
 
@@ -33,7 +33,7 @@ class SpeedRun(JSONable):
 
 
     @classmethod
-    def construct(cls, scale: Scale, distance: int, heading: BlockHeading, throttle: int, log: SpeedLog) -> Self:
+    def construct(cls, scale: Scale, distance: int, heading: Heading, throttle: int, log: SpeedLog) -> Self:
         time = ISODatetime.now()
 
         return cls(scale, distance, heading, throttle, log.average_reported_speed, log.average_actual_speed,
@@ -45,7 +45,7 @@ class SpeedRun(JSONable):
         scale = Scale[jdict.get('scale')]  # may raise KeyError
 
         distance = int(jdict.get('distance'))
-        heading = BlockHeading[jdict.get('heading')]
+        heading = Heading[jdict.get('heading')]
         throttle = int(jdict.get('throttle'))
         average_reported_speed = float(jdict.get('ars'))
         average_actual_speed = None if jdict.get('aas') is None else float(jdict.get('aas'))
@@ -59,7 +59,7 @@ class SpeedRun(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, scale: Scale, distance: int, heading: BlockHeading, throttle: int,
+    def __init__(self, scale: Scale, distance: int, heading: Heading, throttle: int,
                  average_reported_speed: float, average_actual_speed: float | None,
                  elapsed_time: float, test_time: ISODatetime):
         self.__scale = scale

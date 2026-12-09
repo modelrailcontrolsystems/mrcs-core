@@ -12,13 +12,14 @@ from typing import Any
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.equipment.block.block_address import BlockAddress
-from mrcs_core.equipment.block.block_enums import BlockHeading, BlockVoltage
+from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.equipment.block.block_status import BlockStatus
 from mrcs_core.layout.block.block_operation import BlockOperation
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
 from mrcs_core.layout.segment.prolog_segment import PrologSegment
 from mrcs_core.layout.segment.segment import Segment
 from mrcs_core.layout.segment.segment_builder import SegmentBuilder
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -70,7 +71,7 @@ class Block(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def status(self):
-        return BlockStatus(self.label, self.address, BlockHeading.UNASSIGNED, BlockVoltage.UNKNOWN)
+        return BlockStatus(self.label, self.address, Heading.UNASSIGNED, BlockVoltage.UNKNOWN)
 
 
     # ----------------------------------------------------------------------------------------------------------------

@@ -13,12 +13,12 @@ import unittest
 from collections import OrderedDict
 
 from mrcs_core.data.scale import Scale
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
 from mrcs_core.inventory.inventory import Inventory
 from mrcs_core.inventory.inventory_navigator import InventoryNavigator
 from mrcs_core.inventory.motive_power_unit.mpu import MPU
+from mrcs_core.navigation.direction import Direction
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -59,7 +59,7 @@ class TestInventoryNavigator(MRCSTestCase):
     @staticmethod
     def __status(label, address):
         return MPUStatus(label, address, MPUFunctions([]), None, None, None,
-                         MPUDirection.UNKNOWN)
+                         Direction.UNKNOWN)
 
 
     # validate -------------------------------------------------------------------------------------------------------

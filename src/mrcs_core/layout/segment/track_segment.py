@@ -10,7 +10,6 @@ The segment has an up link and a down link, either of which can be a FixedSegmen
 from collections import OrderedDict
 from typing import Any
 
-from mrcs_core.equipment.block.block_enums import BlockHeading
 from mrcs_core.equipment.turnout.turnout_configuration import TurnoutConfiguration
 from mrcs_core.layout.segment.prolog_link import PrologLink
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
@@ -20,6 +19,7 @@ from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.segment_link.segment_link import SegmentLink
 from mrcs_core.layout.segment_link.segment_link_builder import SegmentLinkBuilder
+from mrcs_core.navigation.heading import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -97,11 +97,11 @@ class TrackSegment(Segment):
 
         if isinstance(self.up_link, FixedSegmentLink):
             link: FixedSegmentLink = self.up_link
-            link_set.add(PrologLink(location, link.next_location, BlockHeading.UP))
+            link_set.add(PrologLink(location, link.next_location, Heading.UP))
 
         if isinstance(self.down_link, FixedSegmentLink):
             link: FixedSegmentLink = self.down_link
-            link_set.add(PrologLink(location, link.next_location, BlockHeading.DOWN))
+            link_set.add(PrologLink(location, link.next_location, Heading.DOWN))
 
 
     # ----------------------------------------------------------------------------------------------------------------

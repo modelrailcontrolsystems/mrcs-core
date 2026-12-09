@@ -22,8 +22,9 @@ from collections import OrderedDict
 from typing import Any
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.equipment.motive_power_unit.mpu_enums import MPUDirection, ThrottleSteps
+from mrcs_core.equipment.motive_power_unit.mpu_enums import ThrottleSteps
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
+from mrcs_core.navigation.direction import Direction
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -108,8 +109,8 @@ class MPUConfigurationReport(JSONable):
 
 
     @property
-    def direction(self) -> MPUDirection:
-        return MPUDirection.for_mpu_config(self.reverse)
+    def direction(self) -> Direction:
+        return Direction.for_mpu_config(self.reverse)
 
 
     # ----------------------------------------------------------------------------------------------------------------

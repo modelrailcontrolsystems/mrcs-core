@@ -23,7 +23,7 @@ class TestRoute(MRCSTestCase):
 
     @classmethod
     def __sample_prolog_route(cls):
-        pdict = {'truth': True, 'Dir': 'down', 'Length': 2314,
+        pdict = {'truth': True, 'Heading': 'down', 'Length': 2314,
                  'ConfOut': [('te01', 'p0'), ('te02', 'p0'), ('tw01', 'p0'), ('tw02', 'p0')],
                  'Route': [('bs07_sg01', 0), ('bs06_sg02', 145), ('bs06_tw01', 520), ('bn06_tw02', 724),
                            ('bn06_sg01', 910), ('bn05_sg01', 973), ('bn04_sg02', 1347), ('bn04_te02', 1408),
