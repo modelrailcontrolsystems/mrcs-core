@@ -13,9 +13,7 @@ from collections import OrderedDict
 from typing import Any
 
 from mrcs_core.data.json import JSONable
-from mrcs_core.navigation.direction import Direction
-from mrcs_core.navigation.heading import Heading
-from mrcs_core.navigation.orientation import Orientation
+from mrcs_core.navigation.navigation import Direction, Heading, Orientation
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -61,7 +59,7 @@ class BlockOccupant(JSONable):
 
 
     def direction(self, heading: Heading) -> Direction:
-        return Direction.for_occupant_heading(self.orientation, heading)
+        return Direction.for_orientation_heading(self.orientation, heading)
 
 
     # ----------------------------------------------------------------------------------------------------------------

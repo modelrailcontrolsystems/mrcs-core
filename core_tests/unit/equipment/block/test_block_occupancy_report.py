@@ -17,7 +17,7 @@ from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_id import BlockID
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_report import BlockOccupancyReport
-from mrcs_core.navigation.orientation import Orientation
+from mrcs_core.navigation.navigation import Orientation
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 

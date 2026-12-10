@@ -32,7 +32,7 @@ from mrcs_core.data.json import JSONable
 from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------

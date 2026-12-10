@@ -19,7 +19,7 @@ from mrcs_core.layout.segment.prolog_link_set import LinkSet
 from mrcs_core.layout.segment.prolog_segment import PrologSegment
 from mrcs_core.layout.segment.segment import Segment
 from mrcs_core.layout.segment.segment_builder import SegmentBuilder
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------

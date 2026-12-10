@@ -21,7 +21,7 @@ from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.data.scale import Conv
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------

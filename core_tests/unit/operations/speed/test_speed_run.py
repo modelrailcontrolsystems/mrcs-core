@@ -19,8 +19,7 @@ from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Scale
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
 from mrcs_core.equipment.motive_power_unit.mpu_status import MPUStatus
-from mrcs_core.navigation.direction import Direction
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Direction, Heading
 from mrcs_core.operations.speed.speed_log import SpeedLog
 from mrcs_core.operations.speed.speed_run import SpeedRun
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase

@@ -17,8 +17,7 @@ from mrcs_core.equipment.block.block_address import BlockAddress
 from mrcs_core.equipment.block.block_enums import BlockVoltage
 from mrcs_core.equipment.block.block_occupant import BlockOccupant
 from mrcs_core.equipment.block.block_status import BlockStatus
-from mrcs_core.navigation.heading import Heading
-from mrcs_core.navigation.orientation import Orientation
+from mrcs_core.navigation.navigation import Heading, Orientation
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
