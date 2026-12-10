@@ -14,7 +14,7 @@ import unittest
 from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.layout.segment.prolog_link import PrologLink, PrologLinkConstraint
 from mrcs_core.layout.segment.segment_location import SegmentLocation
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 

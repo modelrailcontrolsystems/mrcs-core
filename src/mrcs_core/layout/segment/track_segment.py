@@ -19,7 +19,7 @@ from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
 from mrcs_core.layout.segment_link.segment_link import SegmentLink
 from mrcs_core.layout.segment_link.segment_link_builder import SegmentLinkBuilder
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------

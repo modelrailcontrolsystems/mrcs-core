@@ -14,7 +14,7 @@ import unittest
 
 from mrcs_core.data.json import JSONify
 from mrcs_core.equipment.motive_power_unit.mpu_telemetry import MPUTelemetry
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 

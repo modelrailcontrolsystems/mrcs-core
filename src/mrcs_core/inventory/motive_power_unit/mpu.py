@@ -46,7 +46,7 @@ from mrcs_core.inventory.configuration_variable.types.cv import CV
 from mrcs_core.inventory.configuration_variable.types.manufacturer_cv import ManufacturerCV
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
 from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
-from mrcs_core.navigation.direction import Direction
+from mrcs_core.navigation.navigation import Direction
 
 
 # --------------------------------------------------------------------------------------------------------------------

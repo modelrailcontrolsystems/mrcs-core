@@ -23,7 +23,7 @@ from typing import Any, Self
 
 from mrcs_core.data.json import JSONable
 from mrcs_core.equipment.motive_power_unit.mpu_functions import MPUFunctions
-from mrcs_core.navigation.direction import Direction
+from mrcs_core.navigation.navigation import Direction
 
 
 # --------------------------------------------------------------------------------------------------------------------

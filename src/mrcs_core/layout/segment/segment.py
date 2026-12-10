@@ -15,7 +15,7 @@ from mrcs_core.layout.segment.prolog_link_set import LinkSet
 from mrcs_core.layout.segment.prolog_segment import PrologSegment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment_link.segment_link import SegmentLink
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -41,7 +41,7 @@ class Segment(JSONable, ABC):
     # ----------------------------------------------------------------------------------------------------------------
 
     def next_location(self, config: TurnoutConfiguration, heading: Heading) -> SegmentLocation | None:
-        if not heading.is_valid():
+        if not heading.is_assigned():
             raise ValueError(f'cannot get next segment for {heading.name} heading')
 
         return self.next_up_location(config) if heading == Heading.UP else self.next_down_location(config)

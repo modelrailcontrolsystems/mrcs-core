@@ -17,7 +17,7 @@ from mrcs_core.data.csv import CSV
 from mrcs_core.data.iso_datetime import ISODatetime
 from mrcs_core.data.json import JSONify
 from mrcs_core.data.scale import Scale
-from mrcs_core.navigation.heading import Heading
+from mrcs_core.navigation.navigation import Heading
 from mrcs_core.operations.speed.speed_run import SpeedRun
 from mrcs_core.operations.speed.speed_trial import SpeedTrial
 from mrcs_core.sys.host import Host
