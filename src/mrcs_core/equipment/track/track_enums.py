@@ -29,8 +29,55 @@ class TrackMode(JSONable, IntEnum, metaclass=ABCMetaEnum):
     SHORT_CIRCUIT = 0x08
     UNKNOWN = 0x82
 
+    COMMAND_ENQUIRE = 0x24
     COMMAND_POWER_OFF = 0x80
     COMMAND_POWER_ON = 0x81
+
+
+    # ----------------------------------------------------------------------------------------------------------------
+
+    def as_json(self, **kwargs):
+        return self.name
+
+
+    # ----------------------------------------------------------------------------------------------------------------
+
+    def __str__(self, *args, **kwargs):
+        return f'{self.name}{{0x{self.value:02x}}}'
+
+
+# --------------------------------------------------------------------------------------------------------------------
+
+@unique
+class LanXTrackMode(JSONable, IntEnum, metaclass=ABCMetaEnum):
+    """
+    An enumeration of all the LAN_X_STATUS_CHANGED track modes
+    """
+
+    POWER_ON = 0x00
+    EMERGENCY_STOP = 0x01
+    POWER_OFF = 0x02
+    SHORT_CIRCUIT = 0x04
+    PROGRAMMING = 0x20
+    UNKNOWN = 0xff
+
+
+    # ----------------------------------------------------------------------------------------------------------------
+
+    def as_track_mode(self):
+        if self == LanXTrackMode.POWER_OFF:
+            return TrackMode.POWER_OFF
+
+        if self == LanXTrackMode.POWER_ON:
+            return TrackMode.POWER_ON
+
+        if self == LanXTrackMode.SHORT_CIRCUIT:
+            return TrackMode.SHORT_CIRCUIT
+
+        if self == LanXTrackMode.PROGRAMMING:
+            return TrackMode.PROGRAMMING
+
+        return TrackMode.UNKNOWN
 
 
     # ----------------------------------------------------------------------------------------------------------------
