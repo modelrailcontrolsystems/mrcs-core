@@ -32,7 +32,7 @@ class TestTrackSegmentProlog(MRCSTestCase):
 
         obj2 = block.segment('SG01')
         obj3 = obj2.as_prolog_segment('BN08')
-        self.assertEqual('segment(bn08_sg01, 313).', repr(obj3))
+        self.assertEqual('segment(bn08-sg01, 313).', repr(obj3))
 
 
     def test_as_1_prolog_link(self):
@@ -42,7 +42,7 @@ class TestTrackSegmentProlog(MRCSTestCase):
         obj2 = block.segment('SG02')
         obj2.as_prolog_links(link_set, 'BN08')
         self.assertEqual(1, len(link_set))
-        self.assertEqual('link(bn08_sg02, bn08_sg01, 0, down, Confs, Confs).', repr(link_set.links[0]))
+        self.assertEqual('link(bn08-sg02, bn08-sg01, 0, down, Confs, Confs).', repr(link_set.links[0]))
 
 
     def test_as_2_prolog_links(self):
@@ -52,8 +52,8 @@ class TestTrackSegmentProlog(MRCSTestCase):
         obj2 = block.segment('SG01')
         obj2.as_prolog_links(link_set, 'BN08')
         self.assertEqual(2, len(link_set))
-        self.assertEqual('link(bn08_sg01, bn08_sg02, 0, up, Confs, Confs).', repr(link_set.links[0]))
-        self.assertEqual('link(bn08_sg01, bn07_sg01, 0, down, Confs, Confs).', repr(link_set.links[1]))
+        self.assertEqual('link(bn08-sg01, bn08-sg02, 0, up, Confs, Confs).', repr(link_set.links[0]))
+        self.assertEqual('link(bn08-sg01, bn07-sg01, 0, down, Confs, Confs).', repr(link_set.links[1]))
 
 
 # --------------------------------------------------------------------------------------------------------------------

@@ -45,7 +45,7 @@ class PrologSegment(object):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __repr__(self):
-        return f'segment({self.location.as_prolog()}, {self.length}).'
+        return f'segment({self.location.as_prolog_source()}, {self.length}).'
 
 
     def __str__(self, *args, **kwargs):

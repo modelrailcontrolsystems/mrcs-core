@@ -176,8 +176,8 @@ class PrologLink(object):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __repr__(self):
-        location = self.location.as_prolog()
-        next_location = self.next_location.as_prolog()
+        location = self.location.as_prolog_source()
+        next_location = self.next_location.as_prolog_source()
         heading = self.heading.name.lower()
         constraints = self.constraints
 

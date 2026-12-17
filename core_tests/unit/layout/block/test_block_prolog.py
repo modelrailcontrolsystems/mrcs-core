@@ -39,8 +39,8 @@ class TestBlockProlog(MRCSTestCase):
         block = Block.construct_from_jdict(self.__block_jdict)
         prolog = block.as_prolog_segments()
         self.assertEqual(2, len(prolog))
-        self.assertEqual('segment(bn06_tw01, 186).', repr(prolog[0]))
-        self.assertEqual('segment(bn06_tw02, 186).', repr(prolog[1]))
+        self.assertEqual('segment(bn06-tw01, 186).', repr(prolog[0]))
+        self.assertEqual('segment(bn06-tw02, 186).', repr(prolog[1]))
 
 
     def test_as_prolog_links_str(self):
@@ -91,19 +91,19 @@ class TestBlockProlog(MRCSTestCase):
 
         block.as_prolog_links(link_set)
         self.assertEqual(8, len(link_set))
-        self.assertEqual('link(bn06_tw01, bs06_tw01, 9, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bs06-tw01, 9, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(link_set.links[0]))
-        self.assertEqual('link(bs06_tw01, bn06_tw01, 9, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bs06-tw01, bn06-tw01, 9, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(link_set.links[1]))
-        self.assertEqual('link(bn06_tw01, bn06_tw02, 0, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bn06-tw02, 0, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p1, ConfsIn, ConfsMid), add_conf(tw01-p1, ConfsMid, ConfsOut).',
                          repr(link_set.links[2]))
-        self.assertEqual('link(bn06_tw02, bn06_tw01, 0, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw02, bn06-tw01, 0, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p1, ConfsIn, ConfsMid), add_conf(tw01-p1, ConfsMid, ConfsOut).',
                          repr(link_set.links[3]))
-        self.assertEqual('link(bn06_tw01, bn05_sg01, 0, down, Confs, Confs).', repr(link_set.links[4]))
-        self.assertEqual('link(bn06_tw02, bn07_sg01, 0, up, Confs, Confs).', repr(link_set.links[5]))
-        self.assertEqual('link(bn06_tw02, bs07_tw03, 9, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bn05-sg01, 0, down, Confs, Confs).', repr(link_set.links[4]))
+        self.assertEqual('link(bn06-tw02, bn07-sg01, 0, up, Confs, Confs).', repr(link_set.links[5]))
+        self.assertEqual('link(bn06-tw02, bs07-tw03, 9, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p0, ConfsIn, ConfsOut).', repr(link_set.links[6]))
-        self.assertEqual('link(bs07_tw03, bn06_tw02, 9, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bs07-tw03, bn06-tw02, 9, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p0, ConfsIn, ConfsOut).', repr(link_set.links[7]))

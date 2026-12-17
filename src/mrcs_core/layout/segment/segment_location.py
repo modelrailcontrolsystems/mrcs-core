@@ -30,12 +30,11 @@ class SegmentLocation(JSONable):
 
 
     @classmethod
-    def construct_from_prolog(cls, pname) -> Self:
-        pieces = pname.split('_')
-        if len(pieces) != 2 or not pieces[0] or not pieces[1]:
-            raise ValueError(pname)
+    def construct_from_prolog(cls, pair) -> Self:
+        if len(pair) != 2 or not pair[0] or not pair[1]:
+            raise ValueError(pair)
 
-        return cls(pieces[0].upper(), pieces[1].upper())
+        return cls(pair[0].upper(), pair[1].upper())
 
 
     @classmethod
@@ -74,7 +73,17 @@ class SegmentLocation(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def as_prolog(self):
-        return f'{self.block_label}_{self.segment_label}'.lower()
+        """
+        janus form - a (block, segment) tuple, which janus maps to the prolog pair Block-Segment
+        """
+        return self.block_label.lower(), self.segment_label.lower()
+
+
+    def as_prolog_source(self):
+        """
+        source form - for prolog facts and rules
+        """
+        return '-'.join(self.as_prolog())
 
 
     # ----------------------------------------------------------------------------------------------------------------
