@@ -25,9 +25,10 @@ class TestRoute(MRCSTestCase):
     def __sample_prolog_route(cls):
         pdict = {'truth': True, 'Heading': 'down', 'Length': 2314,
                  'ConfOut': [('te01', 'p0'), ('te02', 'p0'), ('tw01', 'p0'), ('tw02', 'p0')],
-                 'Route': [('bs07_sg01', 0), ('bs06_sg02', 145), ('bs06_tw01', 520), ('bn06_tw02', 724),
-                           ('bn06_sg01', 910), ('bn05_sg01', 973), ('bn04_sg02', 1347), ('bn04_te02', 1408),
-                           ('bs02_te01', 1612), ('bs02_sg01', 1798), ('bs01_sg01', 2174)]}
+                 'Route': [(('bs07', 'sg01'), 0), (('bs06', 'sg02'), 145), (('bs06', 'tw01'), 520),
+                           (('bn06', 'tw02'), 724), (('bn06', 'sg01'), 910), (('bn05', 'sg01'), 973),
+                           (('bn04', 'sg02'), 1347), (('bn04', 'te02'), 1408), (('bs02', 'te01'), 1612),
+                           (('bs02', 'sg01'), 1798), (('bs01', 'sg01'), 2174)]}
         return pdict
 
 

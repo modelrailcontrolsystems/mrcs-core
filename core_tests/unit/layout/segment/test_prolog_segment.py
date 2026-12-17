@@ -30,7 +30,7 @@ class TestPrologSegment(MRCSTestCase):
 
     def test_repr(self):
         obj1 = PrologSegment(SegmentLocation('BN06', 'TW02'), 186)
-        self.assertEqual('segment(bn06_tw02, 186).', repr(obj1))
+        self.assertEqual('segment(bn06-tw02, 186).', repr(obj1))
 
 
     def test_str(self):

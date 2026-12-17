@@ -81,18 +81,18 @@ class TestPrologLink(MRCSTestCase):
 
     def test_link_prolog_0(self):
         obj1 = self.__sample_link_0()
-        self.assertEqual('link(bn06_tw01, bs06_tw02, 0, up, Confs, Confs).', repr(obj1))
+        self.assertEqual('link(bn06-tw01, bs06-tw02, 0, up, Confs, Confs).', repr(obj1))
 
 
     def test_link_prolog_1(self):
         obj1 = self.__sample_link_1()
-        self.assertEqual('link(bn06_tw01, bs06_tw02, 9, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bs06-tw02, 9, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(obj1))
 
 
     def test_link_prolog_2(self):
         obj1 = self.__sample_link_2()
-        self.assertEqual('link(bn06_tw01, bs06_tw02, 18, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bs06-tw02, 18, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p0, ConfsIn, ConfsMid), add_conf(tw01-p0, ConfsMid, ConfsOut).', repr(obj1))
 
 

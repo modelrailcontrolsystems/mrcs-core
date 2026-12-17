@@ -32,7 +32,7 @@ class TestTurnoutSegmentProlog(MRCSTestCase):
 
         obj2 = block.segment('TW02')
         obj3 = obj2.as_prolog_segment('BN06')
-        self.assertEqual('segment(bn06_tw02, 186).', repr(obj3))
+        self.assertEqual('segment(bn06-tw02, 186).', repr(obj3))
 
 
     def test_as_prolog_links(self):
@@ -43,15 +43,15 @@ class TestTurnoutSegmentProlog(MRCSTestCase):
         obj2.as_prolog_links(link_set, 'BN06')
 
         self.assertEqual(5, len(link_set))
-        self.assertEqual('link(bn06_tw01, bs06_tw01, 9, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bs06-tw01, 9, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(link_set.links[0]))
-        self.assertEqual('link(bs06_tw01, bn06_tw01, 9, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bs06-tw01, bn06-tw01, 9, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(link_set.links[1]))
-        self.assertEqual('link(bn06_tw01, bn06_tw02, 0, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bn06-tw02, 0, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p1, ConfsIn, ConfsOut).', repr(link_set.links[2]))
-        self.assertEqual('link(bn06_tw02, bn06_tw01, 0, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw02, bn06-tw01, 0, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p1, ConfsIn, ConfsOut).', repr(link_set.links[3]))
-        self.assertEqual('link(bn06_tw01, bn05_sg01, 0, down, Confs, Confs).', repr(link_set.links[4]))
+        self.assertEqual('link(bn06-tw01, bn05-sg01, 0, down, Confs, Confs).', repr(link_set.links[4]))
 
 
 # --------------------------------------------------------------------------------------------------------------------

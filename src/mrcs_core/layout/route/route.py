@@ -55,7 +55,7 @@ class Route(JSONable):
         self.__waypoints = waypoints
 
 
-    def __eq__(self, other: Any):
+    def __eq__(self, other: Any) -> bool:
         try:
             return (self.heading == other.heading and self.length == other.length and
                     self.configuration == other.configuration and self.waypoints == other.waypoints)
