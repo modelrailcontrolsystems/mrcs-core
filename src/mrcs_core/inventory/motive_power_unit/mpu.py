@@ -145,12 +145,16 @@ class MPU(JSONable):
         return cv.manufacturer
 
 
-    def actual_speed(self, reported_speed: int) -> float | None:
+    def world_kph_speed(self, reported_speed: int) -> float | None:
         if self.speed_curve is None:
             return None
 
         # noinspection unresolved-references
-        return self.speed_curve.actual_speed(reported_speed)
+        return self.speed_curve.world_kph_speed(reported_speed)
+
+
+    def model_ms_speed(self, world_kph_speed: float):
+        return self.scale.model_ms_speed(world_kph_speed)
 
 
     # ----------------------------------------------------------------------------------------------------------------
