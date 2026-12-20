@@ -74,17 +74,18 @@ class TestEquipmentType(MRCSTestCase):
 class TestCLU(MRCSTestCase):
 
     def test_keys(self):
-        self.assertEqual(['ALERT', 'COMMANDER', 'INVENTORY_MANAGER', 'LAYOUT_MANAGER', 'SUBSCRIBER'], list(CLU.keys()))
+        self.assertEqual(['ALERT', 'COMMANDER', 'INVENTORY_MANAGER', 'LAYOUT_MANAGER', 'SUBSCRIBER',
+                          'TELEMETRY'], list(CLU.keys()))
 
 
     def test_items(self):
         # declaration order, not value order
-        self.assertEqual([CLU.ALERT, CLU.COMMANDER, CLU.INVENTORY_MANAGER, CLU.LAYOUT_MANAGER, CLU.SUBSCRIBER],
-                         CLU.items())
+        self.assertEqual([CLU.ALERT, CLU.COMMANDER, CLU.INVENTORY_MANAGER, CLU.LAYOUT_MANAGER, CLU.SUBSCRIBER,
+                          CLU.TELEMETRY], CLU.items())
 
 
     def test_values(self):
-        self.assertEqual([1, 2, 3, 4, 5], [member.value for member in CLU])
+        self.assertEqual([1, 2, 3, 4, 5, 6], [member.value for member in CLU])
 
 
     def test_construct(self):

@@ -63,6 +63,7 @@ class CLU(IntEnum, metaclass=MetaEnum):
     INVENTORY_MANAGER = 3  # infrastructure: mrcs_control_inventory CLU
     LAYOUT_MANAGER = 4  # infrastructure: mrcs_control_layout CLU
     SUBSCRIBER = 5  # infrastructure: mrcs_control_subscriber CLU
+    TELEMETRY = 6  # infrastructure: mrcs_control_telemetry_client CLU
 
 
     # ----------------------------------------------------------------------------------------------------------------
