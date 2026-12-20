@@ -3,7 +3,7 @@ Created on 21 Nov 2026
 
 @author: Bruno Beloff (bbeloff@me.com)
 
-The actions accepted by an AlertNode
+The actions implemented by the AlertNode
 """
 
 from enum import StrEnum, unique
@@ -14,7 +14,7 @@ from enum import StrEnum, unique
 @unique
 class AlertAction(StrEnum):
     """
-    the actions accepted by an AlertNode
+    the actions accepted by the AlertNode
     """
 
     UNKNOWN = 'UNKNOWN'
