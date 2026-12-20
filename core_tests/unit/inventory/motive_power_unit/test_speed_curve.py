@@ -21,39 +21,39 @@ from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 class TestSpeedCurve(MRCSTestCase):
 
-    def test_normalisation_construct(self):
+    def test_curve_construct(self):
         obj1 = SpeedCurve(0.492, 1.418)
         self.assertEqual('SpeedCurve:{slope:0.492, offset:1.418}', str(obj1))
 
 
-    def test_normalisation_jstr(self):
+    def test_curve_jstr(self):
         obj1 = SpeedCurve(0.492, 1.418)
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"slope": 0.492, "offset": 1.418}', jstr)
 
 
-    def test_normalisation_jstr_eq(self):
+    def test_curve_jstr_eq(self):
         obj1 = SpeedCurve(0.492, 1.418)
         jstr = JSONify.dumps(obj1)
         obj2 = SpeedCurve.construct_from_jdict(json.loads(jstr))
         self.assertTrue(obj1 == obj2)
 
 
-    def test_normalisation_zero(self):
+    def test_curve_zero(self):
         obj1 = SpeedCurve(0.492, 1.418)
-        actual = obj1.actual_speed(0)
+        actual = obj1.world_kph_speed(0)
         self.assertEqual(0, actual)
 
 
-    def test_normalisation_low(self):
+    def test_curve_low(self):
         obj1 = SpeedCurve(0.492, 1.418)
-        actual = obj1.actual_speed(1)
+        actual = obj1.world_kph_speed(1)
         self.assertEqual(1.9, actual)
 
 
-    def test_normalisation_high(self):
+    def test_curve_high(self):
         obj1 = SpeedCurve(0.492, 1.418)
-        actual = obj1.actual_speed(180)
+        actual = obj1.world_kph_speed(180)
         self.assertEqual(90.0, actual)
 
 
