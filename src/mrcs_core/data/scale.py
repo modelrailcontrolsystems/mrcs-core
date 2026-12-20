@@ -53,12 +53,12 @@ class Gauge(JSONable, IntEnum, metaclass=ABCMetaEnum):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def kilometres(self, metres: float) -> float:
-        return round(metres * Conv.METRES_TO_KILOMETRES * self.value, 1)
+    def world_kilometres(self, model_metres: float) -> float:
+        return round(model_metres * Conv.METRES_TO_KILOMETRES * self.value, 1)
 
 
-    def miles(self, metres: float) -> float:
-        return round(metres * Conv.METRES_TO_MILES * self.value, 1)
+    def world_miles(self, model_metres: float) -> float:
+        return round(model_metres * Conv.METRES_TO_MILES * self.value, 1)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -91,12 +91,16 @@ class Scale(JSONable, IntEnum, metaclass=ABCMetaEnum):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def kph(self, ms: float) -> float:
-        return round(ms * Conv.METRES_TO_KILOMETRES * 60 * 60 * self.value, 1)
+    def model_ms_speed(self, world_kph_speed: float) -> float:
+        return round(world_kph_speed / (Conv.METRES_TO_KILOMETRES * 60 * 60 * self.value), 3)
 
 
-    def mph(self, ms: float) -> float:
-        return round(ms * Conv.METRES_TO_MILES * 60 * 60 * self.value, 1)
+    def world_kph_speed(self, model_ms_speed: float) -> float:
+        return round(model_ms_speed * Conv.METRES_TO_KILOMETRES * 60 * 60 * self.value, 1)
+
+
+    def world_mph_speed(self, model_ms_speed: float) -> float:
+        return round(model_ms_speed * Conv.METRES_TO_MILES * 60 * 60 * self.value, 1)
 
 
     # ----------------------------------------------------------------------------------------------------------------

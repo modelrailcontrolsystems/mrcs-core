@@ -19,22 +19,22 @@ class SpeedReport(object):
 
 
     @classmethod
-    def construct(cls, reported_speed: int, actual_speed: float | None) -> Self:
-        return cls(time.time(), reported_speed, actual_speed)
+    def construct(cls, reported_speed: int, world_kph_speed: float | None) -> Self:
+        return cls(time.time(), reported_speed, world_kph_speed)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, timestamp: float, reported_speed: int, actual_speed: float | None):
+    def __init__(self, timestamp: float, reported_speed: int, world_kph_speed: float | None):
         self.__timestamp = timestamp  # timestamp
-        self.__reported_speed = reported_speed  # MPU speed units
-        self.__actual_speed = actual_speed  # Kph
+        self.__reported_speed = reported_speed  # MPU decoder speed units
+        self.__world_kph_speed = world_kph_speed  # Kph
 
 
     def __eq__(self, other: Any):
         try:
             return (self.timestamp == other.timestamp and self.reported_speed == other.reported_speed and
-                    self.actual_speed == other.actual_speed)
+                    self.world_kph_speed == other.world_kph_speed)
         except (AttributeError, TypeError):
             return False
 
@@ -56,12 +56,12 @@ class SpeedReport(object):
 
 
     @property
-    def actual_speed(self):
-        return self.__actual_speed
+    def world_kph_speed(self):
+        return self.__world_kph_speed
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
         return (f'SpeedReport:{{timestamp:{self.timestamp}, reported_speed:{self.reported_speed}, '
-                f'actual_speed:{self.actual_speed}}}')
+                f'world_kph_speed:{self.world_kph_speed}}}')

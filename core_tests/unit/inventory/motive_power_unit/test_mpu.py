@@ -90,7 +90,7 @@ class TestMPU(MRCSTestCase):
         obj1 = self.__sample_mpu(5)
         obj2 = obj1.mpu_status()
         self.assertEqual('MPUStatus:{label:DB59, mpu_address:5, functions:, throttle:None, '
-                         'reported_speed:None, actual_speed:None, direction:UNKNOWN{2}}', str(obj2))
+                         'reported_speed:None, world_kph_speed:None, direction:UNKNOWN{2}}', str(obj2))
 
 
     def test_mpu_decoder(self):
@@ -99,10 +99,10 @@ class TestMPU(MRCSTestCase):
         self.assertEqual('ZIMO_ELEKTRONIK{145}', str(decoder))
 
 
-    def test_actual_speed(self):
+    def test_world_kph_speed(self):
         obj1 = self.__sample_mpu(5)
-        actual_speed = obj1.actual_speed(50)
-        self.assertEqual(26.0, actual_speed)
+        world_kph_speed = obj1.world_kph_speed(50)
+        self.assertEqual(26.0, world_kph_speed)
 
 
 # --------------------------------------------------------------------------------------------------------------------

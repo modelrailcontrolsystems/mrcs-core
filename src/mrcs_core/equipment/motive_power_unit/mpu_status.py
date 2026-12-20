@@ -13,7 +13,7 @@ The label of the MPUStatus is found from the MPU Inventory
     "functions": "+-+",
     "throttle": 12,
     "reported_speed": 7,
-    "actual_speed": 13.6,
+    "world_kph_speed": 13.6,
     "direction": true
 }
 """
@@ -42,25 +42,25 @@ class MPUStatus(JSONable):
             functions = MPUFunctions.construct_from_jdict(jdict.get('functions'))
             throttle = jdict.get('throttle')
             reported_speed = jdict.get('reported_speed')
-            actual_speed = jdict.get('actual_speed')
+            world_kph_speed = jdict.get('world_kph_speed')
             direction = Direction[jdict.get('direction')]
 
         except (TypeError, ValueError):
             raise ValueError(jdict)
 
-        return cls(label, mpu_address, functions, throttle, reported_speed, actual_speed, direction)
+        return cls(label, mpu_address, functions, throttle, reported_speed, world_kph_speed, direction)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, label: str, mpu_address: int, functions: MPUFunctions, throttle: int | None,
-                 reported_speed: int | None, actual_speed: float | None, direction: Direction):
+                 reported_speed: int | None, world_kph_speed: float | None, direction: Direction):
         self._label = label
         self._mpu_address = mpu_address
         self._functions = functions
         self._throttle = throttle
-        self._reported_speed = reported_speed
-        self._actual_speed = actual_speed
+        self._reported_speed = reported_speed  # MPU decoder speed units
+        self._world_kph_speed = world_kph_speed  # Kph
         self._direction = direction
 
 
@@ -68,7 +68,7 @@ class MPUStatus(JSONable):
         try:
             return (self.label == other.label and self.mpu_address == other.mpu_address and
                     self.functions == other.functions and self.throttle == other.throttle and
-                    self.reported_speed == other.reported_speed and self.actual_speed == other.actual_speed and
+                    self.reported_speed == other.reported_speed and self.world_kph_speed == other.world_kph_speed and
                     self.direction == other.direction)
         except (AttributeError, TypeError):
             return False
@@ -91,8 +91,8 @@ class MPUStatus(JSONable):
         jdict['throttle'] = self.throttle
         jdict['reported_speed'] = self.reported_speed
 
-        if self.actual_speed is not None:
-            jdict['actual_speed'] = self.actual_speed
+        if self.world_kph_speed is not None:
+            jdict['world_kph_speed'] = self.world_kph_speed
 
         jdict['direction'] = self.direction
 
@@ -127,8 +127,8 @@ class MPUStatus(JSONable):
 
 
     @property
-    def actual_speed(self):
-        return self._actual_speed
+    def world_kph_speed(self):
+        return self._world_kph_speed
 
 
     @property
@@ -141,5 +141,5 @@ class MPUStatus(JSONable):
     def __str__(self, *args, **kwargs):
         return (f'{self.__class__.__name__}:{{label:{self.label}, mpu_address:{self.mpu_address}, '
                 f'functions:{self.functions.as_json()}, throttle:{self.throttle}, '
-                f'reported_speed:{self.reported_speed}, actual_speed:{self.actual_speed}, '
+                f'reported_speed:{self.reported_speed}, world_kph_speed:{self.world_kph_speed}, '
                 f'direction:{self.direction}}}')

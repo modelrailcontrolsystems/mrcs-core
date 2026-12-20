@@ -4,13 +4,18 @@ Created on 25 Oct 2026
 @author: Bruno Beloff (bbeloff@me.com)
 
 The summary record of a single run along a track block
-
 {
-    "start": "2026-10-25T08:55:38.234+00:00",
+    "scale": "N",
     "distance": 500,
-    "set": 5,
-    "ars": 12.1,
-    "elapsed": 17.123
+    "heading": "UP",
+    "throttle": 5,
+    "ars": 12.125,
+    "awks": 7.1,
+    "elapsed": 17.123,
+    "model_ms_speed": 0.029,
+    "world_kph_speed": 15.5,
+    "world_mph_speed": 9.6,
+    "test_time": "2026-10-25T08:55:38.234+00:00"
 }
 """
 
@@ -36,7 +41,7 @@ class SpeedRun(JSONable):
     def construct(cls, scale: Scale, distance: int, heading: Heading, throttle: int, log: SpeedLog) -> Self:
         time = ISODatetime.now()
 
-        return cls(scale, distance, heading, throttle, log.average_reported_speed, log.average_actual_speed,
+        return cls(scale, distance, heading, throttle, log.average_reported_speed, log.average_world_kph_speed,
                    log.total_elapsed_time, time)
 
 
@@ -48,26 +53,26 @@ class SpeedRun(JSONable):
         heading = Heading[jdict.get('heading')]
         throttle = int(jdict.get('throttle'))
         average_reported_speed = float(jdict.get('ars'))
-        average_actual_speed = None if jdict.get('aas') is None else float(jdict.get('aas'))
+        average_world_kph_speed = None if jdict.get('awks') is None else float(jdict.get('awks'))
         elapsed_time = jdict.get('elapsed')
 
         test_time = ISODatetime.construct_from_jdict(jdict.get('test_time'))
 
-        return cls(scale, distance, heading, throttle, average_reported_speed, average_actual_speed,
+        return cls(scale, distance, heading, throttle, average_reported_speed, average_world_kph_speed,
                    elapsed_time, test_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, scale: Scale, distance: int, heading: Heading, throttle: int,
-                 average_reported_speed: float, average_actual_speed: float | None,
+                 average_reported_speed: float, average_world_kph_speed: float | None,
                  elapsed_time: float, test_time: ISODatetime):
         self.__scale = scale
         self.__distance = distance  # millimetres
         self.__heading = heading
-        self.__throttle = throttle  # MPU configuration speed units
+        self.__throttle = throttle
         self.__average_reported_speed = average_reported_speed  # MPU decoder speed units
-        self.__average_actual_speed = average_actual_speed  # Kph
+        self.__average_world_kph_speed = average_world_kph_speed  # Kph
         self.__elapsed_time = elapsed_time  # seconds
         self.__test_time = test_time  # ISO datetime
 
@@ -78,7 +83,7 @@ class SpeedRun(JSONable):
                     self.scale == other.scale and self.distance == other.distance and
                     self.heading == other.heading and self.throttle == other.throttle and
                     self.average_reported_speed == other.average_reported_speed and
-                    self.average_actual_speed == other.average_actual_speed and
+                    self.average_world_kph_speed == other.average_world_kph_speed and
                     self.elapsed_time == other.elapsed_time and self.test_time == other.test_time)
         except (AttributeError, TypeError):
             return False
@@ -105,12 +110,12 @@ class SpeedRun(JSONable):
         jdict['heading'] = self.heading
         jdict['throttle'] = self.throttle
         jdict['ars'] = self.average_reported_speed
-        jdict['aas'] = self.average_actual_speed
+        jdict['awks'] = self.average_world_kph_speed
         jdict['elapsed'] = self.elapsed_time
 
         jdict['model_ms_speed'] = self.model_ms_speed
-        jdict['real_kph_speed'] = self.real_kph_speed
-        jdict['real_mph_speed'] = self.real_mph_speed
+        jdict['world_kph_speed'] = self.world_kph_speed
+        jdict['world_mph_speed'] = self.world_mph_speed
 
         jdict['test_time'] = self.test_time
 
@@ -125,13 +130,13 @@ class SpeedRun(JSONable):
 
 
     @property
-    def real_kph_speed(self) -> float:
-        return self.scale.kph(self.model_ms_speed)
+    def world_kph_speed(self) -> float:
+        return self.scale.world_kph_speed(self.model_ms_speed)
 
 
     @property
-    def real_mph_speed(self) -> float:
-        return self.scale.mph(self.model_ms_speed)
+    def world_mph_speed(self) -> float:
+        return self.scale.world_mph_speed(self.model_ms_speed)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -162,8 +167,8 @@ class SpeedRun(JSONable):
 
 
     @property
-    def average_actual_speed(self):
-        return None if self.__average_actual_speed is None else round(self.__average_actual_speed, 3)
+    def average_world_kph_speed(self):
+        return None if self.__average_world_kph_speed is None else round(self.__average_world_kph_speed, 3)
 
 
     @property
@@ -181,6 +186,6 @@ class SpeedRun(JSONable):
     def __str__(self, *args, **kwargs):
         return (f'SpeedRun:{{scale:{self.scale}, distance:{self.distance}, heading:{self.heading}, '
                 f'throttle:{self.throttle}, average_reported_speed:{self.average_reported_speed}, '
-                f'average_actual_speed:{self.average_actual_speed}, elapsed_time:{self.elapsed_time}, '
-                f'model_ms_speed:{self.model_ms_speed}, real_kph_speed:{self.real_kph_speed}, '
-                f'real_mph_speed:{self.real_mph_speed}, test_time:{self.test_time}}}')
+                f'average_world_kph_speed:{self.average_world_kph_speed}, elapsed_time:{self.elapsed_time}, '
+                f'model_ms_speed:{self.model_ms_speed}, world_kph_speed:{self.world_kph_speed}, '
+                f'world_mph_speed:{self.world_mph_speed}, test_time:{self.test_time}}}')

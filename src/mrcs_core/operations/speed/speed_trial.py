@@ -80,7 +80,7 @@ class SpeedTrial(MultiPersistentJSONable):
 
 
     def normalisation(self):
-        points = [(run.average_reported_speed, run.real_kph_speed) for run in self.runs]
+        points = [(run.average_reported_speed, run.world_kph_speed) for run in self.runs]
 
         lr = LinearRegression(points)
         slope, intercept = lr.fit()

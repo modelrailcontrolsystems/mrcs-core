@@ -30,23 +30,23 @@ class TestMPUStatus(MRCSTestCase):
         functions = MPUFunctions([True, False, True])
         throttle = 12
         reported_speed = 7
-        actual_speed = 3.5
+        world_kph_speed = 3.5
         direction = Direction.REVERSE
 
-        return MPUStatus(label, mpu_address, functions, throttle, reported_speed, actual_speed, direction)
+        return MPUStatus(label, mpu_address, functions, throttle, reported_speed, world_kph_speed, direction)
 
 
     def test_mpu_status_str(self):
         obj1 = self.__sample_mpu_status()
         self.assertEqual('MPUStatus:{label:EMR Class 08, mpu_address:3, functions:+-+, throttle:12, '
-                         'reported_speed:7, actual_speed:3.5, direction:REVERSE{1}}', str(obj1))
+                         'reported_speed:7, world_kph_speed:3.5, direction:REVERSE{1}}', str(obj1))
 
 
     def test_mpu_status_json(self):
         obj1 = self.__sample_mpu_status()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "MPUStatus", "label": "EMR Class 08", "addr": 3, "functions": "+-+", '
-                         '"throttle": 12, "reported_speed": 7, "actual_speed": 3.5, "direction": "REVERSE"}', jstr)
+                         '"throttle": 12, "reported_speed": 7, "world_kph_speed": 3.5, "direction": "REVERSE"}', jstr)
 
 
     def test_mpu_status_json_eq(self):

@@ -53,7 +53,7 @@ class SpeedCurve(JSONable):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def actual_speed(self, reported_speed: int) -> float:
+    def world_kph_speed(self, reported_speed: int) -> float:
         if reported_speed == 0:
             return 0.0
 

@@ -68,24 +68,24 @@ class TestGauge(MRCSTestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_gauge_kilometres(self):
-        self.assertEqual(0.1, round(Gauge.OO.kilometres(1.0), 7))
+        self.assertEqual(0.1, round(Gauge.OO.world_kilometres(1.0), 7))
 
 
     def test_gauge_kilometres_n(self):
-        self.assertEqual(1.5, round(Gauge.N.kilometres(10.0), 7))
+        self.assertEqual(1.5, round(Gauge.N.world_kilometres(10.0), 7))
 
 
     def test_gauge_kilometres_zero(self):
-        self.assertEqual(0.0, Gauge.OO.kilometres(0.0))
+        self.assertEqual(0.0, Gauge.OO.world_kilometres(0.0))
 
 
     def test_gauge_miles(self):
-        self.assertEqual(0.0, round(Gauge.OO.miles(1.0), 7))
+        self.assertEqual(0.0, round(Gauge.OO.world_miles(1.0), 7))
 
 
-    def test_gauge_miles_one_real_mile(self):
-        # one real-world mile in OO is 1609.344 / 76 model metres
-        self.assertEqual(1.0, round(Gauge.OO.miles(1609.344 / 76), 6))
+    def test_gauge_miles_one_world_mile(self):
+        # one world-world mile in OO is 1609.344 / 76 model metres
+        self.assertEqual(1.0, round(Gauge.OO.world_miles(1609.344 / 76), 6))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -108,23 +108,23 @@ class TestScale(MRCSTestCase):
     # ----------------------------------------------------------------------------------------------------------------
 
     def test_scale_kph(self):
-        self.assertEqual(273.6, round(Scale.OO.kph(1.0), 7))
+        self.assertEqual(273.6, round(Scale.OO.world_kph_speed(1.0), 7))
 
 
     def test_scale_kph_ho(self):
-        self.assertEqual(313.2, round(Scale.HO.kph(1.0), 7))
+        self.assertEqual(313.2, round(Scale.HO.world_kph_speed(1.0), 7))
 
 
     def test_scale_kph_zero(self):
-        self.assertEqual(0.0, Scale.OO.kph(0.0))
+        self.assertEqual(0.0, Scale.OO.world_kph_speed(0.0))
 
 
     def test_scale_mph(self):
-        self.assertEqual(170.0, round(Scale.OO.mph(1.0), 7))
+        self.assertEqual(170.0, round(Scale.OO.world_mph_speed(1.0), 7))
 
 
     def test_scale_mph_n(self):
-        self.assertEqual(33.1, round(Scale.N.mph(0.1), 7))
+        self.assertEqual(33.1, round(Scale.N.world_mph_speed(0.1), 7))
 
 
 # --------------------------------------------------------------------------------------------------------------------

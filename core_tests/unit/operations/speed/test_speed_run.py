@@ -30,8 +30,8 @@ from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 class TestSpeedRun(MRCSTestCase):
 
     @staticmethod
-    def __mpu_status(reported_speed: int, actual_speed: float):
-        return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, actual_speed,
+    def __mpu_status(reported_speed: int, world_kph_speed: float):
+        return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, world_kph_speed,
                          Direction.FORWARD)
 
 
@@ -58,8 +58,8 @@ class TestSpeedRun(MRCSTestCase):
     def test_construct(self):
         obj1 = self.__sample_run_1()
         self.assertEqual('SpeedRun:{scale:N{148}, distance:500, heading:UP{1}, throttle:5, '
-                         'average_reported_speed:12.125, average_actual_speed:7.1, elapsed_time:17.123, '
-                         'model_ms_speed:0.029, real_kph_speed:15.5, real_mph_speed:9.6, '
+                         'average_reported_speed:12.125, average_world_kph_speed:7.1, elapsed_time:17.123, '
+                         'model_ms_speed:0.029, world_kph_speed:15.5, world_mph_speed:9.6, '
                          'test_time:ISODatetime:{2026-10-25T08:55:38.234+00:00}}', str(obj1))
 
 
@@ -84,8 +84,8 @@ class TestSpeedRun(MRCSTestCase):
     def test_json(self):
         obj1 = self.__sample_run_1()
         self.assertEqual('{"scale": "N", "distance": 500, "heading": "UP", "throttle": 5, "ars": 12.125, '
-                         '"aas": 7.1, "elapsed": 17.123, "model_ms_speed": 0.029, "real_kph_speed": 15.5, '
-                         '"real_mph_speed": 9.6, "test_time": "2026-10-25T08:55:38.234+00:00"}', JSONify.dumps(obj1))
+                         '"awks": 7.1, "elapsed": 17.123, "model_ms_speed": 0.029, "world_kph_speed": 15.5, '
+                         '"world_mph_speed": 9.6, "test_time": "2026-10-25T08:55:38.234+00:00"}', JSONify.dumps(obj1))
 
 
     def test_json_eq(self):
@@ -95,7 +95,7 @@ class TestSpeedRun(MRCSTestCase):
         self.assertTrue(obj1 == obj2)
 
 
-    def test_actual_speed(self):
+    def test_world_kph_speed(self):
         obj1 = self.__sample_run_1()
         self.assertEqual(0.029, obj1.model_ms_speed)
 

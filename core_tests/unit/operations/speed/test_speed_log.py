@@ -25,8 +25,8 @@ from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 class TestSpeedLog(MRCSTestCase):
 
     @staticmethod
-    def __mpu_status(reported_speed: int, actual_speed: float):
-        return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, actual_speed,
+    def __mpu_status(reported_speed: int, world_kph_speed: float):
+        return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, world_kph_speed,
                          Direction.FORWARD)
 
 
@@ -40,7 +40,7 @@ class TestSpeedLog(MRCSTestCase):
         time.sleep(1)
         obj1.mark(self.__mpu_status(30, 16.5))
         self.assertEqual(30, obj1.average_reported_speed)
-        self.assertEqual(16.5, obj1.average_actual_speed)
+        self.assertEqual(16.5, obj1.average_world_kph_speed)
 
 
     def test_run_2(self):
