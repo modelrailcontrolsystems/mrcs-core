@@ -35,7 +35,7 @@ class TelemetryCommand(NodeCommand[TelemetryAction]):
 
 
     @classmethod
-    def construct_PLACE(cls, mpu_label: str, block_label: str, offset: int, response_required: bool = True):
+    def construct_PLACE(cls, mpu_label: str, block_label: str, offset: float, response_required: bool = True):
         return cls(TelemetryAction.PLACE, response_required=response_required, mpu_label=mpu_label,
                    block_label=block_label, offset=offset)
 

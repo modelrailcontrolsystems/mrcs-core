@@ -127,6 +127,27 @@ class TestScale(MRCSTestCase):
         self.assertEqual(33.1, round(Scale.N.world_mph_speed(0.1), 7))
 
 
+    def test_scale_model_ms(self):
+        self.assertEqual(0.1, round(Scale.N.model_ms_speed(53.28), 7))
+
+
+    def test_scale_model_ms_zero(self):
+        self.assertEqual(0.0, Scale.N.model_ms_speed(0.0))
+
+
+    def test_scale_model_ms_unrounded(self):
+        # at N scale, 1 mm/s is 0.533 world kph - rounding to the mm/s would give 0.017 m/s here
+        self.assertEqual(0.017267, round(Scale.N.model_ms_speed(9.2), 6))
+
+
+    def test_scale_model_ms_roundtrip(self):
+        for scale in Scale.items():
+            for world_kph_speed in [1.4, 9.2, 10.2, 17.1, 23.1, 119.6]:
+                with self.subTest(scale=scale, world_kph_speed=world_kph_speed):
+                    model_ms_speed = scale.model_ms_speed(world_kph_speed)
+                    self.assertEqual(world_kph_speed, scale.world_kph_speed(model_ms_speed))
+
+
 # --------------------------------------------------------------------------------------------------------------------
 
 if __name__ == "__main__":

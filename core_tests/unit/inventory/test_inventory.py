@@ -20,7 +20,7 @@ from mrcs_core.inventory.configuration_variable.types.cv import CV
 from mrcs_core.inventory.configuration_variable.types.numeric_cv import NumericCV
 from mrcs_core.inventory.inventory import Inventory
 from mrcs_core.inventory.motive_power_unit.mpu import MPU
-from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
+from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve, SpeedCurvePoint
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -37,19 +37,19 @@ class TestInventory(MRCSTestCase):
 
     @classmethod
     def __sample_mpu_1(cls):
-        speed_curve = SpeedCurve(0.492, 1.418)
+        speed_curve = SpeedCurve(SpeedCurvePoint(10.0, 6.338), SpeedCurvePoint(100.0, 50.618))
         cv1 = NumericCV(CVAddress.ACCELERATION, 5)
         cv2 = NumericCV(CVAddress.DECELERATION, 9)
         cvs: OrderedDict[CVAddress, CV] = OrderedDict({cv1.address: cv1, cv2.address: cv2})
         return MPU('DB59', 5, 'DB Schenker', '59', '59201',
-                   'Revolution Trains', Scale.N, 145, speed_curve, cvs)
+                   'Revolution Trains', Scale.N, 145, 60, 80, speed_curve, cvs)
 
 
     @classmethod
     def __sample_mpu_2(cls):
-        speed_curve = SpeedCurve(0.492, 1.418)
+        speed_curve = SpeedCurve(SpeedCurvePoint(10.0, 6.338), SpeedCurvePoint(100.0, 50.618))
         return MPU('GBRF66', 6, 'GB Railfreight', '66', '66701',
-                   'Hornby', Scale.OO, 135, speed_curve, OrderedDict())
+                   'Hornby', Scale.OO, 135, 60, 70, speed_curve, OrderedDict())
 
 
     # Persistence location -------------------------------------------------------------------------------------------
@@ -152,11 +152,14 @@ class TestInventory(MRCSTestCase):
 
         expected = ('Inventory:{name:test_001, label:INV001, description:Test inventory 001, mpus:[MPU:{label:DB59, '
                     'address:5, operator:DB Schenker, mpu_class:59, number:59201, manufacturer:Revolution Trains, '
-                    'scale:N{148}, length:145, speed_curve:SpeedCurve:{slope:0.492, offset:1.418}, '
+                    'scale:N{148}, length:145, dof:60, dor:80, speed_curve:SpeedCurve:{points:['
+                    'SpeedCurvePoint:{ars:10.0, world_kph_speed:6.338}, '
+                    'SpeedCurvePoint:{ars:100.0, world_kph_speed:50.618}]}, '
                     'cvs:[NumericCV{address:ACCELERATION{3}, value:5}, NumericCV{address:DECELERATION{4}, value:9}]}, '
                     'MPU:{label:GBRF66, address:6, operator:GB Railfreight, mpu_class:66, number:66701, '
-                    'manufacturer:Hornby, scale:OO{76}, length:135, speed_curve:SpeedCurve:{slope:0.492, '
-                    'offset:1.418}, cvs:[]}]}')
+                    'manufacturer:Hornby, scale:OO{76}, length:135, dof:60, dor:70, '
+                    'speed_curve:SpeedCurve:{points:[SpeedCurvePoint:{ars:10.0, world_kph_speed:6.338}, '
+                    'SpeedCurvePoint:{ars:100.0, world_kph_speed:50.618}]}, cvs:[]}]}')
         self.assertEqual(expected, str(inventory))
 
 

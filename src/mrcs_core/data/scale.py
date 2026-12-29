@@ -92,7 +92,7 @@ class Scale(JSONable, IntEnum, metaclass=ABCMetaEnum):
     # ----------------------------------------------------------------------------------------------------------------
 
     def model_ms_speed(self, world_kph_speed: float) -> float:
-        return round(world_kph_speed / (Conv.METRES_TO_KILOMETRES * 60 * 60 * self.value), 3)
+        return world_kph_speed / (Conv.METRES_TO_KILOMETRES * 60 * 60 * self.value)
 
 
     def world_kph_speed(self, model_ms_speed: float) -> float:

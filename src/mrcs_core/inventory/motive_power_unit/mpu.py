@@ -5,6 +5,12 @@ Created on 4 Oct 2026
 
 A DCC motive power unit (MPU), as listed in an inventory
 
+* dof - detection offset forwards - the distance ahead of the centre point at which the MPU is detected
+when travelling forwards (may be negative)
+
+* dor - detection offset reverse - the distance ahead of the centre point at which the MPU is detected
+when travelling in reverse (may be negative)
+
 {
     "label": "DB59",
     "addr": 5,
@@ -14,9 +20,19 @@ A DCC motive power unit (MPU), as listed in an inventory
     "manufacturer": "Revolution Trains",
     "scale": "N",
     "length": 145,
+    "dof": 58,
+    "dor": 58,
     "speed_curve": {
-        "slope": 0.492,
-        "offset": 1.418
+        "points": [
+            {
+                "ars": 4.0,
+                "world_kph_speed": 6.4
+            },
+            {
+                "ars": 77.0,
+                "world_kph_speed": 119.6
+            }
+        ]
     },
     "cvs": [
         {
@@ -70,6 +86,8 @@ class MPU(JSONable):
 
             scale = Scale[jdict.get('scale')]  # may raise KeyError
             length = int(jdict.get('length'))
+            dof = int(jdict.get('dof'))
+            dor = int(jdict.get('dor'))
             speed_curve = SpeedCurve.construct_from_jdict(jdict.get('speed_curve'))
 
             cvs = OrderedDict()
@@ -83,13 +101,14 @@ class MPU(JSONable):
         except (TypeError, ValueError):
             raise ValueError(jdict)
 
-        return cls(label, address, operator, mpu_class, number, manufacturer, scale, length, speed_curve, cvs)
+        return cls(label, address, operator, mpu_class, number, manufacturer, scale, length, dof, dor, speed_curve, cvs)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __init__(self, label: str, address: int, operator: str, mpu_class: str, number: str, manufacturer: str,
-                 scale: Scale, length: int, speed_curve: SpeedCurve | None, cvs: OrderedDict[CVAddress, CV]):
+                 scale: Scale, length: int, dof: int, dor: int, speed_curve: SpeedCurve | None,
+                 cvs: OrderedDict[CVAddress, CV]):
         self.__label = label
         self.__address = address
 
@@ -100,6 +119,8 @@ class MPU(JSONable):
 
         self.__scale = scale
         self.__length = length
+        self.__dof = dof
+        self.__dor = dor
         self.__speed_curve = speed_curve
 
         self.__cvs = cvs
@@ -110,8 +131,8 @@ class MPU(JSONable):
             return (self.label == other.label and self.address == other.address and self.operator == other.operator and
                     self.mpu_class == other.mpu_class and self.number == other.number and
                     self.manufacturer == other.manufacturer and self.scale == other.scale and
-                    self.length == other.length and self.speed_curve == other.speed_curve and
-                    self.cvs == other.cvs)
+                    self.length == other.length and self.dof == other.dof and self.dor == other.dor and
+                    self.speed_curve == other.speed_curve and self.cvs == other.cvs)
         except (AttributeError, TypeError):
             return False
 
@@ -157,6 +178,16 @@ class MPU(JSONable):
         return self.scale.model_ms_speed(world_kph_speed)
 
 
+    def detection_offset(self, direction: Direction) -> int:
+        if direction == Direction.FORWARD:
+            return -self.dof
+
+        if direction == Direction.REVERSE:
+            return -self.dor
+
+        raise ValueError(f'cannot determine offset for direction {direction}')
+
+
     # ----------------------------------------------------------------------------------------------------------------
 
     def as_json(self, **kwargs):
@@ -172,6 +203,8 @@ class MPU(JSONable):
 
         jdict['scale'] = self.scale
         jdict['length'] = self.length
+        jdict['dof'] = self.dof
+        jdict['dor'] = self.dor
         jdict['speed_curve'] = self.speed_curve
 
         jdict['cvs'] = self.cvs
@@ -222,6 +255,16 @@ class MPU(JSONable):
 
 
     @property
+    def dof(self):
+        return self.__dof
+
+
+    @property
+    def dor(self):
+        return self.__dor
+
+
+    @property
     def speed_curve(self):
         return self.__speed_curve
 
@@ -252,5 +295,5 @@ class MPU(JSONable):
 
         return (f'MPU:{{label:{self.label}, address:{self.address}, operator:{self.operator}, '
                 f'mpu_class:{self.mpu_class}, number:{self.number}, manufacturer:{self.manufacturer}, '
-                f'scale:{self.scale}, length:{self.length}, speed_curve:{self.speed_curve}, '
-                f'cvs:{cvs}}}')
+                f'scale:{self.scale}, length:{self.length}, dof:{self.dof}, dor:{self.dor}, '
+                f'speed_curve:{self.speed_curve}, cvs:{cvs}}}')

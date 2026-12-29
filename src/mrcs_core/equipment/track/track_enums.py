@@ -36,6 +36,12 @@ class TrackMode(JSONable, IntEnum, metaclass=ABCMetaEnum):
 
     # ----------------------------------------------------------------------------------------------------------------
 
+    def is_no_power(self) -> bool:
+        return self in [TrackMode.POWER_OFF, TrackMode.SHORT_CIRCUIT]
+
+
+    # ----------------------------------------------------------------------------------------------------------------
+
     def as_json(self, **kwargs):
         return self.name
 

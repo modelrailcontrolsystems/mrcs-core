@@ -110,6 +110,20 @@ class TestSpeedTrial(MRCSTestCase):
         self.assertTrue(obj1 == obj2)
 
 
+    def test_normalisation(self):
+        # two runs at throttle 20 are averaged - the run that did not move is ignored
+        now = ISODatetime.construct_from_jdict('2026-12-27T14:33:43.909Z')
+        runs = [SpeedRun(Scale.N, 500, Heading.UP, 5, 4.0, 6.9, 40.588, now),
+                SpeedRun(Scale.N, 500, Heading.UP, 1, 0.0, 0.0, 0.001, now),
+                SpeedRun(Scale.N, 500, Heading.UP, 20, 15.166, 24.366, 10.697, now),
+                SpeedRun(Scale.N, 500, Heading.DOWN, 20, 15.78, 25.347, 10.742, now)]
+        obj1 = SpeedTrial('TEST00', 'BS05', *runs)
+
+        curve = obj1.normalisation()
+        self.assertEqual('{"points": [{"ars": 4.0, "world_kph_speed": 6.4}, '
+                         '{"ars": 15.473, "world_kph_speed": 25.0}]}', JSONify.dumps(curve))
+
+
     def test_csv(self):
         abs_ref_filename = self.data_path(self.__CSV_FILENAME)
         abs_new_filename = self.scratch_path(self.__CSV_FILENAME)

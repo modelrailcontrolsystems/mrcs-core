@@ -48,7 +48,7 @@ class TestInventoryNavigator(MRCSTestCase):
     @staticmethod
     def __mpu(label, address):
         return MPU(label, address, 'Operator', '00', '00000', 'Vendor',
-                   Scale.N, 100, None, OrderedDict())
+                   Scale.N, 100, 40, 50, None, OrderedDict())
 
 
     @staticmethod

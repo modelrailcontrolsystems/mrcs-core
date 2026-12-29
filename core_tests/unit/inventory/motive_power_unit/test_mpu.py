@@ -21,7 +21,7 @@ from mrcs_core.inventory.configuration_variable.types.manufacturer_cv import Man
 from mrcs_core.inventory.configuration_variable.types.numeric_cv import NumericCV
 from mrcs_core.inventory.manufacturer.manufacturer import Manufacturer
 from mrcs_core.inventory.motive_power_unit.mpu import MPU
-from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
+from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve, SpeedCurvePoint
 from mrcs_core.test_support.mrcs_test_case import MRCSTestCase
 
 
@@ -31,22 +31,25 @@ class TestMPU(MRCSTestCase):
 
     @staticmethod
     def __sample_mpu(address: int):
-        speed_curve = SpeedCurve(0.492, 1.418)
+        speed_curve = SpeedCurve(SpeedCurvePoint(10.0, 6.338), SpeedCurvePoint(100.0, 50.618))
         cv1 = NumericCV(CVAddress.ACCELERATION, 5)
         cv2 = NumericCV(CVAddress.DECELERATION, 9)
         cv3 = ManufacturerCV(CVAddress.MANUFACTURER_ID, Manufacturer.ZIMO_ELEKTRONIK)
         cvs: OrderedDict[CVAddress, CV] = OrderedDict({cv1.address: cv1,
                                                        cv2.address: cv2, cv3.address: cv3})
         return MPU('DB59', address, 'DB Schenker', '59', '59201',
-                   'Revolution Trains', Scale.N, 145, speed_curve, cvs)
+                   'Revolution Trains', Scale.N, 145, 60, 80, speed_curve, cvs)
 
 
     def test_mpu_construct(self):
         obj1 = self.__sample_mpu(5)
         self.assertEqual('MPU:{label:DB59, address:5, operator:DB Schenker, mpu_class:59, number:59201, '
-                         'manufacturer:Revolution Trains, scale:N{148}, length:145, speed_curve:SpeedCurve:'
-                         '{slope:0.492, offset:1.418}, cvs:[NumericCV{address:ACCELERATION{3}, value:5}, '
-                         'NumericCV{address:DECELERATION{4}, value:9}, ManufacturerCV{address:MANUFACTURER_ID{8}, '
+                         'manufacturer:Revolution Trains, scale:N{148}, length:145, dof:60, dor:80, '
+                         'speed_curve:SpeedCurve:{points:[SpeedCurvePoint:{ars:10.0, world_kph_speed:6.338}, '
+                         'SpeedCurvePoint:{ars:100.0, world_kph_speed:50.618}]}, '
+                         'cvs:[NumericCV{address:ACCELERATION{3}, value:5}, '
+                         'NumericCV{address:DECELERATION{4}, value:9}, '
+                         'ManufacturerCV{address:MANUFACTURER_ID{8}, '
                          'manufacturer:ZIMO_ELEKTRONIK{145}}]}', str(obj1))
 
 
@@ -73,10 +76,11 @@ class TestMPU(MRCSTestCase):
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"label": "DB59", "addr": 5, "operator": "DB Schenker", "class": "59", '
                          '"number": "59201", "manufacturer": "Revolution Trains", "scale": "N", "length": 145, '
-                         '"speed_curve": {"slope": 0.492, "offset": 1.418}, "cvs": [{"type": "NumericCV", '
-                         '"addr": "ACCELERATION", "value": 5}, {"type": "NumericCV", "addr": "DECELERATION", '
-                         '"value": 9}, {"type": "ManufacturerCV", "addr": "MANUFACTURER_ID", '
-                         '"mfr": "ZIMO_ELEKTRONIK"}]}', jstr)
+                         '"dof": 60, "dor": 80, "speed_curve": {"points": [{"ars": 10.0, "world_kph_speed": 6.338}, '
+                         '{"ars": 100.0, "world_kph_speed": 50.618}]}, '
+                         '"cvs": [{"type": "NumericCV", "addr": "ACCELERATION", "value": 5}, '
+                         '{"type": "NumericCV", "addr": "DECELERATION", "value": 9}, '
+                         '{"type": "ManufacturerCV", "addr": "MANUFACTURER_ID", "mfr": "ZIMO_ELEKTRONIK"}]}', jstr)
 
 
     def test_mpu_json_roundtrip(self):

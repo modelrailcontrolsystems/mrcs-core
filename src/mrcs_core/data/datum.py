@@ -7,6 +7,7 @@ https://docs.python.org/3/library/struct.html
 https://stackoverflow.com/questions/8022530/how-to-check-for-valid-email-address
 """
 
+import builtins
 import re
 
 from datetime import date
@@ -19,6 +20,15 @@ class Datum(object):
     """
     classdocs
     """
+
+
+    # ----------------------------------------------------------------------------------------------------------------
+    # safe rounding...
+
+    @staticmethod
+    def round(value: builtins.float, precision: builtins.int = 3) -> builtins.float:
+        return builtins.round(value, precision) + 0.0  # no negative zeros
+
 
     # ----------------------------------------------------------------------------------------------------------------
     # effective input...
@@ -104,10 +114,10 @@ class Datum(object):
 
         # int...
         if len(pieces) == 1:
-            return 0                            # warning: round(123, 0) returns 123.0 - use round(123)
+            return 0  # warning: round(123, 0) returns 123.0 - use round(123)
 
         # float...
-        return len(pieces[1])                   # warning: interprets 1. as precision 0
+        return len(pieces[1])  # warning: interprets 1. as precision 0
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -140,7 +150,7 @@ class Datum(object):
             return default
 
         try:
-            number = int(float(value))              # because int('123.000') raises a ValueError!
+            number = int(float(value))  # because int('123.000') raises a ValueError!
         except ValueError:
             return default
 
@@ -157,7 +167,7 @@ class Datum(object):
         except ValueError:
             return default
 
-        return number if ndigits is None else round(number, ndigits)      # warning: round(123, 0) returns 123.0
+        return number if ndigits is None else round(number, ndigits)  # warning: round(123, 0) returns 123.0
 
 
     @staticmethod
