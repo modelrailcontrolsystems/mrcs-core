@@ -34,6 +34,11 @@ class TestTrackReport(MRCSTestCase):
         self.assertEqual('TrackReport:{mode:POWER_ON{0x01}}', str(obj1))
 
 
+    def test_mode_is_no_power(self):
+        no_power = [mode for mode in TrackMode if mode.is_no_power()]
+        self.assertEqual([TrackMode.POWER_OFF, TrackMode.SHORT_CIRCUIT], no_power)
+
+
     def test_turnout_is_valid(self):
         mode = TrackMode.UNKNOWN
         obj1 = TrackReport(mode)

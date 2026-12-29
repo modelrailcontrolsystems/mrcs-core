@@ -214,6 +214,14 @@ class BlockOccupancyReport(BlockReport):
         return self.occupant_group > 1 and not self.has_occupants
 
 
+    @property
+    def is_final_group(self) -> bool:
+        """
+        a group of two occupants is always followed by another group - any other group completes the occupants
+        """
+        return len(self.occupants) < 2
+
+
     # ----------------------------------------------------------------------------------------------------------------
 
     @property

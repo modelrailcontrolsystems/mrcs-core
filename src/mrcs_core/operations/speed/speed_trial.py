@@ -6,12 +6,12 @@ Created on 25 Oct 2026
 A collection of speed runs, used to determine the speed curve for an MPU
 """
 
+import statistics
 from collections import OrderedDict
 from typing import Any, Self
 
 from mrcs_core.data.json import MultiPersistentJSONable
-from mrcs_core.data.linear_regression import LinearRegression
-from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve
+from mrcs_core.inventory.motive_power_unit.speed_curve import SpeedCurve, SpeedCurvePoint
 from mrcs_core.operations.speed.speed_run import SpeedRun
 
 
@@ -79,13 +79,21 @@ class SpeedTrial(MultiPersistentJSONable):
         self.__runs.append(run)
 
 
-    def normalisation(self):
-        points = [(run.average_reported_speed, run.world_kph_speed) for run in self.runs]
+    def normalisation(self) -> SpeedCurve:
+        """
+        a piecewise linear speed curve - one point per throttle setting, averaging the runs at that setting
+        """
+        runs_by_throttle: OrderedDict[int, list[SpeedRun]] = OrderedDict()
 
-        lr = LinearRegression(points)
-        slope, intercept = lr.fit()
+        for run in self.runs:
+            if run.average_reported_speed > 0:  # a zero ars means that the MPU did not move
+                runs_by_throttle.setdefault(run.throttle, []).append(run)
 
-        return SpeedCurve(round(slope, 3), round(intercept, 3))
+        points = [SpeedCurvePoint(round(statistics.mean(run.average_reported_speed for run in runs), 3),
+                                  round(statistics.mean(run.world_kph_speed for run in runs), 1))
+                  for runs in runs_by_throttle.values()]
+
+        return SpeedCurve(*points)
 
 
     # ----------------------------------------------------------------------------------------------------------------

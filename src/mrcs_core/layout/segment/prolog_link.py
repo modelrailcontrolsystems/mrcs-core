@@ -39,13 +39,12 @@ class PrologLinkConstraint(object):
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, location: SegmentLocation, position: TurnoutPosition, length: int):
+    def __init__(self, location: SegmentLocation, position: TurnoutPosition):
         if not position.is_valid():
             raise ValueError(f'invalid position: {position}')
 
         self.__location = location
         self.__position = position
-        self.__length = length
 
 
     def __hash__(self):
@@ -54,8 +53,7 @@ class PrologLinkConstraint(object):
 
     def __eq__(self, other: Any) -> bool:
         try:
-            return (self.location.segment_label == other.location.segment_label and
-                    self.position == other.position and self.length == other.length)
+            return self.location.segment_label == other.location.segment_label and self.position == other.position
         except (AttributeError, TypeError):
             return False
 
@@ -82,11 +80,6 @@ class PrologLinkConstraint(object):
         return self.__position
 
 
-    @property
-    def length(self):
-        return self.__length
-
-
     # ----------------------------------------------------------------------------------------------------------------
 
     def as_prolog(self, fmt: ConstraintFormat):
@@ -108,7 +101,7 @@ class PrologLinkConstraint(object):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
-        return f'PrologLinkConstraint:{{location:{self.location}, position:{self.position}, length:{self.length}}}'
+        return f'PrologLinkConstraint:{{location:{self.location}, position:{self.position}}}'
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -147,10 +140,6 @@ class PrologLink(object):
             self.__constraints.add(constraint)
 
 
-    def length(self):
-        return sum([constraint.length for constraint in self.constraints])
-
-
     # ----------------------------------------------------------------------------------------------------------------
 
     @property
@@ -182,7 +171,7 @@ class PrologLink(object):
         constraints = self.constraints
 
         if len(constraints) == 0:
-            return f'link({location}, {next_location}, 0, {heading}, Confs, Confs).'
+            return f'link({location}, {next_location}, {heading}, Confs, Confs).'
 
         prolog_constraints = []
 
@@ -193,7 +182,7 @@ class PrologLink(object):
             prolog_constraints.append(constraints.pop().as_prolog(fmt=ConstraintFormat.LEFT))
             prolog_constraints.append(constraints.pop().as_prolog(fmt=ConstraintFormat.RIGHT))
 
-        return (f'link({location}, {next_location}, {self.length()}, {heading}, ConfsIn, ConfsOut) :- '
+        return (f'link({location}, {next_location}, {heading}, ConfsIn, ConfsOut) :- '
                 f'{' '.join(prolog_constraints)}')
 
 

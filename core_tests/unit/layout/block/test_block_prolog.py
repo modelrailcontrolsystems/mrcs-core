@@ -29,18 +29,18 @@ class TestBlockProlog(MRCSTestCase):
         block = Block.construct_from_jdict(self.__block_jdict)
         prolog = block.as_prolog_segments()
         self.assertEqual(2, len(prolog))
-        self.assertEqual('PrologSegment:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
-                         'length:186}', str(prolog[0]))
-        self.assertEqual('PrologSegment:{location:SegmentLocation:{block_label:BN06, segment_label:TW02}, '
-                         'length:186}', str(prolog[1]))
+        self.assertEqual('PrologTurnoutSegment:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
+                         'p0_length:195, p1_length:186}', str(prolog[0]))
+        self.assertEqual('PrologTurnoutSegment:{location:SegmentLocation:{block_label:BN06, segment_label:TW02}, '
+                         'p0_length:195, p1_length:186}', str(prolog[1]))
 
 
     def test_as_prolog_segments_repr(self):
         block = Block.construct_from_jdict(self.__block_jdict)
         prolog = block.as_prolog_segments()
         self.assertEqual(2, len(prolog))
-        self.assertEqual('segment(bn06-tw01, 186).', repr(prolog[0]))
-        self.assertEqual('segment(bn06-tw02, 186).', repr(prolog[1]))
+        self.assertEqual('turnout(bn06-tw01, 195, 186).', repr(prolog[0]))
+        self.assertEqual('turnout(bn06-tw02, 195, 186).', repr(prolog[1]))
 
 
     def test_as_prolog_links_str(self):
@@ -52,22 +52,22 @@ class TestBlockProlog(MRCSTestCase):
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BS06, segment_label:TW01}, heading:UP{1}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW01}, position:P0{1}, length:9}]}', str(link_set.links[0]))
+                         'segment_label:TW01}, position:P0{1}}]}', str(link_set.links[0]))
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BS06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BN06, segment_label:TW01}, heading:DOWN{2}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW01}, position:P0{1}, length:9}]}', str(link_set.links[1]))
+                         'segment_label:TW01}, position:P0{1}}]}', str(link_set.links[1]))
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BN06, segment_label:TW02}, heading:UP{1}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW01}, position:P1{2}, length:0}, PrologLinkConstraint:{location:'
-                         'SegmentLocation:{block_label:BN06, segment_label:TW02}, position:P1{2}, length:0}]}',
+                         'segment_label:TW01}, position:P1{2}}, PrologLinkConstraint:{location:'
+                         'SegmentLocation:{block_label:BN06, segment_label:TW02}, position:P1{2}}]}',
                          str(link_set.links[2]))
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW02}, '
                          'next_location:SegmentLocation:{block_label:BN06, segment_label:TW01}, heading:DOWN{2}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW01}, position:P1{2}, length:0}, PrologLinkConstraint:{location:'
-                         'SegmentLocation:{block_label:BN06, segment_label:TW02}, position:P1{2}, length:0}]}',
+                         'segment_label:TW01}, position:P1{2}}, PrologLinkConstraint:{location:'
+                         'SegmentLocation:{block_label:BN06, segment_label:TW02}, position:P1{2}}]}',
                          str(link_set.links[3]))
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BN05, segment_label:SG01}, heading:DOWN{2}, '
@@ -78,11 +78,11 @@ class TestBlockProlog(MRCSTestCase):
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW02}, '
                          'next_location:SegmentLocation:{block_label:BS07, segment_label:TW03}, heading:DOWN{2}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW02}, position:P0{1}, length:9}]}', str(link_set.links[6]))
+                         'segment_label:TW02}, position:P0{1}}]}', str(link_set.links[6]))
         self.assertEqual('PrologLink:{location:SegmentLocation:{block_label:BS07, segment_label:TW03}, '
                          'next_location:SegmentLocation:{block_label:BN06, segment_label:TW02}, heading:UP{1}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW02}, position:P0{1}, length:9}]}', str(link_set.links[7]))
+                         'segment_label:TW02}, position:P0{1}}]}', str(link_set.links[7]))
 
 
     def test_as_prolog_links_repr(self):
@@ -91,19 +91,19 @@ class TestBlockProlog(MRCSTestCase):
 
         block.as_prolog_links(link_set)
         self.assertEqual(8, len(link_set))
-        self.assertEqual('link(bn06-tw01, bs06-tw01, 9, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bs06-tw01, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(link_set.links[0]))
-        self.assertEqual('link(bs06-tw01, bn06-tw01, 9, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bs06-tw01, bn06-tw01, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw01-p0, ConfsIn, ConfsOut).', repr(link_set.links[1]))
-        self.assertEqual('link(bn06-tw01, bn06-tw02, 0, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bn06-tw02, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p1, ConfsIn, ConfsMid), add_conf(tw01-p1, ConfsMid, ConfsOut).',
                          repr(link_set.links[2]))
-        self.assertEqual('link(bn06-tw02, bn06-tw01, 0, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw02, bn06-tw01, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p1, ConfsIn, ConfsMid), add_conf(tw01-p1, ConfsMid, ConfsOut).',
                          repr(link_set.links[3]))
-        self.assertEqual('link(bn06-tw01, bn05-sg01, 0, down, Confs, Confs).', repr(link_set.links[4]))
-        self.assertEqual('link(bn06-tw02, bn07-sg01, 0, up, Confs, Confs).', repr(link_set.links[5]))
-        self.assertEqual('link(bn06-tw02, bs07-tw03, 9, down, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bn06-tw01, bn05-sg01, down, Confs, Confs).', repr(link_set.links[4]))
+        self.assertEqual('link(bn06-tw02, bn07-sg01, up, Confs, Confs).', repr(link_set.links[5]))
+        self.assertEqual('link(bn06-tw02, bs07-tw03, down, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p0, ConfsIn, ConfsOut).', repr(link_set.links[6]))
-        self.assertEqual('link(bs07-tw03, bn06-tw02, 9, up, ConfsIn, ConfsOut) :- '
+        self.assertEqual('link(bs07-tw03, bn06-tw02, up, ConfsIn, ConfsOut) :- '
                          'add_conf(tw02-p0, ConfsIn, ConfsOut).', repr(link_set.links[7]))

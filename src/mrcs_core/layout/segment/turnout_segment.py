@@ -15,7 +15,7 @@ from mrcs_core.equipment.turnout.turnout_enums import TurnoutPosition
 from mrcs_core.equipment.turnout.turnout_status import TurnoutStatus
 from mrcs_core.layout.segment.prolog_link import PrologLink, PrologLinkConstraint
 from mrcs_core.layout.segment.prolog_link_set import LinkSet
-from mrcs_core.layout.segment.prolog_segment import PrologSegment
+from mrcs_core.layout.segment.prolog_segment import PrologSegment, PrologTurnoutSegment
 from mrcs_core.layout.segment.segment import Segment
 from mrcs_core.layout.segment.segment_location import SegmentLocation
 from mrcs_core.layout.segment_link.fixed_segment_link import FixedSegmentLink
@@ -114,20 +114,17 @@ class TurnoutSegment(Segment):
 
     def as_prolog_segment(self, block_label: str) -> PrologSegment:
         location = self.location(block_label)
-        length = min(self.p0_length, self.p1_length)
 
-        return PrologSegment(location, length)
+        return PrologTurnoutSegment(location, self.p0_length, self.p1_length)
 
 
     def as_prolog_links(self, link_set: LinkSet, block_label: str) -> None:
         location = self.location(block_label)
-        delta = self.p0_length - self.p1_length
 
         if isinstance(self.up_link, SwitchedSegmentLink):
             link: SwitchedSegmentLink = self.up_link
             for position, next_location in link.next_location_items():
-                p0_length = delta if position == TurnoutPosition.P0 else 0
-                constraint = PrologLinkConstraint(location, position, p0_length)
+                constraint = PrologLinkConstraint(location, position)
                 link_set.add(PrologLink(location, next_location, Heading.UP, constraint))
                 link_set.add(PrologLink(next_location, location, Heading.DOWN, constraint))
 
@@ -138,8 +135,7 @@ class TurnoutSegment(Segment):
         if isinstance(self.down_link, SwitchedSegmentLink):
             link: SwitchedSegmentLink = self.down_link
             for position, next_location in link.next_location_items():
-                p0_length = delta if position == TurnoutPosition.P0 else 0
-                constraint = PrologLinkConstraint(location, position, p0_length)
+                constraint = PrologLinkConstraint(location, position)
                 link_set.add(PrologLink(location, next_location, Heading.DOWN, constraint))
                 link_set.add(PrologLink(next_location, location, Heading.UP, constraint))
 

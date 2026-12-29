@@ -66,6 +66,19 @@ class TestBlockOccupancyReport(MRCSTestCase):
         self.assertTrue(obj1.is_empty_tail)
 
 
+    def test_block_occupation_report_is_final_group(self):
+        block_id = BlockID(BlockAddress(5, 6), 0x1234)
+        occupant1 = BlockOccupant(0x5678, Orientation.BACKWARDS)
+        occupant2 = BlockOccupant(0x1234, Orientation.FORWARDS)
+
+        self.assertTrue(BlockOccupancyReport(block_id, 1, []).is_final_group)                         # no occupants
+        self.assertTrue(BlockOccupancyReport(block_id, 1, [occupant1]).is_final_group)
+        self.assertFalse(BlockOccupancyReport(block_id, 1, [occupant1, occupant2]).is_final_group)
+        self.assertTrue(BlockOccupancyReport(block_id, 2, []).is_final_group)                         # empty tail
+        self.assertTrue(BlockOccupancyReport(block_id, 2, [occupant1]).is_final_group)
+        self.assertFalse(BlockOccupancyReport(block_id, 2, [occupant1, occupant2]).is_final_group)
+
+
     def test_block_occupation_report_jstr(self):
         obj1 = self.__sample_block_occupancy_report()
         jstr = JSONify.dumps(obj1)

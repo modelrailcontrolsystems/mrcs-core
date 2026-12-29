@@ -35,7 +35,7 @@ class TestPrologLink(MRCSTestCase):
     def __sample_link_1(cls):
         location = SegmentLocation('BN06', 'TW01')
         next_location = SegmentLocation('BS06', 'TW02')
-        constraint = PrologLinkConstraint(location, TurnoutPosition.P0, 9)
+        constraint = PrologLinkConstraint(location, TurnoutPosition.P0)
 
         return PrologLink(location, next_location, Heading.UP, constraint)
 
@@ -44,8 +44,8 @@ class TestPrologLink(MRCSTestCase):
     def __sample_link_2(cls):
         location = SegmentLocation('BN06', 'TW01')
         next_location = SegmentLocation('BS06', 'TW02')
-        constraint_1 = PrologLinkConstraint(location, TurnoutPosition.P0, 9)
-        constraint_2 = PrologLinkConstraint(next_location, TurnoutPosition.P0, 9)
+        constraint_1 = PrologLinkConstraint(location, TurnoutPosition.P0)
+        constraint_2 = PrologLinkConstraint(next_location, TurnoutPosition.P0)
 
         return PrologLink(location, next_location, Heading.UP, constraint_1, constraint_2)
 
@@ -59,7 +59,7 @@ class TestPrologLink(MRCSTestCase):
                          'PrologLink:{location:SegmentLocation:{block_label:BN06, segment_label:TW01}, '
                          'next_location:SegmentLocation:{block_label:BS06, segment_label:TW02}, heading:UP{1}, '
                          'constraints:[PrologLinkConstraint:{location:SegmentLocation:{block_label:BN06, '
-                         'segment_label:TW01}, position:P0{1}, length:9}]}}', str(link_set))
+                         'segment_label:TW01}, position:P0{1}}]}}', str(link_set))
 
 
     def test_link_eq(self):

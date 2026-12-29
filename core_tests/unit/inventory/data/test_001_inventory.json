@@ -11,9 +11,19 @@
       "manufacturer": "Revolution Trains",
       "scale": "N",
       "length": 145,
+      "dof": 60,
+      "dor": 80,
       "speed_curve": {
-        "slope": 0.492,
-        "offset": 1.418
+        "points": [
+          {
+            "ars": 10.0,
+            "world_kph_speed": 6.338
+          },
+          {
+            "ars": 100.0,
+            "world_kph_speed": 50.618
+          }
+        ]
       },
       "cvs": [
         {
@@ -37,9 +47,19 @@
       "manufacturer": "Hornby",
       "scale": "OO",
       "length": 135,
+      "dof": 60,
+      "dor": 70,
       "speed_curve": {
-        "slope": 0.492,
-        "offset": 1.418
+        "points": [
+          {
+            "ars": 10.0,
+            "world_kph_speed": 6.338
+          },
+          {
+            "ars": 100.0,
+            "world_kph_speed": 50.618
+          }
+        ]
       },
       "cvs": []
     }
