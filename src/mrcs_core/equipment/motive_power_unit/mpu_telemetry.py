@@ -23,6 +23,7 @@ from mrcs_core.data.json import JSONable
 from mrcs_core.navigation.navigation import Heading
 
 
+# TODO: add "requires_calibration" boolean field - or block_offset None?
 # --------------------------------------------------------------------------------------------------------------------
 
 class MPUTelemetry(JSONable):
