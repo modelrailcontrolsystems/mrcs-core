@@ -123,10 +123,10 @@ class SpeedCurve(JSONable):
 
         self.__points = tuple(sorted(points))
 
-        # for lower, upper in pairwise(self.__points):
-        #     print(f'lower:{lower}, upper:{upper}')
-        #     if lower.ars == upper.ars:
-        #         raise ValueError(f'duplicate ars: {lower.ars}')
+        for lower, upper in pairwise(self.__points):
+            print(f'lower:{lower}, upper:{upper}')
+            if lower.ars == upper.ars:
+                raise ValueError(f'duplicate ars: {lower.ars}')
 
 
     def __eq__(self, other: Any) -> bool:
