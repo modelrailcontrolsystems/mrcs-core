@@ -99,22 +99,25 @@ class BlockVoltageReport(BlockReport):
         if block_id is None:
             raise ValueError(f'missing BlockID in:{jdict}')
 
-        # may raise KeyError
-        voltage = BlockVoltage[jdict.get('voltage')]
+        voltage = BlockVoltage[jdict.get('voltage')]  # may raise KeyError
+        rec_time = float(jdict.get('rec'))
 
-        return cls(block_id, voltage)
+        return cls(block_id, voltage, rec_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, block_id: BlockID, voltage: BlockVoltage):
+    def __init__(self, block_id: BlockID, voltage: BlockVoltage, rec_time: float):
         super().__init__(block_id)
-        self._voltage = voltage
+
+        self.__voltage = voltage
+        self.__rec_time = round(rec_time, 3)
 
 
     def __eq__(self, other: Any):
         try:
-            return self.block_id == other.block_id and self.voltage == other.voltage
+            return (self.block_id == other.block_id and self.voltage == other.voltage and
+                    self.rec_time == other.rec_time)
         except (AttributeError, TypeError):
             return False
 
@@ -128,6 +131,7 @@ class BlockVoltageReport(BlockReport):
 
         jdict['id'] = self.block_id
         jdict['voltage'] = self.voltage
+        jdict['rec'] = self.rec_time
 
         return jdict
 
@@ -136,13 +140,24 @@ class BlockVoltageReport(BlockReport):
 
     @property
     def voltage(self):
-        return self._voltage
+        return self.__voltage
+
+
+    @property
+    def rec_time(self):
+        return self.__rec_time
+
+
+    @rec_time.setter
+    def rec_time(self, rec_time):
+        self.__rec_time = round(rec_time, 3)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
-        return f'{self.__class__.__name__}:{{block_id:{self.block_id}, voltage:{self.voltage.name}}}'
+        return (f'{self.__class__.__name__}:{{block_id:{self.block_id}, voltage:{self.voltage.name}, '
+                f'rec_time:{self.rec_time}}}')
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -176,8 +191,8 @@ class BlockOccupancyReport(BlockReport):
     def __init__(self, block_id: BlockID, occupant_group: int, occupants: list[BlockOccupant]):
         super().__init__(block_id)
 
-        self._occupant_group = occupant_group
-        self._occupants = occupants
+        self.__occupant_group = occupant_group
+        self.__occupants = occupants
 
 
     def __eq__(self, other: Any):
@@ -226,12 +241,12 @@ class BlockOccupancyReport(BlockReport):
 
     @property
     def occupant_group(self):
-        return self._occupant_group
+        return self.__occupant_group
 
 
     @property
     def occupants(self):
-        return self._occupants
+        return self.__occupants
 
 
     # ----------------------------------------------------------------------------------------------------------------

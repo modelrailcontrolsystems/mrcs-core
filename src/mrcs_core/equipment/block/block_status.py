@@ -12,6 +12,7 @@ The label of the BlockStatus is found from the Block Inventory, which maps Block
     "addr": "5/6",
     "heading": "UP",
     "voltage": "OCCUPIED_WITH_VOLTAGE",
+    "rec": 123456.123,
     "occupants": [
         {
             "addr": 4660,
@@ -68,23 +69,25 @@ class BlockStatus(JSONable):
 
         # may raise KeyError
         voltage = BlockVoltage[jdict.get('voltage')]
+        rec_time = float(jdict.get('rec'))
 
         occupants = [BlockOccupant.construct_from_jdict(occupant_jdict) for occupant_jdict in
                      jdict.get('occupants', [])]
 
-        return cls(label, address, heading, voltage, *occupants)
+        return cls(label, address, heading, voltage, rec_time, *occupants)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     # TODO: occupants should be a dict keyed by mpu_address
-    def __init__(self, label: str, address: BlockAddress, heading: Heading, voltage: BlockVoltage,
+    def __init__(self, label: str, address: BlockAddress, heading: Heading, voltage: BlockVoltage, rec_time: float,
                  *occupants: BlockOccupant):
-        self._label = label
-        self._address = address
-        self._heading = heading
-        self._voltage = voltage
-        self._occupants = occupants
+        self.__label = label
+        self.__address = address
+        self.__heading = heading
+        self.__voltage = voltage
+        self.__rec_time = round(rec_time, 3)
+        self.__occupants = occupants
 
 
     def __eq__(self, other: Any):
@@ -92,7 +95,7 @@ class BlockStatus(JSONable):
             return (
                     self.label == other.label and self.address == other.address and
                     self.heading == other.heading and self.voltage == other.voltage and
-                    self.occupants == other.occupants)
+                    self.rec_time == other.rec_time and self.occupants == other.occupants)
         except (AttributeError, TypeError):
             return False
 
@@ -112,7 +115,7 @@ class BlockStatus(JSONable):
 
 
     def occupant(self, mpu_address: int) -> BlockOccupant:
-        for occupant in self._occupants:
+        for occupant in self.__occupants:
             if occupant.mpu_address == mpu_address:
                 return occupant
 
@@ -130,6 +133,7 @@ class BlockStatus(JSONable):
         jdict['addr'] = self.address
         jdict['heading'] = self.heading
         jdict['voltage'] = self.voltage
+        jdict['rec'] = self.rec_time
         jdict['occupants'] = self.occupants
 
         return jdict
@@ -139,27 +143,37 @@ class BlockStatus(JSONable):
 
     @property
     def label(self):
-        return self._label
+        return self.__label
 
 
     @property
     def address(self):
-        return self._address
+        return self.__address
 
 
     @property
     def heading(self):
-        return self._heading
+        return self.__heading
 
 
     @property
     def voltage(self):
-        return self._voltage
+        return self.__voltage
+
+
+    @property
+    def rec_time(self):
+        return self.__rec_time
+
+
+    @rec_time.setter
+    def rec_time(self, rec_time):
+        self.__rec_time = round(rec_time, 3)
 
 
     @property
     def occupants(self):
-        return sorted(self._occupants)
+        return sorted(self.__occupants)
 
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -167,4 +181,4 @@ class BlockStatus(JSONable):
     def __str__(self, *args, **kwargs):
         occupants = '[' + ', '.join(map(str, self.occupants)) + ']'
         return (f'BlockStatus:{{label:{self.label}, address:{self.address}, heading:{self.heading.name}, '
-                f'voltage:{self.voltage.name}, occupants:{occupants}}}')
+                f'voltage:{self.voltage}, rec_time:{self.rec_time}, occupants:{occupants}}}')

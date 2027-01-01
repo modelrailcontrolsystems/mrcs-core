@@ -31,10 +31,10 @@ class TestEquipment(MRCSTestCase):
 
     def test_block_status_report(self):
         jstr = ('{"type": "BlockVoltageReport", "id": {"addr": "5/6", "rid": 4660}, '
-                '"voltage": "OCCUPIED_OVERLOAD_1"}')
+                '"voltage": "OCCUPIED_OVERLOAD_1", "rec": 123456.789}')
         obj1 = EquipmentReport.construct_from_jdict(json.loads(jstr))
         self.assertEqual('BlockVoltageReport:{block_id:BlockID:{address:BlockAddress:{detector:5, channel:6}, '
-                         'reporter_id:0x1234}, voltage:OCCUPIED_OVERLOAD_1}', str(obj1))
+                         'reporter_id:0x1234}, voltage:OCCUPIED_OVERLOAD_1, rec_time:123456.789}', str(obj1))
 
 
     def test_control_router(self):
