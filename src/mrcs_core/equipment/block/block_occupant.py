@@ -106,5 +106,5 @@ class BlockOccupant(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
-        return (f'BlockOccupant:{{mpu_address:{self.mpu_address}, orientation:{self.orientation.name}, '
+        return (f'{self.__class__.__name__}:{{mpu_address:{self.mpu_address}, orientation:{self.orientation.name}, '
                 f'rec_time:{self.rec_time}}}')
