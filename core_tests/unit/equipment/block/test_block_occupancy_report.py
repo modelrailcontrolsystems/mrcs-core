@@ -30,9 +30,10 @@ class TestBlockOccupancyReport(MRCSTestCase):
         address = BlockAddress(5, 6)
         reporter_id = 0x1234
         block_id = BlockID(address, reporter_id)
+        rec_time = 123456.7891
 
         occupant_group = 1
-        occupants = [BlockOccupant(0x5678, Orientation.BACKWARDS)]
+        occupants = [BlockOccupant(0x5678, Orientation.BACKWARDS, rec_time)]
 
         return BlockOccupancyReport(block_id, occupant_group, occupants)
 
@@ -41,7 +42,7 @@ class TestBlockOccupancyReport(MRCSTestCase):
         obj1 = self.__sample_block_occupancy_report()
         self.assertEqual('BlockOccupancyReport:{block_id:BlockID:{address:BlockAddress:{detector:5, channel:6}, '
                          'reporter_id:0x1234}, occupant_group:1, occupants:[BlockOccupant:{mpu_address:22136, '
-                         'orientation:BACKWARDS}]}', str(obj1))
+                         'orientation:BACKWARDS, rec_time:123456.789}]}', str(obj1))
 
 
     def test_block_occupation_report_address(self):
@@ -68,13 +69,15 @@ class TestBlockOccupancyReport(MRCSTestCase):
 
     def test_block_occupation_report_is_final_group(self):
         block_id = BlockID(BlockAddress(5, 6), 0x1234)
-        occupant1 = BlockOccupant(0x5678, Orientation.BACKWARDS)
-        occupant2 = BlockOccupant(0x1234, Orientation.FORWARDS)
+        rec_time = 123456.7891
 
-        self.assertTrue(BlockOccupancyReport(block_id, 1, []).is_final_group)                         # no occupants
+        occupant1 = BlockOccupant(0x5678, Orientation.BACKWARDS, rec_time)
+        occupant2 = BlockOccupant(0x1234, Orientation.FORWARDS, rec_time)
+
+        self.assertTrue(BlockOccupancyReport(block_id, 1, []).is_final_group)  # no occupants
         self.assertTrue(BlockOccupancyReport(block_id, 1, [occupant1]).is_final_group)
         self.assertFalse(BlockOccupancyReport(block_id, 1, [occupant1, occupant2]).is_final_group)
-        self.assertTrue(BlockOccupancyReport(block_id, 2, []).is_final_group)                         # empty tail
+        self.assertTrue(BlockOccupancyReport(block_id, 2, []).is_final_group)  # empty tail
         self.assertTrue(BlockOccupancyReport(block_id, 2, [occupant1]).is_final_group)
         self.assertFalse(BlockOccupancyReport(block_id, 2, [occupant1, occupant2]).is_final_group)
 
@@ -83,12 +86,12 @@ class TestBlockOccupancyReport(MRCSTestCase):
         obj1 = self.__sample_block_occupancy_report()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "BlockOccupancyReport", "id": {"addr": "5/6", "rid": 4660}, "group": 1, '
-                         '"occupants": [{"addr": 22136, "orientation": "BACKWARDS"}]}', jstr)
+                         '"occupants": [{"addr": 22136, "orientation": "BACKWARDS", "rec": 123456.789}]}', jstr)
 
 
     def test_block_occupation_report_jstr_eq(self):
         obj1 = self.__sample_block_occupancy_report()
-        jstr = JSONify.dumps(obj1)
+        jstr = JSONify.dumps(obj1, indent=4)
         obj2 = BlockOccupancyReport.construct_from_jdict(json.loads(jstr))
         self.assertEqual(obj1, obj2)
 

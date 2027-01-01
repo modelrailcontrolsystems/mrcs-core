@@ -15,11 +15,13 @@ The label of the BlockStatus is found from the Block Inventory, which maps Block
     "occupants": [
         {
             "addr": 4660,
-            "face": "FWD"
+            "orientation": "FORWARDS",
+            "rec": 123456.789
         },
         {
             "addr": 17767,
-            "face": "REV"
+            "orientation": "FORWARDS",
+            "rec": 123456.789
         }
     ]
 }
