@@ -31,8 +31,10 @@ class TestBlockStatus(MRCSTestCase):
         address = BlockAddress(5, 6)
         heading = Heading.UP
         voltage = BlockVoltage.OCCUPIED_WITH_VOLTAGE
-        occupants = [BlockOccupant(0x1234, Orientation.FORWARDS),
-                     BlockOccupant(0x4567, Orientation.FORWARDS)]
+        rec_time = 123456.7891
+
+        occupants = [BlockOccupant(0x1234, Orientation.FORWARDS, rec_time),
+                     BlockOccupant(0x4567, Orientation.FORWARDS, rec_time)]
 
         return BlockStatus(label, address, heading, voltage, *occupants)
 
@@ -41,8 +43,8 @@ class TestBlockStatus(MRCSTestCase):
         obj1 = self.__sample_block_status()
         self.assertEqual('BlockStatus:{label:N01, address:BlockAddress:{detector:5, channel:6}, heading:UP, '
                          'voltage:OCCUPIED_WITH_VOLTAGE, occupants:[BlockOccupant:{mpu_address:4660, '
-                         'orientation:FORWARDS}, BlockOccupant:{mpu_address:17767, orientation:FORWARDS}]}',
-                         str(obj1))
+                         'orientation:FORWARDS, rec_time:123456.789}, BlockOccupant:{mpu_address:17767, '
+                         'orientation:FORWARDS, rec_time:123456.789}]}', str(obj1))
 
 
     def test_block_status_address(self):
@@ -60,8 +62,8 @@ class TestBlockStatus(MRCSTestCase):
         obj1 = self.__sample_block_status()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "BlockStatus", "label": "N01", "addr": "5/6", "heading": "UP", '
-                         '"voltage": "OCCUPIED_WITH_VOLTAGE", "occupants": [{"addr": 4660, "orientation": '
-                         '"FORWARDS"}, {"addr": 17767, "orientation": "FORWARDS"}]}', jstr)
+                         '"voltage": "OCCUPIED_WITH_VOLTAGE", "occupants": [{"addr": 4660, "orientation": "FORWARDS", '
+                         '"rec": 123456.789}, {"addr": 17767, "orientation": "FORWARDS", "rec": 123456.789}]}', jstr)
 
 
     def test_block_occupation_report_jstr_eq(self):

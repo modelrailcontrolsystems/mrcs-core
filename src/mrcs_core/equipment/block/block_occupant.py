@@ -7,6 +7,12 @@ An MPU occupant of a block
 
 Classes in support of the Rocco Z21 DCC control router station:
 https://www.z21.eu/en/products/z21
+
+{
+    "addr": 22136,
+    "orientation": "BACKWARDS",
+    "rec": 123456.789
+}
 """
 
 from collections import OrderedDict
@@ -27,23 +33,24 @@ class BlockOccupant(JSONable):
     @classmethod
     def construct_from_jdict(cls, jdict) -> BlockOccupant:
         mpu_address = int(jdict.get('addr'))
+        orientation = Orientation[jdict.get('orientation')]  # may raise KeyError
+        rec_time = float(jdict.get('rec'))
 
-        # may raise KeyError
-        orientation = Orientation[jdict.get('orientation')]
-
-        return cls(mpu_address, orientation)
+        return cls(mpu_address, orientation, rec_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, mpu_address: int, orientation: Orientation):  # , is_valid: bool
-        self._mpu_address = mpu_address
-        self._orientation = orientation
+    def __init__(self, mpu_address: int, orientation: Orientation, rec_time: float):
+        self.__mpu_address = mpu_address
+        self.__orientation = orientation
+        self.__rec_time = round(rec_time, 3)
 
 
     def __eq__(self, other: Any):
         try:
-            return self.mpu_address == other.mpu_address and self.orientation == other.orientation
+            return (self.mpu_address == other.mpu_address and self.orientation == other.orientation and
+                    self.rec_time == other.rec_time)
         except (AttributeError, TypeError):
             return False
 
@@ -69,6 +76,7 @@ class BlockOccupant(JSONable):
 
         jdict['addr'] = self.mpu_address
         jdict['orientation'] = self.orientation
+        jdict['rec'] = self.rec_time
 
         return jdict
 
@@ -77,15 +85,26 @@ class BlockOccupant(JSONable):
 
     @property
     def mpu_address(self):
-        return self._mpu_address
+        return self.__mpu_address
 
 
     @property
     def orientation(self):
-        return self._orientation
+        return self.__orientation
+
+
+    @property
+    def rec_time(self):
+        return self.__rec_time
+
+
+    @rec_time.setter
+    def rec_time(self, rec_time):
+        self.__rec_time = round(rec_time, 3)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
-        return f'BlockOccupant:{{mpu_address:{self.mpu_address}, orientation:{self.orientation.name}}}'
+        return (f'BlockOccupant:{{mpu_address:{self.mpu_address}, orientation:{self.orientation.name}, '
+                f'rec_time:{self.rec_time}}}')
