@@ -27,7 +27,7 @@ class TestSpeedLog(MRCSTestCase):
     @staticmethod
     def __mpu_status(reported_speed: int, world_kph_speed: float):
         return MPUStatus('A', 1, MPUFunctions([]), 10, reported_speed, world_kph_speed,
-                         Direction.FORWARD)
+                         Direction.FORWARD, 1234.5678)
 
 
     def test_construct(self):

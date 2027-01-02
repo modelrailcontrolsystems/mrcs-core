@@ -6,7 +6,7 @@ Created on 9 Jul 2026
 A component of a Layout, monitored by a block detector
 Blocks contain track and turnout segments. A Block may have a fixed direction, or may be reversible.
 """
-import time
+
 from collections import OrderedDict
 from typing import Any
 
@@ -71,8 +71,7 @@ class Block(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def status(self):
-        now = time.time()
-        return BlockStatus(self.label, self.address, Heading.UNASSIGNED, BlockVoltage.UNKNOWN, now)
+        return BlockStatus(self.label, self.address, Heading.UNASSIGNED, BlockVoltage.UNKNOWN, 0.0)
 
 
     # ----------------------------------------------------------------------------------------------------------------

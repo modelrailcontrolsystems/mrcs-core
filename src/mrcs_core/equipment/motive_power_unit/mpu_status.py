@@ -14,7 +14,8 @@ The label of the MPUStatus is found from the MPU Inventory
     "throttle": 12,
     "reported_speed": 7,
     "world_kph_speed": 13.6,
-    "direction": true
+    "direction": true,
+    "rec": 1234.567
 }
 """
 
@@ -44,17 +45,18 @@ class MPUStatus(JSONable):
             reported_speed = jdict.get('reported_speed')
             world_kph_speed = jdict.get('world_kph_speed')
             direction = Direction[jdict.get('direction')]
+            rec_time = float(jdict.get('rec'))
 
         except (TypeError, ValueError):
             raise ValueError(jdict)
 
-        return cls(label, mpu_address, functions, throttle, reported_speed, world_kph_speed, direction)
+        return cls(label, mpu_address, functions, throttle, reported_speed, world_kph_speed, direction, rec_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, label: str, mpu_address: int, functions: MPUFunctions, throttle: int | None,
-                 reported_speed: int | None, world_kph_speed: float | None, direction: Direction):
+    def __init__(self, label: str, mpu_address: int, functions: MPUFunctions, throttle: int,
+                 reported_speed: int, world_kph_speed: float, direction: Direction, rec_time: float):
         self._label = label
         self._mpu_address = mpu_address
         self._functions = functions
@@ -62,6 +64,7 @@ class MPUStatus(JSONable):
         self._reported_speed = reported_speed  # MPU decoder speed units
         self._world_kph_speed = world_kph_speed  # Kph
         self._direction = direction
+        self.__rec_time = round(rec_time, 3)
 
 
     def __eq__(self, other: Any):
@@ -95,6 +98,7 @@ class MPUStatus(JSONable):
             jdict['world_kph_speed'] = self.world_kph_speed
 
         jdict['direction'] = self.direction
+        jdict['rec'] = self.rec_time
 
         return jdict
 
@@ -136,10 +140,20 @@ class MPUStatus(JSONable):
         return self._direction
 
 
+    @property
+    def rec_time(self):
+        return self.__rec_time
+
+
+    @rec_time.setter
+    def rec_time(self, rec_time):
+        self.__rec_time = round(rec_time, 3)
+
+
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
         return (f'{self.__class__.__name__}:{{label:{self.label}, mpu_address:{self.mpu_address}, '
                 f'functions:{self.functions.as_json()}, throttle:{self.throttle}, '
                 f'reported_speed:{self.reported_speed}, world_kph_speed:{self.world_kph_speed}, '
-                f'direction:{self.direction}}}')
+                f'direction:{self.direction}, rec_time:{self.rec_time}}}')

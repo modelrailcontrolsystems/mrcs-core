@@ -49,8 +49,7 @@ class BlockOccupant(JSONable):
 
     def __eq__(self, other: Any):
         try:
-            return (self.mpu_address == other.mpu_address and self.orientation == other.orientation and
-                    self.rec_time == other.rec_time)
+            return self.mpu_address == other.mpu_address and self.orientation == other.orientation
         except (AttributeError, TypeError):
             return False
 

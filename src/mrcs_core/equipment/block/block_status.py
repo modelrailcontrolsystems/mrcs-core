@@ -95,7 +95,7 @@ class BlockStatus(JSONable):
             return (
                     self.label == other.label and self.address == other.address and
                     self.heading == other.heading and self.voltage == other.voltage and
-                    self.rec_time == other.rec_time and self.occupants == other.occupants)
+                    self.occupants == other.occupants)
         except (AttributeError, TypeError):
             return False
 

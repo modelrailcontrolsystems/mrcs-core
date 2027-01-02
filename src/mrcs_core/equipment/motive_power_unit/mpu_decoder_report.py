@@ -16,7 +16,8 @@ Class 60    0x004   0000 0011   0000 1110      0000 0000    0001 1000        4  
   "errors": 789,
   "opts": 171,
   "speed": 90,
-  "qos": 5
+  "qos": 5,
+  "rec": 123456.789
 }
 """
 
@@ -48,22 +49,25 @@ class MPUDecoderReport(JSONable):
             opts = int(jdict.get('opts'))
             speed = int(jdict.get('speed'))
             qos = int(jdict.get('qos'))
+            rec_time = float(jdict.get('rec'))
 
         except (TypeError, ValueError):
             raise ValueError(jdict)
 
-        return cls(mpu_address, receive_count, error_count, opts, speed, qos)
+        return cls(mpu_address, receive_count, error_count, opts, speed, qos, rec_time)
 
 
     # ----------------------------------------------------------------------------------------------------------------
 
-    def __init__(self, mpu_address: int, receive_count: int, error_count: int, opts: int, speed: int, qos: int):
+    def __init__(self, mpu_address: int, receive_count: int, error_count: int, opts: int, speed: int, qos: int,
+                 rec_time: float):
         self._mpu_address = mpu_address
         self._receive_count = receive_count
         self._error_count = error_count
         self._opts = opts
         self._speed = speed
         self._qos = qos
+        self.__rec_time = round(rec_time, 3)
 
 
     def __eq__(self, other: Any):
@@ -92,6 +96,7 @@ class MPUDecoderReport(JSONable):
         jdict['opts'] = self.opts
         jdict['speed'] = self.speed
         jdict['qos'] = self.qos
+        jdict['rec'] = self.rec_time
 
         return jdict
 
@@ -128,8 +133,19 @@ class MPUDecoderReport(JSONable):
         return self._qos
 
 
+    @property
+    def rec_time(self):
+        return self.__rec_time
+
+
+    @rec_time.setter
+    def rec_time(self, rec_time):
+        self.__rec_time = round(rec_time, 3)
+
+
     # ----------------------------------------------------------------------------------------------------------------
 
     def __str__(self, *args, **kwargs):
         return (f'{self.__class__.__name__}:{{mpu_address:{self.mpu_address}, receive_count:{self.receive_count}, '
-                f'error_count:{self.error_count}, opts:0x{self.opts:02x}, speed:{self.speed}, qos:{self.qos}}}')
+                f'error_count:{self.error_count}, opts:0x{self.opts:02x}, speed:{self.speed}, qos:{self.qos}, '
+                f'rec_time:{self.rec_time}}}')

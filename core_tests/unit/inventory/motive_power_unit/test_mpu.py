@@ -93,8 +93,8 @@ class TestMPU(MRCSTestCase):
     def test_mpu_status(self):
         obj1 = self.__sample_mpu(5)
         obj2 = obj1.mpu_status()
-        self.assertEqual('MPUStatus:{label:DB59, mpu_address:5, functions:, throttle:None, '
-                         'reported_speed:None, world_kph_speed:None, direction:UNKNOWN{2}}', str(obj2))
+        self.assertEqual('MPUStatus:{label:DB59, mpu_address:5, functions:, throttle:0, '
+                         'reported_speed:0, world_kph_speed:0, direction:UNKNOWN{2}, rec_time:0.0}', str(obj2))
 
 
     def test_mpu_decoder(self):
