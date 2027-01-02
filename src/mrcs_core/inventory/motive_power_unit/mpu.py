@@ -150,8 +150,8 @@ class MPU(JSONable):
     # ----------------------------------------------------------------------------------------------------------------
 
     def mpu_status(self) -> MPUStatus:
-        return MPUStatus(self.label, self.address, MPUFunctions([]), None, None, None,
-                         Direction.UNKNOWN)
+        return MPUStatus(self.label, self.address, MPUFunctions([]), 0, 0, 0,
+                         Direction.UNKNOWN, 0.0)
 
 
     def decoder(self) -> Manufacturer | None:

@@ -29,21 +29,22 @@ class TestMPUDecoderReport(MRCSTestCase):
         opts = 0xab
         speed = 90
         qos = 5
+        rec_time = 1234.5678
 
-        return MPUDecoderReport(mpu_address, receive_count, error_count, opts, speed, qos)
+        return MPUDecoderReport(mpu_address, receive_count, error_count, opts, speed, qos, rec_time)
 
 
     def test_construct_mpu_decoder_report(self):
         obj1 = self.__sample_mpu_decoder_report()
         self.assertEqual('MPUDecoderReport:{mpu_address:4660, receive_count:456, error_count:789, opts:0xab, '
-                         'speed:90, qos:5}', str(obj1))
+                         'speed:90, qos:5, rec_time:1234.568}', str(obj1))
 
 
     def test_mpu_decoder_report_json(self):
         obj1 = self.__sample_mpu_decoder_report()
         jstr = JSONify.dumps(obj1)
         self.assertEqual('{"type": "MPUDecoderReport", "addr": 4660, "received": 456, "errors": 789, '
-                         '"opts": 171, "speed": 90, "qos": 5}', jstr)
+                         '"opts": 171, "speed": 90, "qos": 5, "rec": 1234.568}', jstr)
 
 
     def test_mpu_decoder_report_json_eq(self):

@@ -58,8 +58,8 @@ class TestInventoryNavigator(MRCSTestCase):
 
     @staticmethod
     def __status(label, address):
-        return MPUStatus(label, address, MPUFunctions([]), None, None, None,
-                         Direction.UNKNOWN)
+        return MPUStatus(label, address, MPUFunctions([]), 0, 0, 0,
+                         Direction.UNKNOWN, 1234.5678)
 
 
     # validate -------------------------------------------------------------------------------------------------------

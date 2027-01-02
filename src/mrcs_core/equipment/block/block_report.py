@@ -116,8 +116,7 @@ class BlockVoltageReport(BlockReport):
 
     def __eq__(self, other: Any):
         try:
-            return (self.block_id == other.block_id and self.voltage == other.voltage and
-                    self.rec_time == other.rec_time)
+            return self.block_id == other.block_id and self.voltage == other.voltage
         except (AttributeError, TypeError):
             return False
 
